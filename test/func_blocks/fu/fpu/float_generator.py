@@ -53,20 +53,20 @@ class FloatGenerator:
         self.params: FPUParams = params
         self.plus: SignView = SignView(self, 0)
         self.minus: SignView = SignView(self, 1)
-        self.exp_mask: int = (2**self.params.exp_width) - 1
+        self.max_exp: int = (2**self.params.exp_width) - 1
         self.sig_mask: int = (2 ** (self.params.sig_width - 1)) - 1
 
     def zero(self, sign: int) -> FloatData:
         return FloatData(sign, 0, 0)
 
     def one(self, sign: int) -> FloatData:
-        return FloatData(sign, self.exp_mask >> 1, 0)
+        return FloatData(sign, self.max_exp >> 1, 0)
 
     def inf(self, sign: int) -> FloatData:
-        return FloatData(sign, self.exp_mask, 0)
+        return FloatData(sign, self.max_exp, 0)
 
     def max_finite(self, sign: int) -> FloatData:
-        return FloatData(sign, self.exp_mask, 0)
+        return FloatData(sign, self.max_exp, 0)
 
     def min_normal(self, sign: int) -> FloatData:
         return FloatData(sign, 1, 0)
@@ -82,7 +82,7 @@ class FloatGenerator:
         return self.subnormal(sign, self.sig_mask)
 
     def nan(self, sign: int, sig: int) -> FloatData:
-        return FloatData(sign, self.exp_mask, sig)
+        return FloatData(sign, self.max_exp, sig)
 
     def qnan(self, sign: int, payload: int) -> FloatData:
         assert (payload & (self.sig_mask >> 1)) == payload
