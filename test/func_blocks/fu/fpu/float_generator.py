@@ -21,7 +21,7 @@ class SignView:
 
     @property
     def max_finite(self) -> FloatData:
-        return self._gen.max_finite(self._sign)
+        return self._gen.max_normal(self._sign)
 
     @property
     def min_normal(self) -> FloatData:
@@ -65,8 +65,8 @@ class FloatGenerator:
     def inf(self, sign: int) -> FloatData:
         return FloatData(sign, self.max_exp, 0)
 
-    def max_finite(self, sign: int) -> FloatData:
-        return FloatData(sign, self.max_exp, 0)
+    def max_normal(self, sign: int) -> FloatData:
+        return FloatData(sign, self.max_exp - 1, self.sig_mask)
 
     def min_normal(self, sign: int) -> FloatData:
         return FloatData(sign, 1, 0)
