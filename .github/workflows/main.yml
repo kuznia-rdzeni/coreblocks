@@ -53,7 +53,7 @@ jobs:
   build-regression-tests:
     name: Build regression tests (riscv-tests)
     runs-on: ubuntu-latest
-    container: ghcr.io/kuznia-rdzeni/riscv-toolchain:2024.12.07
+    container: ghcr.io/kuznia-rdzeni/riscv-toolchain:2026.12.02
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -307,7 +307,7 @@ jobs:
   build-embench:
     name: Build performance benchmarks (embench)
     runs-on: ubuntu-latest
-    container: ghcr.io/kuznia-rdzeni/riscv-toolchain:2024.12.07
+    container: ghcr.io/kuznia-rdzeni/riscv-toolchain:2026.12.02
     timeout-minutes: 20
     steps:
       - name: Checkout
