@@ -20,7 +20,7 @@ class SignView:
         return self._gen.inf(self._sign)
 
     @property
-    def max_finite(self) -> FloatData:
+    def max_normal(self) -> FloatData:
         return self._gen.max_normal(self._sign)
 
     @property
@@ -100,7 +100,7 @@ class FloatGenerator:
                 sign_view.zero,
                 sign_view.one,
                 sign_view.inf,
-                sign_view.max_finite,
+                sign_view.max_normal,
                 sign_view.min_normal,
                 sign_view.min_subnormal,
                 sign_view.max_subnormal,
