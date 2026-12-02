@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796226254000,
+  "lastUpdate": 1796226256966,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -101151,6 +101151,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 156,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 0,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "30830383+bartlomiej-stefanski@users.noreply.github.com",
+            "name": "Bartłomiej Stefański",
+            "username": "bartlomiej-stefanski"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "2769e36f9e2306b245c4c15fe3f9d838b3bd326b",
+          "message": "Refactor hardcoded FPU tests (#1167)\n\n* test: fpu: FPUTester now generates responses for hardcoded tests\n\n* test: fpu: Add FloatGenerator\n\n* test: fpu: Run add and sub tests for all rounding modes\n\n* test: fpu: FloatGenerator: Change exp_mask to max_exp\n\n* [FIX] test: fpu: FloatGenerator: Correct max_normal implementation\n\n* test: fpu: FloatGenerator: Fix name finite/normal name divergence",
+          "timestamp": "2026-12-02T13:49:49Z",
+          "tree_id": "545ce70e105a71699365d22b06f10d64cdc802ac",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/2769e36f9e2306b245c4c15fe3f9d838b3bd326b"
+        },
+        "date": 1796226256272,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 75.78,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 8814,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 3664,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 155,
             "unit": "Slice"
           },
           {
