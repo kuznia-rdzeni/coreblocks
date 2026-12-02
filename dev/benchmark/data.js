@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795653399719,
+  "lastUpdate": 1796226245560,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31317,6 +31317,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/80a6bd1242ad786f0e5612302bb68b2484ce58d0"
         },
         "date": 1795653367535,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 0.6453278087523928,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 0.995499419279907,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.6801516904486438,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 0.783929085155351,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.4145724536061187,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.5823427617890031,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5471642057102112,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.6827732275042923,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "30830383+bartlomiej-stefanski@users.noreply.github.com",
+            "name": "Bartłomiej Stefański",
+            "username": "bartlomiej-stefanski"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "2769e36f9e2306b245c4c15fe3f9d838b3bd326b",
+          "message": "Refactor hardcoded FPU tests (#1167)\n\n* test: fpu: FPUTester now generates responses for hardcoded tests\n\n* test: fpu: Add FloatGenerator\n\n* test: fpu: Run add and sub tests for all rounding modes\n\n* test: fpu: FloatGenerator: Change exp_mask to max_exp\n\n* [FIX] test: fpu: FloatGenerator: Correct max_normal implementation\n\n* test: fpu: FloatGenerator: Fix name finite/normal name divergence",
+          "timestamp": "2026-12-02T13:49:49Z",
+          "tree_id": "545ce70e105a71699365d22b06f10d64cdc802ac",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/2769e36f9e2306b245c4c15fe3f9d838b3bd326b"
+        },
+        "date": 1796226232530,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
