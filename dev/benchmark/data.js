@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796421614490,
+  "lastUpdate": 1796421617244,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -88126,6 +88126,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 378,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 3,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "2c1474cb9c5fb4d3c85502db0f90db4a3d30696c",
+          "message": "Update embench march and enable benchmark optimisations (-O2) (#1179)\n\n* update embench march\n\n* update riscv-toolchain in workflows\n\n* experiment: optimize benchmarks\n\n* experiment: -Os\n\n* experiment: -O3\n\n* experiment: -O2 vs -O3",
+          "timestamp": "2026-12-04T19:21:24Z",
+          "tree_id": "55a274d4aac93bf610396f4c787867e3946a18d0",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/2c1474cb9c5fb4d3c85502db0f90db4a3d30696c"
+        },
+        "date": 1796421616838,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 51.05,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 20467,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 9316,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 379,
             "unit": "Slice"
           },
           {
