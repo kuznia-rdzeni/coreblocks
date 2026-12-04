@@ -10,16 +10,17 @@ RUN apt-get update && \
     libssl-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev && \
     rm -rf /var/lib/apt/lists/*
 
-RUN git clone --shallow-since=2024.11.20 https://github.com/riscv-collab/riscv-gnu-toolchain && \
+RUN git clone --shallow-since=2026.10.01 https://github.com/riscv-collab/riscv-gnu-toolchain && \
     cd riscv-gnu-toolchain && \
-    git checkout 2024.11.22 && \
+    git checkout 2026.10.29 && \
     ./configure --with-multilib-generator="rv32i-ilp32--a*zifence*zicsr;rv32im-ilp32--a*zifence*zicsr;rv32ic-ilp32--a*zifence*zicsr;rv32imc-ilp32--a*zifence*zicsr;rv32imfc-ilp32f--a*zifence;rv32imc_zba_zbb_zbc_zbs_zicond-ilp32--a*zifence*zicsr" && \
     make -j$(nproc) && \
     cd / && rm -rf riscv-gnu-toolchain
 
-RUN git clone --shallow-since=2024.10.01 https://github.com/riscv-software-src/riscv-isa-sim.git spike && \
+RUN git clone --shallow-since=2026.10.01 https://github.com/riscv-software-src/riscv-isa-sim.git spike && \
     cd spike && \
-    git checkout 7812eabb441eaf2067d07636a382eca622e48814 && \
+    git checkout d56c7ec06ec97bf69d9c02a1aeb9cbf257b121e7 && \
+    git submodule update --init --recursive && \
     mkdir build/ install/  && \
     cd build/ && \
     ../configure --prefix=/spike/install/ && \
