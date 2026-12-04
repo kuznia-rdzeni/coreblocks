@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796226263213,
+  "lastUpdate": 1796421605857,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31421,6 +31421,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "ud",
             "value": 0.6827732275042923,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "2c1474cb9c5fb4d3c85502db0f90db4a3d30696c",
+          "message": "Update embench march and enable benchmark optimisations (-O2) (#1179)\n\n* update embench march\n\n* update riscv-toolchain in workflows\n\n* experiment: optimize benchmarks\n\n* experiment: -Os\n\n* experiment: -O3\n\n* experiment: -O2 vs -O3",
+          "timestamp": "2026-12-04T19:21:24Z",
+          "tree_id": "55a274d4aac93bf610396f4c787867e3946a18d0",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/2c1474cb9c5fb4d3c85502db0f90db4a3d30696c"
+        },
+        "date": 1796421593899,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1954603155413166,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.6915417102561122,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.431394412438828,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.24633219436832549,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.7654881714808521,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5616613418530352,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.8525087300128653,
             "unit": "Instructions Per Cycle"
           }
         ]
