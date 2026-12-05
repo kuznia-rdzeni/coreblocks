@@ -77,19 +77,7 @@ class Retirement(Elaboratable):
         self.async_interrupt_cause = Method(o=gen_params.get(InternalInterruptControllerLayouts).interrupt_cause)
         self.crat_dealloc_tags = Method(i=gen_params.get(RATLayouts).crat_dealloc_tags_in)
 
-        self.instret_pure_offset = Signal(range(gen_params.retirement_superscalarity + 1))
-        self.instret_csr = CSRRegister(
-            None, gen_params, width=64, fu_read_map=lambda _, v: v + self.instret_pure_offset
-        )
-        self.instret_shadow = DoubleShadowCSR(
-            gen_params,
-            self.instret_csr,
-            CSRAddress.MINSTRET,
-            CSRAddress.MINSTRETH,
-            CSRAddress.INSTRET,
-            CSRAddress.INSTRETH,
-            shadow_access_filter=counteren_access_filter(gen_params, CounterEnableFieldOffsets.IR),
-        )
+        self.pure_active_count = Signal(range(gen_params.retirement_superscalarity + 1))
         self.perf_instr_ret = HwCounter(
             "backend.retirement.retired_instr",
             "Number of retired instructions",
@@ -118,6 +106,21 @@ class Retirement(Elaboratable):
         csr_instances = self.dependency_manager.get_dependency(CSRInstancesKey())
         m_csr = csr_instances.m_mode
         s_csr = csr_instances.s_mode if self.gen_params.supervisor_mode else None
+
+        instret_inhibit = csr_instances.m_mode.mcountinhibit.value[2]
+        self.instret_pure_offset = Signal(range(self.gen_params.retirement_superscalarity + 1))
+        instret_incr = Mux(instret_inhibit, 0, self.instret_pure_offset)
+        self.instret_csr = CSRRegister(None, self.gen_params, width=64, fu_read_map=lambda _, v: v + instret_incr)
+        self.instret_shadow = DoubleShadowCSR(
+            self.gen_params,
+            self.instret_csr,
+            CSRAddress.MINSTRET,
+            CSRAddress.MINSTRETH,
+            CSRAddress.INSTRET,
+            CSRAddress.INSTRETH,
+            shadow_access_filter=counteren_access_filter(self.gen_params, CounterEnableFieldOffsets.IR),
+        )
+
         m.submodules.instret_csr = self.instret_csr
         m.submodules.instret_shadow = self.instret_shadow
 
@@ -413,12 +416,11 @@ class Retirement(Elaboratable):
         m.d.comb += pure_prefix.eq(mask_before_first_set_bit(impure_mask))
         m.d.comb += pure_count.eq(count_trailing_zeros(impure_mask))
         side_fx_rob_id = Signal(self.gen_params.rob_entries_bits)
+        m.d.comb += self.instret_pure_offset.eq(popcount(pure_prefix & instr_active_mask))
         exc_prefixes = Array(
             [active_exception_bits[:i].any() for i in range(self.gen_params.retirement_superscalarity + 1)]
         )
         m.d.comb += side_fx_rob_id.eq(rob_entries.entries[0].rob_id + pure_count)
-
-        m.d.comb += self.instret_pure_offset.eq(popcount(pure_prefix & instr_active_mask))
 
         # Disable executing any side effects from instructions in core when it is flushed
         core_flushing = Signal()
