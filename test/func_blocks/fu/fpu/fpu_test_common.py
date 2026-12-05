@@ -1,6 +1,11 @@
 from dataclasses import dataclass
 from typing import NamedTuple
-from coreblocks.func_blocks.fu.fpu.fpu_common import Errors, FPUCommonValues, FPUParams, RoundingModes
+from coreblocks.func_blocks.fu.fpu.fpu_common import (
+    Errors,
+    FPUCommonValues,
+    FPUParams,
+    RoundingModes,
+)
 from transactron.testing import *
 import softfloatpy
 
@@ -86,35 +91,61 @@ class SoftFloatReference:
         exceptions_raw = SoftFloatReference._sf_exception_to_fpu_errors(sf_exceptions)
         return (result_raw, exceptions_raw)
 
-    def op(self, op_name: str, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
+    def op(
+        self, op_name: str, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes
+    ) -> tuple[int, int]:
         sf_op = getattr(softfloatpy, f"{fmt.prefix}_{op_name}")
         sf_a = fmt.pack(a)
         sf_b = fmt.pack(b)
         return self._execute_and_collect(rm, fmt, lambda: sf_op(sf_a, sf_b))
 
-    def mul(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
+    def div(
+        self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes
+    ) -> tuple[int, int]:
+        return self.op("div", fmt, a, b, rm)
+
+    def mul(
+        self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes
+    ) -> tuple[int, int]:
         return self.op("mul", fmt, a, b, rm)
 
-    def add(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
+    def add(
+        self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes
+    ) -> tuple[int, int]:
         return self.op("add", fmt, a, b, rm)
 
-    def sub(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
+    def sub(
+        self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes
+    ) -> tuple[int, int]:
         return self.op("sub", fmt, a, b, rm)
 
     def convert(
-        self, sf_fmt_input: SFFormat, sf_fmt_output: SFFormat, input: int, rm: RoundingModes, exact: bool = True
+        self,
+        sf_fmt_input: SFFormat,
+        sf_fmt_output: SFFormat,
+        input: int,
+        rm: RoundingModes,
+        exact: bool = True,
     ) -> tuple[int, int]:
         to_float = isinstance(sf_fmt_output, SFFloatFormat)
-        assert to_float or isinstance(sf_fmt_input, SFFloatFormat), "Conversion between integer types is not supported"
+        assert to_float or isinstance(
+            sf_fmt_input, SFFloatFormat
+        ), "Conversion between integer types is not supported"
 
-        sf_convert = getattr(softfloatpy, f"{sf_fmt_input.prefix}_to_{sf_fmt_output.prefix}")
+        sf_convert = getattr(
+            softfloatpy, f"{sf_fmt_input.prefix}_to_{sf_fmt_output.prefix}"
+        )
         sf_x = sf_fmt_input.pack(input)
 
         if to_float:
-            return self._execute_and_collect(rm, sf_fmt_output, lambda: sf_convert(sf_x))
+            return self._execute_and_collect(
+                rm, sf_fmt_output, lambda: sf_convert(sf_x)
+            )
         else:
             return self._execute_and_collect(
-                rm, sf_fmt_output, lambda: sf_convert(sf_x, FPU_RM_TO_SOFTFLOAT_RM[rm], exact)
+                rm,
+                sf_fmt_output,
+                lambda: sf_convert(sf_x, FPU_RM_TO_SOFTFLOAT_RM[rm], exact),
             )
 
 
@@ -125,16 +156,30 @@ class FPUTester:
 
     @staticmethod
     def fpu_output_to_string(output_dict) -> str:
-        fields = ", ".join([f"{field}: {hex(output_dict[field])}" for field in ["sign", "exp", "sig", "errors"]])
+        fields = ", ".join(
+            [
+                f"{field}: {hex(output_dict[field])}"
+                for field in ["sign", "exp", "sig", "errors"]
+            ]
+        )
         return f"{{ {fields} }}"
 
     @staticmethod
     def compare_results(lhs, rhs):
+        print(lhs)
+        print(rhs)
         lhs_str = FPUTester.fpu_output_to_string(lhs)
         rhs_str = FPUTester.fpu_output_to_string(rhs)
         assert lhs == rhs, f"lhs: {lhs_str}, rhs: {rhs_str}"
 
-    async def run_test_set(self, cases, result, common_input, sim: TestbenchContext, request_adapter: TestbenchIO):
+    async def run_test_set(
+        self,
+        cases,
+        result,
+        common_input,
+        sim: TestbenchContext,
+        request_adapter: TestbenchIO,
+    ):
         assert len(cases) == len(result)
         for num, case in enumerate(cases):
             input_dict = {}
@@ -197,7 +242,9 @@ class FloatConverter:
             "is_zero": ((exp == 0) & (sig == 0)),
         }
 
-    def _float_to_output_data(self, float_data: FloatData, errors: int | str) -> dict[str, int]:
+    def _float_to_output_data(
+        self, float_data: FloatData, errors: int | str
+    ) -> dict[str, int]:
         (sign, exp, _) = float_data
         # Matches FPU data_output_layout
         return {
@@ -216,7 +263,9 @@ class FloatConverter:
 
         return self._float_to_input_data(float_data)
 
-    def to_output_data(self, raw_float: int | str | FloatData, errors: int | str) -> dict[str, int]:
+    def to_output_data(
+        self, raw_float: int | str | FloatData, errors: int | str
+    ) -> dict[str, int]:
         if isinstance(raw_float, FloatData):
             float_data = raw_float
             float_data.assert_matches_params(self.params)
