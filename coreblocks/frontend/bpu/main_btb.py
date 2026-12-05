@@ -160,6 +160,13 @@ class MainBTB(CfiPredictor):
             with m.If(clear_set == self.sets - 1):
                 m.d.sync += clearing.eq(0)
 
+        @def_method(m, self.flush, nonexclusive=True)
+        def _():
+            s1_pipe.clear(m)
+            s2_pipe.clear(m)
+
+        self.flush.schedule_before(self.request_s0)
+
         @def_method(m, self.request_s0, ready=~clearing)
         def _(pc):
             s1_pipe.write(
@@ -172,11 +179,6 @@ class MainBTB(CfiPredictor):
 
             with m.If(~self.flush.run):
                 table.read[0].request(m, addr=set_index(pc))
-
-        @def_method(m, self.flush, nonexclusive=True)
-        def _():
-            s1_pipe.clear(m)
-            s2_pipe.clear(m)
 
         @def_method(m, self.response_s1)
         def _():

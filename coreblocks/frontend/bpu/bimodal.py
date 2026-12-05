@@ -80,14 +80,16 @@ class Bimodal(DirectionPredictor):
                 with m.If(last_write_valid & (last_write_set == set_idx) & last_write_mask[position]):
                     m.d.av_comb += row[position].eq(last_write_row[position])
 
+        @def_method(m, self.flush, nonexclusive=True)
+        def _():
+            s2_pipe.clear(m)
+
+        self.flush.schedule_before(self.request_s0)
+
         @def_method(m, self.request_s0, ready=~clearing)
         def _(pc):
             with m.If(~self.flush.run):
                 table.read[0].request(m, addr=set_index(pc))
-
-        @def_method(m, self.flush, nonexclusive=True)
-        def _():
-            s2_pipe.clear(m)
 
         @def_method(m, self.accept_s1_hints)
         def _(pc, hints):
