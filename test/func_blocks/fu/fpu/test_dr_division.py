@@ -37,11 +37,12 @@ class TestDRDivision(TestCaseWithSimulator):
                 TCase(
                     0b1011010011,
                     0b1110110011,
-                    0b110000110110,
+                    0b110000110111,
                     0,
                 ),
             ]
             for tc in test_cases:
+                print(tc)
                 input_dict["x"] = tc.x
                 input_dict["d"] = tc.d
                 await drd.div_init.call(sim, input_dict)
