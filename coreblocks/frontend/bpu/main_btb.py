@@ -293,7 +293,9 @@ class MainBTB(CfiPredictor):
             ]
 
             write = Signal()
-            m.d.av_comb += write.eq(mispredict & taken & (cfi_type != CfiType.INVALID))
+            # Allocate missing CFIs even if another predictor got them right, or S2 would
+            # keep overriding that prediction with a fall-through.
+            m.d.av_comb += write.eq(taken & (cfi_type != CfiType.INVALID) & (~hit | mispredict))
 
             block_high = Signal(high_width)
             target_high_bits = Signal(high_width)

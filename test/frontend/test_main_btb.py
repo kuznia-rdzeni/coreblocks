@@ -188,12 +188,34 @@ class TestMainBTB(TestCaseWithSimulator):
         with self.run_simulation(self.btb) as sim:
             sim.add_testbench(proc)
 
-    def test_correct_prediction_is_not_trained(self):
+    def test_correctly_predicted_cfi_is_allocated(self):
         pc = self.pc(0x10)
+        target = self.pc(0x12, 1)
 
         async def proc(sim: TestbenchContext):
-            await self.train(sim, pc, cfi_target=self.pc(0x11), mispredict=0)
-            assert (await self.lookup(sim, pc))["hit"] == 0
+            await self.train(sim, pc, target, cfi_idx=1, cfi_type=CfiType.JAL, mispredict=0)
+
+            res = await self.lookup(sim, pc)
+            assert res["hit"] == 1
+            assert res["cfi_target"] == target
+            assert res["cfi_idx"] == 1
+            assert res["cfi_type"] == CfiType.JAL
+
+        with self.run_simulation(self.btb) as sim:
+            sim.add_testbench(proc)
+
+    def test_correct_prediction_does_not_rewrite_entry(self):
+        pc = self.pc(0x10)
+        target = self.pc(0x11)
+
+        async def proc(sim: TestbenchContext):
+            await self.train(sim, pc, target)
+            # Different target only to detect a rewrite
+            await self.train(sim, pc, cfi_target=self.pc(0x14), mispredict=0)
+
+            res = await self.lookup(sim, pc)
+            assert res["hit"] == 1
+            assert res["cfi_target"] == target
 
         with self.run_simulation(self.btb) as sim:
             sim.add_testbench(proc)
