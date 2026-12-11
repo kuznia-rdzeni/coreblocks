@@ -172,13 +172,13 @@ class ExceptionCause(IntEnum, shape=5):
     STORE_PAGE_FAULT = 15
     _COREBLOCKS_ASYNC_INTERRUPT = 24
 
-    @classmethod
-    def smode_delegable_mask(cls, xlen: int) -> int:
+    @staticmethod
+    def smode_delegable_mask(xlen: int) -> int:
         mask = 0
-        for cause in cls:
+        for cause in ExceptionCause:
             if cause.name.startswith("_"):
                 continue
-            if cause == cls.ENVIRONMENT_CALL_FROM_M:
+            if cause == ExceptionCause.ENVIRONMENT_CALL_FROM_M:
                 continue
             mask |= 1 << cause.value
 
