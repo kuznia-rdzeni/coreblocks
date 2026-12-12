@@ -28,6 +28,14 @@ coreblocks.cache.plru module
    :show-inheritance:
    :undoc-members:
 
+coreblocks.cache.random module
+------------------------------
+
+.. automodule:: coreblocks.cache.random
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 coreblocks.cache.refiller module
 --------------------------------
 

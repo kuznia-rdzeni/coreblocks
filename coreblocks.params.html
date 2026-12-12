@@ -133,6 +133,47 @@
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.params.bpu_params.</span></span><span class="sig-name descname"><span class="pre">BimodalConfig</span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#coreblocks.params.bpu_params.DirectionPredictorConfig" title="coreblocks.params.bpu_params.DirectionPredictorConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectionPredictorConfig</span></code></a></p>
+<p>Configuration of the position-indexed bimodal direction predictor.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sets_log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">counter_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.counter_width">
+<span class="sig-name descname"><span class="pre">counter_width</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.counter_width" title="Link to this definition"></a></dt>
+<dd><p>Width of each saturating direction counter.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.get_module">
+<span class="sig-name descname"><span class="pre">get_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#coreblocks.params.genparams.GenParams" title="coreblocks.params.genparams.GenParams"><span class="pre">GenParams</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.bimodal.Bimodal" title="coreblocks.frontend.bpu.bimodal.Bimodal"><span class="pre">Bimodal</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.get_module" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.meta_width">
+<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.meta_width" title="Link to this definition"></a></dt>
+<dd><p>Bits of prediction metadata this component needs back for training.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.sets_log">
+<span class="sig-name descname"><span class="pre">sets_log</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.sets_log" title="Link to this definition"></a></dt>
+<dd><p>Log of the number of table rows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.validate" title="Link to this definition"></a></dt>
+<dd><p>Raise ValueError for invalid parameters.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.BranchPredictionConfig">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.params.bpu_params.</span></span><span class="sig-name descname"><span class="pre">BranchPredictionConfig</span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BranchPredictionConfig" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
@@ -233,6 +274,69 @@
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.FastPredictorConfig.get_module">
 <em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#coreblocks.params.genparams.GenParams" title="coreblocks.params.genparams.GenParams"><span class="pre">GenParams</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.component.FastPredictor" title="coreblocks.frontend.bpu.component.FastPredictor"><span class="pre">FastPredictor</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.FastPredictorConfig.get_module" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.params.bpu_params.</span></span><span class="sig-name descname"><span class="pre">MainBTBConfig</span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#coreblocks.params.bpu_params.CfiPredictorConfig" title="coreblocks.params.bpu_params.CfiPredictorConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">CfiPredictorConfig</span></code></a></p>
+<p>Configuration of the main BTB.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sets_log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ways</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.candidate_count">
+<span class="sig-name descname"><span class="pre">candidate_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.candidate_count" title="Link to this definition"></a></dt>
+<dd><p>Maximum CFI candidates per fetch block.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.get_module">
+<span class="sig-name descname"><span class="pre">get_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#coreblocks.params.genparams.GenParams" title="coreblocks.params.genparams.GenParams"><span class="pre">GenParams</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.main_btb.MainBTB" title="coreblocks.frontend.bpu.main_btb.MainBTB"><span class="pre">MainBTB</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.get_module" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.meta_width">
+<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.meta_width" title="Link to this definition"></a></dt>
+<dd><p>Bits of prediction metadata this component needs back for training.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.sets_log">
+<span class="sig-name descname"><span class="pre">sets_log</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.sets_log" title="Link to this definition"></a></dt>
+<dd><p>Log of the number of sets.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.tag_width">
+<span class="sig-name descname"><span class="pre">tag_width</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.tag_width" title="Link to this definition"></a></dt>
+<dd><p>Width of the stored tag. Tags narrower than the fetch block address make different
+blocks alias onto the same entry.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.target_width">
+<span class="sig-name descname"><span class="pre">target_width</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.target_width" title="Link to this definition"></a></dt>
+<dd><p>Number of the target’s low bits stored in an entry, counted in the minimal
+instruction width. The remaining high bits are reconstructed from the fetch block
+address and a two-bit carry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.validate" title="Link to this definition"></a></dt>
+<dd><p>Raise ValueError for invalid parameters.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.ways">
+<span class="sig-name descname"><span class="pre">ways</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.ways" title="Link to this definition"></a></dt>
+<dd><p>Number of ways in a set. A way holds a single CFI, so this is also the maximum
+number of CFIs of one fetch block that the BTB can predict.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -1171,7 +1275,7 @@ when creating an instance of a instruction) full-size values should be always us
 
   <div role="contentinfo">
     <p>&#169; Copyright Kuźnia Rdzeni, 2026.
-      <span class="lastupdated">Last updated on 00:30 2026-12-12.
+      <span class="lastupdated">Last updated on 17:10 2026-12-12.
       </span></p>
   </div>
 

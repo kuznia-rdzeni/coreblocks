@@ -4,6 +4,14 @@ coreblocks.frontend.bpu package
 Submodules
 ----------
 
+coreblocks.frontend.bpu.bimodal module
+--------------------------------------
+
+.. automodule:: coreblocks.frontend.bpu.bimodal
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 coreblocks.frontend.bpu.bpu module
 ----------------------------------
 
@@ -16,6 +24,14 @@ coreblocks.frontend.bpu.component module
 ----------------------------------------
 
 .. automodule:: coreblocks.frontend.bpu.component
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+coreblocks.frontend.bpu.main\_btb module
+----------------------------------------
+
+.. automodule:: coreblocks.frontend.bpu.main_btb
    :members:
    :show-inheritance:
    :undoc-members:

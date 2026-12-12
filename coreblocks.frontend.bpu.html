@@ -90,6 +90,23 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 </section>
+<section id="module-coreblocks.frontend.bpu.bimodal">
+<span id="coreblocks-frontend-bpu-bimodal-module"></span><h2>coreblocks.frontend.bpu.bimodal module<a class="headerlink" href="#module-coreblocks.frontend.bpu.bimodal" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.bimodal.Bimodal">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.frontend.bpu.bimodal.</span></span><span class="sig-name descname"><span class="pre">Bimodal</span></span><a class="headerlink" href="#coreblocks.frontend.bpu.bimodal.Bimodal" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#coreblocks.frontend.bpu.component.DirectionPredictor" title="coreblocks.frontend.bpu.component.DirectionPredictor"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectionPredictor</span></code></a></p>
+<p>Two-cycle, position-indexed bimodal direction predictor.</p>
+<p>Every table row contains one saturating counter per instruction position in a
+fetch block. Counters start weakly not taken.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.bimodal.Bimodal.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.genparams.GenParams" title="coreblocks.params.genparams.GenParams"><span class="pre">GenParams</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BimodalConfig" title="coreblocks.params.bpu_params.BimodalConfig"><span class="pre">BimodalConfig</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#coreblocks.frontend.bpu.bimodal.Bimodal.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-coreblocks.frontend.bpu.bpu">
 <span id="coreblocks-frontend-bpu-bpu-module"></span><h2>coreblocks.frontend.bpu.bpu module<a class="headerlink" href="#module-coreblocks.frontend.bpu.bpu" title="Link to this heading"></a></h2>
 <dl class="py class">
@@ -276,6 +293,54 @@ exactly the responses of requests that were not flushed.</p>
 </dd></dl>
 
 </section>
+<section id="module-coreblocks.frontend.bpu.main_btb">
+<span id="coreblocks-frontend-bpu-main-btb-module"></span><h2>coreblocks.frontend.bpu.main_btb module<a class="headerlink" href="#module-coreblocks.frontend.bpu.main_btb" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.MainBTB">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.frontend.bpu.main_btb.</span></span><span class="sig-name descname"><span class="pre">MainBTB</span></span><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.MainBTB" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#coreblocks.frontend.bpu.component.CfiPredictor" title="coreblocks.frontend.bpu.component.CfiPredictor"><code class="xref py py-class docutils literal notranslate"><span class="pre">CfiPredictor</span></code></a></p>
+<p>Two-cycle, set-associative BTB with one CFI per way.</p>
+<p>Targets keep only their low bits plus a carry, so a target more than one
+region away from its block just mispredicts.</p>
+<p>Training doesn’t reread the SRAM, it decides from the lookup’s snapshot. That
+snapshot may be stale, so a CFI can end up in two ways.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.MainBTB.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.genparams.GenParams" title="coreblocks.params.genparams.GenParams"><span class="pre">GenParams</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.MainBTBConfig" title="coreblocks.params.bpu_params.MainBTBConfig"><span class="pre">MainBTBConfig</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.MainBTB.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.TargetCarry">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">coreblocks.frontend.bpu.main_btb.</span></span><span class="sig-name descname"><span class="pre">TargetCarry</span></span><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.TargetCarry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://amaranth-lang.org/docs/amaranth/latest/stdlib/enum.html#amaranth.lib.enum.Enum" title="(in Amaranth language &amp; toolchain v0.6.0.dev140)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Target’s high bits relative to the fetch block’s.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.TargetCarry.FIT">
+<span class="sig-name descname"><span class="pre">FIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.TargetCarry.FIT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.TargetCarry.OVERFLOW">
+<span class="sig-name descname"><span class="pre">OVERFLOW</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.TargetCarry.OVERFLOW" title="Link to this definition"></a></dt>
+<dd><p>Block’s high bits + 1.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.TargetCarry.UNDERFLOW">
+<span class="sig-name descname"><span class="pre">UNDERFLOW</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.TargetCarry.UNDERFLOW" title="Link to this definition"></a></dt>
+<dd><p>Block’s high bits - 1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.frontend.bpu.main_btb.TargetCarry.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#coreblocks.frontend.bpu.main_btb.TargetCarry.__new__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-coreblocks.frontend.bpu.micro_btb">
 <span id="coreblocks-frontend-bpu-micro-btb-module"></span><h2>coreblocks.frontend.bpu.micro_btb module<a class="headerlink" href="#module-coreblocks.frontend.bpu.micro_btb" title="Link to this heading"></a></h2>
 <dl class="py class">
@@ -354,7 +419,7 @@ speculation can also corrupt the stack, as a checkpoint only recovers the top en
 
   <div role="contentinfo">
     <p>&#169; Copyright Kuźnia Rdzeni, 2026.
-      <span class="lastupdated">Last updated on 00:30 2026-12-12.
+      <span class="lastupdated">Last updated on 17:10 2026-12-12.
       </span></p>
   </div>
 
