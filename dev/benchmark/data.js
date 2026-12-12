@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797038366415,
+  "lastUpdate": 1797101406497,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31549,6 +31549,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "ud",
             "value": 0.8525087300128653,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "da4f07cdc01b85319b8575d7c39eddb79bf29fb1",
+          "message": "frontend/bpu: add main BTB and bimodal predictor (#1120)\n\n* bimodal predictor\n\n* main btb\n\n* configuration\n\n* fix tests\n\n* use extract_lowest_set_bit\n\n* add schedule_before\n\n* wip\n\n* re-add schedule_before\n\n* add a comment to test_core",
+          "timestamp": "2026-12-12T15:19:20Z",
+          "tree_id": "cfec3b1904ef289499d0817672aee7464f41b2c8",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/da4f07cdc01b85319b8575d7c39eddb79bf29fb1"
+        },
+        "date": 1797101391431,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1979949115580324,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.8470007593014427,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.4336145923811887,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.3196745302347363,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.8174965976899187,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5965051179098569,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.860894580549369,
             "unit": "Instructions Per Cycle"
           }
         ]
