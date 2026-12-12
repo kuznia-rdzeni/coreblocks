@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797101414480,
+  "lastUpdate": 1797101416895,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -88440,6 +88440,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "LUT used",
             "value": 20433,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 9316,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 378,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 3,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "da4f07cdc01b85319b8575d7c39eddb79bf29fb1",
+          "message": "frontend/bpu: add main BTB and bimodal predictor (#1120)\n\n* bimodal predictor\n\n* main btb\n\n* configuration\n\n* fix tests\n\n* use extract_lowest_set_bit\n\n* add schedule_before\n\n* wip\n\n* re-add schedule_before\n\n* add a comment to test_core",
+          "timestamp": "2026-12-12T15:19:20Z",
+          "tree_id": "cfec3b1904ef289499d0817672aee7464f41b2c8",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/da4f07cdc01b85319b8575d7c39eddb79bf29fb1"
+        },
+        "date": 1797101416186,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 48.45,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 20522,
             "unit": "LUT"
           },
           {
