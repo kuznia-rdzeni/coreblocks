@@ -6,9 +6,9 @@
                subgraph Core["core Core"]
                    Core_Core["Core"]
                    subgraph WishboneMaster["wb_master_instr WishboneMaster"]
-                       WishboneMaster_WishboneMaster["WishboneMaster"]
                        WishboneMaster_response["response"]
                        WishboneMaster_request["request"]
+                       WishboneMaster_WishboneMaster["WishboneMaster"]
                        subgraph Forwarder["result Forwarder"]
                            Forwarder_read["read"]
                            Forwarder_write["write"]
@@ -849,8 +849,8 @@
                                        CSRRegister31__fu_access_valid["_fu_access_valid"]
                                        CSRRegister31__internal_fu_read["_internal_fu_read"]
                                        CSRRegister31__internal_fu_write["_internal_fu_write"]
-                                       CSRRegister31_read_comb["read_comb"]
                                        CSRRegister31_write["write"]
+                                       CSRRegister31_read_comb["read_comb"]
                                        CSRRegister31_read["read"]
                                        subgraph MethodMap93["fu_write_map MethodMap"]
                                            MethodMap93_method["method"]
@@ -1198,8 +1198,8 @@
                                        subgraph DoubleShadowCSR8["shadow DoubleShadowCSR"]
                                            subgraph ShadowCSR28["register_low ShadowCSR"]
                                                ShadowCSR28_write["write"]
-                                               ShadowCSR28_read_comb["read_comb"]
                                                ShadowCSR28__fu_write["_fu_write"]
+                                               ShadowCSR28_read_comb["read_comb"]
                                                ShadowCSR28_read["read"]
                                                ShadowCSR28__fu_read["_fu_read"]
                                                ShadowCSR28__fu_access_valid["_fu_access_valid"]
@@ -1312,8 +1312,8 @@
                                        CSRRegister43__fu_access_valid["_fu_access_valid"]
                                        CSRRegister43__internal_fu_read["_internal_fu_read"]
                                        CSRRegister43_read["read"]
-                                       CSRRegister43_write["write"]
                                        CSRRegister43_read_comb["read_comb"]
+                                       CSRRegister43_write["write"]
                                        subgraph MethodMap129["fu_write_map MethodMap"]
                                            MethodMap129_method["method"]
                                        end
@@ -1901,8 +1901,8 @@
                                                ShadowCSR65__fu_access_valid["_fu_access_valid"]
                                                ShadowCSR65_read["read"]
                                                ShadowCSR65__fu_read["_fu_read"]
-                                               ShadowCSR65_read_comb["read_comb"]
                                                ShadowCSR65__fu_write["_fu_write"]
+                                               ShadowCSR65_read_comb["read_comb"]
                                                ShadowCSR65_write["write"]
                                            end
                                            subgraph ShadowCSR66["shadow_low ShadowCSR"]
@@ -2592,8 +2592,8 @@
                                            end
                                            subgraph ShadowCSR101["register_high ShadowCSR"]
                                                ShadowCSR101_write["write"]
-                                               ShadowCSR101_read_comb["read_comb"]
                                                ShadowCSR101__fu_write["_fu_write"]
+                                               ShadowCSR101_read_comb["read_comb"]
                                                ShadowCSR101_read["read"]
                                                ShadowCSR101__fu_read["_fu_read"]
                                                ShadowCSR101__fu_access_valid["_fu_access_valid"]
@@ -3469,8 +3469,8 @@
                                ShadowCSR124__fu_access_valid["_fu_access_valid"]
                                ShadowCSR124_read["read"]
                                ShadowCSR124_write["write"]
-                               ShadowCSR124_read_comb["read_comb"]
                                ShadowCSR124__fu_write["_fu_write"]
+                               ShadowCSR124_read_comb["read_comb"]
                            end
                            subgraph ShadowCSR125["register_high ShadowCSR"]
                                ShadowCSR125__fu_read["_fu_read"]
@@ -4417,29 +4417,29 @@
                end
            end
            subgraph TransactionManager["transaction_manager TransactionManager"]
-               TransactionManager_ROBAllocation_commit_checkpoint_cond1_Renaming["ROBAllocation_commit_checkpoint_cond1_Renaming"]
-               TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit["PrivilegedFuncUnit_cond1_PrivilegedFuncUnit"]
-               TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3["PrivilegedFuncUnit_PrivilegedFuncUnit_cond3"]
+               TransactionManager_issue_cond2_LSUDummy["issue_cond2_LSUDummy"]
+               TransactionManager_tag_cond0_InstructionTagger["tag_cond0_InstructionTagger"]
                TransactionManager_Fetch_Stage1_Fetch_Stage1_cond0["Fetch_Stage1_Fetch_Stage1_cond0"]
                TransactionManager_ROBAllocation_Renaming_commit_checkpoint_cond0["ROBAllocation_Renaming_commit_checkpoint_cond0"]
                TransactionManager_response_cond0_ConnectTrans["response_cond0_ConnectTrans"]
-               TransactionManager_issue_cond0_LSUDummy["issue_cond0_LSUDummy"]
-               TransactionManager_tag_cond0_InstructionTagger["tag_cond0_InstructionTagger"]
+               TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit["PrivilegedFuncUnit_cond1_PrivilegedFuncUnit"]
+               TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4["PrivilegedFuncUnit_PrivilegedFuncUnit_cond4"]
+               TransactionManager_Fetch_Stage1_cond1_Fetch_Stage1["Fetch_Stage1_cond1_Fetch_Stage1"]
                TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy["LSUDummy_cond0_accept_cond0_LSUDummy"]
                TransactionManager_response_cond0_ConnectTrans1["response_cond0_ConnectTrans"]
-               TransactionManager_Fetch_Stage1_cond1_Fetch_Stage1["Fetch_Stage1_cond1_Fetch_Stage1"]
-               TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit["PrivilegedFuncUnit_cond2_PrivilegedFuncUnit"]
-               TransactionManager_issue_cond1_LSUDummy["issue_cond1_LSUDummy"]
-               TransactionManager_issue_cond2_LSUDummy["issue_cond2_LSUDummy"]
-               TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit["PrivilegedFuncUnit_cond0_PrivilegedFuncUnit"]
-               TransactionManager_DecodeStage_RollbackTagger["DecodeStage_RollbackTagger"]
-               TransactionManager_LSUDummy_LSUDummy_cond1["LSUDummy_LSUDummy_cond1"]
                TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit["PrivilegedFuncUnit_cond5_PrivilegedFuncUnit"]
-               TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy["accept_cond1_LSUDummy_cond0_LSUDummy"]
                TransactionManager_tag_cond1_InstructionTagger["tag_cond1_InstructionTagger"]
-               TransactionManager_ConnectTrans_response_cond1["ConnectTrans_response_cond1"]
-               TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4["PrivilegedFuncUnit_PrivilegedFuncUnit_cond4"]
+               TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit["PrivilegedFuncUnit_cond2_PrivilegedFuncUnit"]
+               TransactionManager_ROBAllocation_commit_checkpoint_cond1_Renaming["ROBAllocation_commit_checkpoint_cond1_Renaming"]
+               TransactionManager_issue_cond0_LSUDummy["issue_cond0_LSUDummy"]
+               TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy["accept_cond1_LSUDummy_cond0_LSUDummy"]
+               TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3["PrivilegedFuncUnit_PrivilegedFuncUnit_cond3"]
+               TransactionManager_LSUDummy_LSUDummy_cond1["LSUDummy_LSUDummy_cond1"]
                TransactionManager_response_cond1_ConnectTrans["response_cond1_ConnectTrans"]
+               TransactionManager_DecodeStage_RollbackTagger["DecodeStage_RollbackTagger"]
+               TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit["PrivilegedFuncUnit_cond0_PrivilegedFuncUnit"]
+               TransactionManager_ConnectTrans_response_cond1["ConnectTrans_response_cond1"]
+               TransactionManager_issue_cond1_LSUDummy["issue_cond1_LSUDummy"]
            end
        end
    Core_Core --> RegAllocation_RegAllocation
@@ -4451,8 +4451,8 @@
    WishboneMaster1_response --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    WishboneMaster1_response --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
    PageTableWalker_PageTableWalker1 --> WishboneMaster1_request
-   TransactionManager_issue_cond0_LSUDummy --> WishboneMaster1_request
    TransactionManager_issue_cond1_LSUDummy --> WishboneMaster1_request
+   TransactionManager_issue_cond0_LSUDummy --> WishboneMaster1_request
    WishboneMaster1_WishboneMaster --> Forwarder1_write
    Forwarder1_read --> PageTableWalker_PageTableWalker
    Forwarder1_read --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
@@ -4478,14 +4478,14 @@
    Serializer1_response3 --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    Serializer1_response --> PageTableWalker_PageTableWalker
    PageTableWalker_PageTableWalker1 --> BasicFifo1_write
-   TransactionManager_issue_cond0_LSUDummy --> BasicFifo1_write
    TransactionManager_issue_cond1_LSUDummy --> BasicFifo1_write
+   TransactionManager_issue_cond0_LSUDummy --> BasicFifo1_write
    BasicFifo1_read --> PageTableWalker_PageTableWalker
    BasicFifo1_read --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    BasicFifo1_read --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
    CircularAllocator1_alloc --> PageTableWalker_PageTableWalker1
-   CircularAllocator1_alloc --> TransactionManager_issue_cond0_LSUDummy
    CircularAllocator1_alloc --> TransactionManager_issue_cond1_LSUDummy
+   CircularAllocator1_alloc --> TransactionManager_issue_cond0_LSUDummy
    CircularAllocator1_free --> PageTableWalker_PageTableWalker
    CircularAllocator1_free --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    CircularAllocator1_free --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
@@ -4581,11 +4581,11 @@
    JumpBranchFuncUnit_JumpBranchFuncUnit <--> FetchUnit_flush
    PrivilegedFuncUnit_PrivilegedFuncUnit1 <--> FetchUnit_flush
    FetchTargetQueue_FTQ_Send_Fetch_Requests --> AddressTranslator_request
-   AddressTranslator_response --> TransactionManager_response_cond1_ConnectTrans
    AddressTranslator_response --> TransactionManager_response_cond0_ConnectTrans1
+   AddressTranslator_response --> TransactionManager_response_cond1_ConnectTrans
    FetchTargetQueue_FTQ_Send_Fetch_Requests --> Forwarder7_write
-   Forwarder7_read --> TransactionManager_response_cond1_ConnectTrans
    Forwarder7_read --> TransactionManager_response_cond0_ConnectTrans1
+   Forwarder7_read --> TransactionManager_response_cond1_ConnectTrans
    FetchUnit_Fetch_Stage2 --> WideFifo_write
    WideFifo_read --> FetchUnit_cont
    WideFifo_peek --> FetchUnit_cont
@@ -4603,8 +4603,8 @@
    FetchTargetQueue_FTQ_Send_Fetch_Requests <--> Semaphore2_acquire
    FetchUnit_Fetch_Stage2 <--> Semaphore2_release
    Pipe1_read --> FetchUnit_FetchUnit
-   TransactionManager_response_cond1_ConnectTrans --> Pipe1_write
    TransactionManager_response_cond0_ConnectTrans1 --> Pipe1_write
+   TransactionManager_response_cond1_ConnectTrans --> Pipe1_write
    Pipe2_read --> FetchUnit_FetchUnit
    FetchTargetQueue_FTQ_Send_Fetch_Requests --> Pipe2_write
    Pipe3_read --> FetchUnit_Fetch_Stage2
@@ -4920,12 +4920,12 @@
    CSRRegister12_read --> WakeupSelect2_WakeupSelect
    CSRRegister12_read --> AddressTranslator1_AddressTranslator
    CSRRegister12_read --> CSRUnit_CSRUnit1
-   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
-   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
-   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
+   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
    CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit
    CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4
-   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
+   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
+   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
+   CSRRegister12_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
    InternalInterruptController_InternalInterruptController1 --> CSRRegister13_write
    CSRUnit_CSRUnit1 --> CSRRegister13__internal_fu_write
    CSRRegister13_read --> InternalInterruptController_InternalInterruptController
@@ -4991,12 +4991,12 @@
    CSRUnit_CSRUnit1 --> MethodMap55_method
    CSRUnit_CSRUnit1 --> CSRRegister19__internal_fu_write
    CSRRegister19_read --> CSRUnit_CSRUnit1
-   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
-   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
-   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
+   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
    CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit
    CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4
-   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
+   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
+   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
+   CSRRegister19_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
    CSRRegister19__internal_fu_read --> CSRUnit_CSRUnit1
    CSRUnit_CSRUnit1 --> CSRRegister19__fu_access_valid
    CSRUnit_CSRUnit1 --> MethodFilter19_method
@@ -5005,12 +5005,12 @@
    CSRUnit_CSRUnit1 --> MethodMap58_method
    CSRUnit_CSRUnit1 --> CSRRegister20__internal_fu_write
    CSRRegister20_read --> CSRUnit_CSRUnit1
-   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
-   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
-   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
+   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
    CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit
    CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4
-   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
+   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
+   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
+   CSRRegister20_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
    CSRRegister20__internal_fu_read --> CSRUnit_CSRUnit1
    CSRUnit_CSRUnit1 --> CSRRegister20__fu_access_valid
    CSRUnit_CSRUnit1 --> MethodFilter20_method
@@ -5050,12 +5050,12 @@
    CSRUnit_CSRUnit1 --> MethodMap70_method
    CSRUnit_CSRUnit1 --> CSRRegister24__internal_fu_write
    CSRRegister24_read --> CSRUnit_CSRUnit1
-   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
-   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
-   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
+   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
    CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit
    CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4
-   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit
+   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit
+   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
+   CSRRegister24_read --> TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit
    CSRRegister24__internal_fu_read --> CSRUnit_CSRUnit1
    CSRUnit_CSRUnit1 --> CSRRegister24__fu_access_valid
    CSRUnit_CSRUnit1 --> MethodFilter24_method
@@ -6029,12 +6029,12 @@
    Retirement_core_state --> CSRUnit_CSRUnit
    LSUDummy_LSUDummy --> Retirement_side_fx_guard
    CSRUnit_CSRUnit1 --> Retirement_side_fx_guard
-   TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3 --> Retirement_side_fx_guard
-   TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit --> Retirement_side_fx_guard
-   TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit --> Retirement_side_fx_guard
+   TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit --> Retirement_side_fx_guard
    TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit --> Retirement_side_fx_guard
    TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4 --> Retirement_side_fx_guard
-   TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit --> Retirement_side_fx_guard
+   TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit --> Retirement_side_fx_guard
+   TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3 --> Retirement_side_fx_guard
+   TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit --> Retirement_side_fx_guard
    Retirement_Retirement_NORMAL --> CSRRegister87_write
    CSRUnit_CSRUnit1 --> CSRRegister87__internal_fu_write
    CSRRegister87_read --> Retirement_Retirement_NORMAL
@@ -6168,97 +6168,97 @@
    FifoRS_take --> WakeupSelect6_WakeupSelect
    FifoRS_FifoRS --> WakeupSelect6_WakeupSelect
    TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy --> Forwarder10_write
-   TransactionManager_LSUDummy_LSUDummy_cond1 --> Forwarder10_write
    TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy --> Forwarder10_write
+   TransactionManager_LSUDummy_LSUDummy_cond1 --> Forwarder10_write
    Forwarder10_read --> ConnectTrans11_ConnectTrans
    WakeupSelect6_WakeupSelect --> LSUDummy_issue
    ConnectTrans5_ConnectTrans --> AddressTranslator1_request
-   AddressTranslator1_response --> TransactionManager_response_cond0_ConnectTrans
    AddressTranslator1_response --> TransactionManager_ConnectTrans_response_cond1
+   AddressTranslator1_response --> TransactionManager_response_cond0_ConnectTrans
    ConnectTrans5_ConnectTrans --> Forwarder11_write
-   Forwarder11_read --> TransactionManager_response_cond0_ConnectTrans
    Forwarder11_read --> TransactionManager_ConnectTrans_response_cond1
+   Forwarder11_read --> TransactionManager_response_cond0_ConnectTrans
+   TransactionManager_issue_cond1_LSUDummy --> LSURequester_issue
    TransactionManager_issue_cond2_LSUDummy --> LSURequester_issue
    TransactionManager_issue_cond0_LSUDummy --> LSURequester_issue
-   TransactionManager_issue_cond1_LSUDummy --> LSURequester_issue
    LSURequester_accept --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    LSURequester_accept --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
+   TransactionManager_issue_cond1_LSUDummy --> BasicFifo15_write
    TransactionManager_issue_cond2_LSUDummy --> BasicFifo15_write
    TransactionManager_issue_cond0_LSUDummy --> BasicFifo15_write
-   TransactionManager_issue_cond1_LSUDummy --> BasicFifo15_write
    BasicFifo15_read --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    BasicFifo15_read --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
+   CircularAllocator15_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator15_alloc --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator15_alloc --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator15_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator15_free --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    CircularAllocator15_free --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
    WakeupSelect6_WakeupSelect --> BasicFifo16_write
    BasicFifo16_read --> LSUDummy_LSUDummy1
+   BasicFifo16_read --> TransactionManager_issue_cond1_LSUDummy
    BasicFifo16_read --> TransactionManager_issue_cond2_LSUDummy
    BasicFifo16_read --> TransactionManager_issue_cond0_LSUDummy
-   BasicFifo16_read --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator16_alloc --> WakeupSelect6_WakeupSelect
    CircularAllocator16_free --> LSUDummy_LSUDummy1
+   CircularAllocator16_free --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator16_free --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator16_free --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator16_free --> TransactionManager_issue_cond1_LSUDummy
    Pipe7_read --> ConnectTrans5_ConnectTrans
    WakeupSelect6_WakeupSelect --> Pipe7_write
-   TransactionManager_response_cond0_ConnectTrans --> BasicFifo17_write
    TransactionManager_ConnectTrans_response_cond1 --> BasicFifo17_write
+   TransactionManager_response_cond0_ConnectTrans --> BasicFifo17_write
    BasicFifo17_read --> LSUDummy_LSUDummy1
+   BasicFifo17_read --> TransactionManager_issue_cond1_LSUDummy
    BasicFifo17_read --> TransactionManager_issue_cond2_LSUDummy
    BasicFifo17_read --> TransactionManager_issue_cond0_LSUDummy
-   BasicFifo17_read --> TransactionManager_issue_cond1_LSUDummy
-   CircularAllocator17_alloc --> TransactionManager_response_cond0_ConnectTrans
    CircularAllocator17_alloc --> TransactionManager_ConnectTrans_response_cond1
+   CircularAllocator17_alloc --> TransactionManager_response_cond0_ConnectTrans
    CircularAllocator17_free --> LSUDummy_LSUDummy1
+   CircularAllocator17_free --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator17_free --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator17_free --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator17_free --> TransactionManager_issue_cond1_LSUDummy
    LSUDummy_LSUDummy1 --> BasicFifo18_write
    WakeupSelect6_WakeupSelect --> BasicFifo18_write
+   TransactionManager_issue_cond1_LSUDummy --> BasicFifo18_write
    TransactionManager_issue_cond2_LSUDummy --> BasicFifo18_write
    TransactionManager_issue_cond0_LSUDummy --> BasicFifo18_write
-   TransactionManager_issue_cond1_LSUDummy --> BasicFifo18_write
    BasicFifo18_read --> TransactionManager_LSUDummy_LSUDummy_cond1
    CircularAllocator18_alloc --> LSUDummy_LSUDummy1
    CircularAllocator18_alloc --> WakeupSelect6_WakeupSelect
+   CircularAllocator18_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator18_alloc --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator18_alloc --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator18_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator18_free --> TransactionManager_LSUDummy_LSUDummy_cond1
+   TransactionManager_issue_cond1_LSUDummy --> BasicFifo19_write
    TransactionManager_issue_cond2_LSUDummy --> BasicFifo19_write
    TransactionManager_issue_cond0_LSUDummy --> BasicFifo19_write
-   TransactionManager_issue_cond1_LSUDummy --> BasicFifo19_write
    BasicFifo19_read --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    BasicFifo19_read --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
+   CircularAllocator19_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator19_alloc --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator19_alloc --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator19_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator19_free --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
    CircularAllocator19_free --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
    LSUDummy_LSUDummy1 --> BasicFifo20_write
    WakeupSelect6_WakeupSelect --> BasicFifo20_write
+   TransactionManager_issue_cond1_LSUDummy --> BasicFifo20_write
    TransactionManager_issue_cond2_LSUDummy --> BasicFifo20_write
    TransactionManager_issue_cond0_LSUDummy --> BasicFifo20_write
-   TransactionManager_issue_cond1_LSUDummy --> BasicFifo20_write
    BasicFifo20_read --> TransactionManager_LSUDummy_LSUDummy_cond1
    CircularAllocator20_alloc --> LSUDummy_LSUDummy1
    CircularAllocator20_alloc --> WakeupSelect6_WakeupSelect
+   CircularAllocator20_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator20_alloc --> TransactionManager_issue_cond2_LSUDummy
    CircularAllocator20_alloc --> TransactionManager_issue_cond0_LSUDummy
-   CircularAllocator20_alloc --> TransactionManager_issue_cond1_LSUDummy
    CircularAllocator20_free --> TransactionManager_LSUDummy_LSUDummy_cond1
    TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy --> BasicFifo21_write
-   TransactionManager_LSUDummy_LSUDummy_cond1 --> BasicFifo21_write
    TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy --> BasicFifo21_write
+   TransactionManager_LSUDummy_LSUDummy_cond1 --> BasicFifo21_write
    BasicFifo21_read --> ConnectTrans7_ConnectTrans
    Retirement_Retirement_RESUME <--> BasicFifo21_clear
    CircularAllocator21_alloc --> TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy
-   CircularAllocator21_alloc --> TransactionManager_LSUDummy_LSUDummy_cond1
    CircularAllocator21_alloc --> TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy
+   CircularAllocator21_alloc --> TransactionManager_LSUDummy_LSUDummy_cond1
    CircularAllocator21_free --> ConnectTrans7_ConnectTrans
    Retirement_Retirement_RESUME <--> CircularAllocator21_clear
    RSSelection_RSSelection_0_3 <--> CSRUnit_select
@@ -6287,44 +6287,44 @@
    TransactionManager_response_cond0_ConnectTrans1 <--> AddressTranslator_response_cond0
    TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy <--> LSUDummy_LSUDummy_cond0
    TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy <--> LSUDummy_LSUDummy_cond0
+   TransactionManager_issue_cond1_LSUDummy <--> LSUDummy_LSUDummy3
    TransactionManager_issue_cond2_LSUDummy <--> LSUDummy_LSUDummy3
    TransactionManager_issue_cond0_LSUDummy <--> LSUDummy_LSUDummy3
-   TransactionManager_issue_cond1_LSUDummy <--> LSUDummy_LSUDummy3
    TransactionManager_DecodeStage_RollbackTagger <--> DecodeStage_DecodeStage
    TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit_cond1
-   TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3 <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
-   TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
-   TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
+   TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
    TransactionManager_PrivilegedFuncUnit_cond0_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
    TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond4 <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
-   TransactionManager_PrivilegedFuncUnit_cond1_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
+   TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
+   TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3 <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
+   TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit2
    TransactionManager_ROBAllocation_commit_checkpoint_cond1_Renaming <--> Renaming_Renaming
    TransactionManager_ROBAllocation_Renaming_commit_checkpoint_cond0 <--> Renaming_Renaming
    TransactionManager_ROBAllocation_Renaming_commit_checkpoint_cond0 <--> CheckpointRAT_commit_checkpoint_cond0
    TransactionManager_tag_cond1_InstructionTagger <--> InstructionTagger_InstructionTagger
    TransactionManager_tag_cond0_InstructionTagger <--> InstructionTagger_InstructionTagger
+   TransactionManager_Fetch_Stage1_Fetch_Stage1_cond0 <--> FetchUnit_Fetch_Stage1_cond0
    TransactionManager_issue_cond2_LSUDummy <--> LSURequester_issue_cond2
    TransactionManager_PrivilegedFuncUnit_cond5_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit_cond5
-   TransactionManager_Fetch_Stage1_Fetch_Stage1_cond0 <--> FetchUnit_Fetch_Stage1_cond0
    TransactionManager_ConnectTrans_response_cond1 <--> AddressTranslator1_response_cond1
    TransactionManager_PrivilegedFuncUnit_cond2_PrivilegedFuncUnit <--> PrivilegedFuncUnit_PrivilegedFuncUnit_cond2
    TransactionManager_ROBAllocation_commit_checkpoint_cond1_Renaming <--> ROBAllocation_ROBAllocation
    TransactionManager_ROBAllocation_Renaming_commit_checkpoint_cond0 <--> ROBAllocation_ROBAllocation
    TransactionManager_response_cond1_ConnectTrans <--> AddressTranslator_response_cond1
    TransactionManager_tag_cond0_InstructionTagger <--> CheckpointRAT_tag_cond0
-   TransactionManager_response_cond1_ConnectTrans <--> ConnectTrans_ConnectTrans
    TransactionManager_response_cond0_ConnectTrans1 <--> ConnectTrans_ConnectTrans
+   TransactionManager_response_cond1_ConnectTrans <--> ConnectTrans_ConnectTrans
    TransactionManager_DecodeStage_RollbackTagger <--> RollbackTagger_RollbackTagger1
    TransactionManager_LSUDummy_LSUDummy_cond1 <--> LSUDummy_LSUDummy_cond1
-   TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy <--> LSURequester_accept_cond0
-   TransactionManager_response_cond0_ConnectTrans <--> ConnectTrans6_ConnectTrans
-   TransactionManager_ConnectTrans_response_cond1 <--> ConnectTrans6_ConnectTrans
-   TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy <--> LSUDummy_LSUDummy2
-   TransactionManager_LSUDummy_LSUDummy_cond1 <--> LSUDummy_LSUDummy2
-   TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy <--> LSUDummy_LSUDummy2
    TransactionManager_Fetch_Stage1_Fetch_Stage1_cond0 <--> FetchUnit_Fetch_Stage1
    TransactionManager_Fetch_Stage1_cond1_Fetch_Stage1 <--> FetchUnit_Fetch_Stage1
+   TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy <--> LSURequester_accept_cond0
+   TransactionManager_LSUDummy_cond0_accept_cond0_LSUDummy <--> LSUDummy_LSUDummy2
+   TransactionManager_accept_cond1_LSUDummy_cond0_LSUDummy <--> LSUDummy_LSUDummy2
+   TransactionManager_LSUDummy_LSUDummy_cond1 <--> LSUDummy_LSUDummy2
    TransactionManager_issue_cond0_LSUDummy <--> LSURequester_issue_cond0
+   TransactionManager_ConnectTrans_response_cond1 <--> ConnectTrans6_ConnectTrans
+   TransactionManager_response_cond0_ConnectTrans <--> ConnectTrans6_ConnectTrans
    TransactionManager_PrivilegedFuncUnit_PrivilegedFuncUnit_cond3 <--> PrivilegedFuncUnit_PrivilegedFuncUnit_cond3
    TransactionManager_tag_cond1_InstructionTagger <--> CheckpointRAT_tag_cond1
    TransactionManager_ROBAllocation_commit_checkpoint_cond1_Renaming <--> CheckpointRAT_commit_checkpoint_cond1
