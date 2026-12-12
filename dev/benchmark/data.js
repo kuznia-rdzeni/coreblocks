@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797101416895,
+  "lastUpdate": 1797101419244,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -93352,6 +93352,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 1091,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 5,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "da4f07cdc01b85319b8575d7c39eddb79bf29fb1",
+          "message": "frontend/bpu: add main BTB and bimodal predictor (#1120)\n\n* bimodal predictor\n\n* main btb\n\n* configuration\n\n* fix tests\n\n* use extract_lowest_set_bit\n\n* add schedule_before\n\n* wip\n\n* re-add schedule_before\n\n* add a comment to test_core",
+          "timestamp": "2026-12-12T15:19:20Z",
+          "tree_id": "cfec3b1904ef289499d0817672aee7464f41b2c8",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/da4f07cdc01b85319b8575d7c39eddb79bf29fb1"
+        },
+        "date": 1797101418563,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 42.67,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 54559,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 17641,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 1112,
             "unit": "Slice"
           },
           {
