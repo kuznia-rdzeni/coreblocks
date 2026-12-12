@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797101406497,
+  "lastUpdate": 1797101409296,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -97612,6 +97612,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "LUTs used as carry: (ECP5)",
             "value": 526,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as ram: (ECP5)",
+            "value": 1264,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as DFF: (ECP5)",
+            "value": 3589,
+            "unit": "LUT"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "da4f07cdc01b85319b8575d7c39eddb79bf29fb1",
+          "message": "frontend/bpu: add main BTB and bimodal predictor (#1120)\n\n* bimodal predictor\n\n* main btb\n\n* configuration\n\n* fix tests\n\n* use extract_lowest_set_bit\n\n* add schedule_before\n\n* wip\n\n* re-add schedule_before\n\n* add a comment to test_core",
+          "timestamp": "2026-12-12T15:19:20Z",
+          "tree_id": "cfec3b1904ef289499d0817672aee7464f41b2c8",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/da4f07cdc01b85319b8575d7c39eddb79bf29fb1"
+        },
+        "date": 1797101408614,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 71.3,
+            "unit": "MHz"
+          },
+          {
+            "name": "Device utilisation: (ECP5)",
+            "value": 8720,
+            "unit": "LUT4"
+          },
+          {
+            "name": "LUTs used as carry: (ECP5)",
+            "value": 552,
             "unit": "LUT"
           },
           {
