@@ -276,6 +276,9 @@ class FetchTargetQueue(Elaboratable):
             m.d.av_comb += alloc_fetch_bypass.eq(ret)
             m.d.sync += alloc_ptr.eq(alloc_ptr + 1)
 
+        # FTQ_Alloc's readiness depends on the correction running
+        self.bpu_correct_fetch_target.schedule_before(ftq_alloc_transaction)
+
         # FTQ_Send_Fetch_Requests follows fetch_ptr and sends requests to IFU. It has its data
         # bypassed from FTQ_Alloc.
         early_fetch = Signal()
