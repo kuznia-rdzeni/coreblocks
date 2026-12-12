@@ -183,6 +183,9 @@ class TestCoreAsmSourceBase(TestCoreBase):
             assert self.get_arch_reg_val(sim, reg_id) == val, "Bad register value"
 
 
+# The default branch predictors in the "full" configuration take many cycles
+# to initialize. We don't need to exercise them here, so use a core configuration
+# without the predictors.
 full_test_core = configurations.full.replace(
     bpu_config=replace(configurations.full.bpu_config, cfi_predictor=None, direction_predictor=None)
 )
