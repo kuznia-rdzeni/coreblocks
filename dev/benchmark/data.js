@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796421619722,
+  "lastUpdate": 1797038354298,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31445,6 +31445,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/2c1474cb9c5fb4d3c85502db0f90db4a3d30696c"
         },
         "date": 1796421593899,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1954603155413166,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.6915417102561122,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.431394412438828,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.24633219436832549,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.7654881714808521,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5616613418530352,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.8525087300128653,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "150b985ac5964527abb9ed7a848168b7e6e349bd",
+          "message": "migrate from classmethod to staticmethod where possible (#1182)",
+          "timestamp": "2026-12-11T23:08:32Z",
+          "tree_id": "7699072def306991e27276f3f1bdf0de85d6de3a",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/150b985ac5964527abb9ed7a848168b7e6e349bd"
+        },
+        "date": 1797038343560,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
