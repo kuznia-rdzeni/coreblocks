@@ -5,7 +5,7 @@ from coreblocks.params import GenParams
 from coreblocks.arch import *
 from coreblocks.interface.views import CircularBufferPointer
 from transactron.utils import LayoutList, LayoutListField, layout_subset
-from transactron.utils.transactron_helpers import make_layout
+from transactron.utils.transactron_helpers import extend_layout, make_layout
 
 __all__ = [
     "CommonLayoutFields",
@@ -669,6 +669,12 @@ class BranchPredictionLayouts:
         self.meta: LayoutListField = ("meta", gen_params.bpd_meta_width)
         """Per-block predictor metadata returned to the BPU for training."""
 
+        self.fetch_address = make_layout(fields.pc)
+        """Next fetch address, as held by the fetch address unit."""
+
+        self.fetch_address_redirect = extend_layout(self.fetch_address, ("pc_valid", 1))
+        """pc_valid low - invalidate the fetch address and wait for a later redirect."""
+
         self.request = make_layout(fields.pc, fields.ftq_ptr)
 
         self.fetch_target = make_layout(fields.pc, fields.ftq_ptr)
@@ -764,10 +770,6 @@ class FetchLayouts:
         )
         """redirect - steer fetch to cfi_target; stall - rewind, but wait for the backend
         to resume (fault or unsafe instruction). Both drop the FTQ entries after ftq_ptr."""
-        self.redirect = make_layout(fields.pc)
-
-        self.ifu_redirect = make_layout(fields.pc, ("pc_valid", 1))
-
         # The ftq_ptr points to an FTQ entry such that no newer entries contain instructions that will be
         # (or have already been) committed before the instruction the core is being redirected to.
         self.backend_redirect = make_layout(fields.ftq_ptr, fields.pc)
