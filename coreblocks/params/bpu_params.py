@@ -1,7 +1,9 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-
 from typing import TYPE_CHECKING
+
+from coreblocks.frontend.bpu.history import BranchHistory, CachedHistory, FoldedHistoryConfig
+from coreblocks.frontend.bpu.history_encoding import HistoryEncoding, TakenBranchHistory
 
 if TYPE_CHECKING:
     from coreblocks.params.genparams import GenParams
@@ -16,6 +18,7 @@ __all__ = [
     "FastPredictorConfig",
     "CfiPredictorConfig",
     "DirectionPredictorConfig",
+    "HistoryConfig",
     "BranchPredictionConfig",
     "MicroBTBConfig",
     "RASConfig",
@@ -43,6 +46,10 @@ class BPUComponentConfig(ABC):
 @dataclass(frozen=True)
 class BPUPredictorConfig(BPUComponentConfig):
     """Configuration and factory for a predictor in the BPU pipeline."""
+
+    def folded_histories(self) -> tuple[FoldedHistoryConfig, ...]:
+        """Folds in the order expected by this predictor at lookup."""
+        return ()
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> "BPUComponent":
@@ -186,6 +193,12 @@ class RASConfig:
 
 
 @dataclass(frozen=True)
+class HistoryConfig:
+    encoding: HistoryEncoding = TakenBranchHistory()
+    storage: type[BranchHistory] = CachedHistory
+
+
+@dataclass(frozen=True)
 class BranchPredictionConfig:
     """Configuration of the branch prediction unit and all of its sub-predictors."""
 
@@ -194,6 +207,8 @@ class BranchPredictionConfig:
     fast_predictor: FastPredictorConfig = MicroBTBConfig()
     cfi_predictor: CfiPredictorConfig | None = None
     direction_predictor: DirectionPredictorConfig | None = None
+
+    history: HistoryConfig = HistoryConfig()
 
     def components(self) -> tuple[BPUPredictorConfig, ...]:
         return tuple(
@@ -213,8 +228,18 @@ class BranchPredictionConfig:
     def bpd_meta_width(self, fetch_width: int) -> int:
         return sum(component.meta_width(fetch_width, self.candidate_count()) for component in self.components())
 
+    def folded_histories(self) -> tuple[FoldedHistoryConfig, ...]:
+        """Requested folds in predictor order, including duplicates."""
+        return tuple(fold for component in self.components() for fold in component.folded_histories())
+
+    def make_history(self) -> BranchHistory | None:
+        folds = self.folded_histories()
+        return self.history.storage(folds, self.history.encoding.width) if folds else None
+
     def validate(self):
         self.ras.validate()
+        if self.history.encoding.width < 1:
+            raise ValueError("History encoding must produce at least one bit")
 
         if (self.cfi_predictor is None) != (self.direction_predictor is None):
             raise ValueError("CFI and direction predictors must either both be configured or both be omitted")
