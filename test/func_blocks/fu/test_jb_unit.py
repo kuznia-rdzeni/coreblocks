@@ -18,6 +18,7 @@ from coreblocks.arch import Funct3, OpType, ExceptionCause
 from coreblocks.interface.keys import (
     ActiveTagsKey,
     PredictedJumpTargetKey,
+    BranchRedirectKey,
     BranchResolveKey,
     RollbackKey,
     UnsafeInstructionResolvedKey,
@@ -44,6 +45,7 @@ class JumpBranchWrapper(FuncUnit, Elaboratable):
             layouts.predicted_jump_target_req, layouts.predicted_jump_target_resp
         )
         self.active_tags = Method(o=self.gp.get(RATLayouts).get_active_tags_out)
+        self.redirect_branch = Method(i=self.gp.get(FetchLayouts).branch_redirect)
         self.rollback_handler = Method(i=self.gp.get(RATLayouts).rollback_in)
         self.unsafe_resolved = Method(i=self.gp.get(FetchLayouts).backend_redirect)
 
@@ -53,6 +55,7 @@ class JumpBranchWrapper(FuncUnit, Elaboratable):
         DependencyContext.get().add_dependency(BranchResolveKey(), self.fifo_branch_resolved.write)
         DependencyContext.get().add_dependency(ActiveTagsKey(), self.active_tags)
         DependencyContext.get().add_dependency(RollbackKey(), self.rollback_handler)
+        DependencyContext.get().add_dependency(BranchRedirectKey(), self.redirect_branch)
         DependencyContext.get().add_dependency(UnsafeInstructionResolvedKey(), self.unsafe_resolved)
 
         self.jb = JumpBranchFuncUnit(gen_params)
@@ -84,6 +87,10 @@ class JumpBranchWrapper(FuncUnit, Elaboratable):
         @def_method(m, self.active_tags)
         def _():
             return {"active_tags": [1 for _ in range(self.gp.tag_count)]}
+
+        @def_method(m, self.redirect_branch)
+        def _(arg):
+            pass
 
         @def_method(m, self.rollback_handler)
         def _(arg):
