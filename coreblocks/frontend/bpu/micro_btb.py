@@ -35,7 +35,9 @@ class MicroBTB(FastPredictor):
     """
 
     def __init__(self, gen_params: GenParams, config: MicroBTBConfig):
-        super().__init__(gen_params, meta_width=config.meta_width(gen_params.fetch_width))
+        super().__init__(
+            gen_params, meta_width=config.meta_width(gen_params.fetch_width, gen_params.bpu_config.candidate_count())
+        )
 
         self.num_entries = 2**config.entries_log
         self.useful_cnt_width = config.useful_cnt_width

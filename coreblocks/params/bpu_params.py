@@ -28,8 +28,12 @@ __all__ = [
 class BPUComponentConfig(ABC):
     """Configuration for a BPU component."""
 
-    def meta_width(self, fetch_width: int) -> int:
-        """Bits of prediction metadata this component needs back for training."""
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
+        """Bits of prediction metadata this component needs back for training.
+
+        `candidate_count` is the number of CFI candidates the CFI predictor offers per
+        fetch block, or zero without one.
+        """
         return 0
 
     def validate(self) -> None:
@@ -119,7 +123,7 @@ class MainBTBConfig(CfiPredictorConfig):
     instruction width. The remaining high bits are reconstructed from the fetch block
     address and a two-bit carry."""
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         from coreblocks.arch import CfiType
 
         position_width = (fetch_width - 1).bit_length()
@@ -154,7 +158,7 @@ class BimodalConfig(DirectionPredictorConfig):
     counter_width: int = 2
     """Width of each saturating direction counter."""
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         return fetch_width * self.counter_width
 
     def validate(self):
@@ -202,8 +206,12 @@ class BranchPredictionConfig:
             if component is not None
         )
 
+    def candidate_count(self) -> int:
+        """CFI candidates per fetch block that the CFI predictor offers, zero without one."""
+        return self.cfi_predictor.candidate_count() if self.cfi_predictor is not None else 0
+
     def bpd_meta_width(self, fetch_width: int) -> int:
-        return sum(component.meta_width(fetch_width) for component in self.components())
+        return sum(component.meta_width(fetch_width, self.candidate_count()) for component in self.components())
 
     def validate(self):
         self.ras.validate()

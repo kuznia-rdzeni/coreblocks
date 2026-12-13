@@ -28,7 +28,7 @@ from coreblocks.priv.csr.csr_instances import CSRInstances
 class DummyMicroBTBConfig(MicroBTBConfig):
     META_WIDTH = 8
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         return self.META_WIDTH
 
 
