@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797101419244,
+  "lastUpdate": 1797291168133,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31573,6 +31573,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/da4f07cdc01b85319b8575d7c39eddb79bf29fb1"
         },
         "date": 1797101391431,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1979949115580324,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.8470007593014427,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.4336145923811887,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.3196745302347363,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.8174965976899187,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5965051179098569,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.860894580549369,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4db686211188da293cc02a04ef07f5adce66bfd9",
+          "message": "frontend: separate speculation rollback from branch redirection (#1185)",
+          "timestamp": "2026-12-14T21:03:39Z",
+          "tree_id": "cce920b860a4e79ffdb02d3f84216c0fd1de484e",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/4db686211188da293cc02a04ef07f5adce66bfd9"
+        },
+        "date": 1797291155641,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
