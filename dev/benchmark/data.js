@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797291172817,
+  "lastUpdate": 1797291175130,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -102387,6 +102387,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 152,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 0,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4db686211188da293cc02a04ef07f5adce66bfd9",
+          "message": "frontend: separate speculation rollback from branch redirection (#1185)",
+          "timestamp": "2026-12-14T21:03:39Z",
+          "tree_id": "cce920b860a4e79ffdb02d3f84216c0fd1de484e",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/4db686211188da293cc02a04ef07f5adce66bfd9"
+        },
+        "date": 1797291174491,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 71.1,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 8861,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 3664,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 153,
             "unit": "Slice"
           },
           {
