@@ -20,7 +20,7 @@ dependencies = [
     "amaranth-stubs~=0.5.0.3",
     "amaranth-yosys==0.50.0.0.post129",
     "dataclasses-json==0.6.3",
-    "transactron @ git+https://github.com/kuznia-rdzeni/transactron.git@373e6e903842644f404c75f07eea5686a67ce491",
+    "transactron @ git+https://github.com/kuznia-rdzeni/transactron.git@9f6df9794fe50ebcfb8d1bea53d737683997338f",
 ]
 license = "BSD-3-Clause"
 license-files = [ "LICENSE" ]
