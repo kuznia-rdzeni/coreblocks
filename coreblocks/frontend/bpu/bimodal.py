@@ -27,7 +27,7 @@ class Bimodal(DirectionPredictor):
 
         super().__init__(
             gen_params,
-            meta_width=config.meta_width(gen_params.fetch_width),
+            meta_width=config.meta_width(gen_params.fetch_width, gen_params.bpu_config.candidate_count()),
             candidate_count=cfi_config.candidate_count(),
         )
 

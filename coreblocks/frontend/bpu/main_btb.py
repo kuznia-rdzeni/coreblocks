@@ -41,7 +41,7 @@ class MainBTB(CfiPredictor):
     def __init__(self, gen_params: GenParams, config: MainBTBConfig):
         super().__init__(
             gen_params,
-            meta_width=config.meta_width(gen_params.fetch_width),
+            meta_width=config.meta_width(gen_params.fetch_width, gen_params.bpu_config.candidate_count()),
             candidate_count=config.candidate_count(),
         )
 
