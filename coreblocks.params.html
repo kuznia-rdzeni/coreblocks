@@ -103,8 +103,10 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.BPUComponentConfig.meta_width">
-<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BPUComponentConfig.meta_width" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidate_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BPUComponentConfig.meta_width" title="Link to this definition"></a></dt>
 <dd><p>Bits of prediction metadata this component needs back for training.</p>
+<p><cite>candidate_count</cite> is the number of CFI candidates the CFI predictor offers per
+fetch block, or zero without one.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -155,8 +157,10 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.BimodalConfig.meta_width">
-<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.meta_width" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidate_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BimodalConfig.meta_width" title="Link to this definition"></a></dt>
 <dd><p>Bits of prediction metadata this component needs back for training.</p>
+<p><cite>candidate_count</cite> is the number of CFI candidates the CFI predictor offers per
+fetch block, or zero without one.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -187,6 +191,12 @@
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.BranchPredictionConfig.bpd_meta_width">
 <span class="sig-name descname"><span class="pre">bpd_meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BranchPredictionConfig.bpd_meta_width" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="coreblocks.params.bpu_params.BranchPredictionConfig.candidate_count">
+<span class="sig-name descname"><span class="pre">candidate_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.BranchPredictionConfig.candidate_count" title="Link to this definition"></a></dt>
+<dd><p>CFI candidates per fetch block that the CFI predictor offers, zero without one.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.BranchPredictionConfig.cfi_predictor">
@@ -300,8 +310,10 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="coreblocks.params.bpu_params.MainBTBConfig.meta_width">
-<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.meta_width" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">meta_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fetch_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidate_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#coreblocks.params.bpu_params.MainBTBConfig.meta_width" title="Link to this definition"></a></dt>
 <dd><p>Bits of prediction metadata this component needs back for training.</p>
+<p><cite>candidate_count</cite> is the number of CFI candidates the CFI predictor offers per
+fetch block, or zero without one.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1275,7 +1287,7 @@ when creating an instance of a instruction) full-size values should be always us
 
   <div role="contentinfo">
     <p>&#169; Copyright Kuźnia Rdzeni, 2026.
-      <span class="lastupdated">Last updated on 17:10 2026-12-12.
+      <span class="lastupdated">Last updated on 22:23 2026-12-14.
       </span></p>
   </div>
 
