@@ -96,8 +96,8 @@ class FetchTargetQueue(Elaboratable):
     """Request a branch prediction for the given PC and FTQ pointer."""
     bpu_update: Required[Method]
     """Train the branch predictor with a resolved branch."""
-    bpu_flush: Required[Method]
-    """Flush pending branch prediction requests (called on any redirect)."""
+    bpu_recover: Required[Method]
+    """Flush pending branch prediction requests and get the context for the redirect PC (called on any redirect)."""
 
     ifu_writeback: Provided[Method]
     """
@@ -151,13 +151,13 @@ class FetchTargetQueue(Elaboratable):
         self.ifu_writeback = Method(i=fetch_layouts.fetch_writeback)
 
         bpu_layouts = self.gen_params.get(BranchPredictionLayouts)
-        self.bpu_request = Method(i=bpu_layouts.request)
+        self.bpu_request = Method(i=bpu_layouts.request, o=bpu_layouts.checkpoint_layout)
         self.bpu_fetch_target = Method(i=bpu_layouts.fetch_target)
         self.bpu_correct_fetch_target = Method(i=bpu_layouts.fetch_target)
         self.bpu_prediction_details = Method(i=bpu_layouts.prediction_details)
         self.check_stale = Methods(2, i=fetch_layouts.check_stale_req, o=fetch_layouts.check_stale_resp)
         self.bpu_update = Method(i=bpu_layouts.update)
-        self.bpu_flush = Method()
+        self.bpu_recover = Method(i=bpu_layouts.recover, o=bpu_layouts.recovery_result)
         self.read_prediction = Method(i=fetch_layouts.read_prediction_req, o=fetch_layouts.bpu_prediction)
 
         self.ras_peek = Method(o=fetch_layouts.ras_top)
@@ -219,6 +219,14 @@ class FetchTargetQueue(Elaboratable):
         train_status = Array(
             Signal(train_status_layout, name=f"train_status_{i}") for i in range(self.gen_params.ftq_size)
         )
+        checkpoint_mem = None
+        if bpu_layouts.checkpoint_layout.size:
+            m.submodules.checkpoint_mem = checkpoint_mem = memory.Memory(
+                shape=bpu_layouts.checkpoint_layout,
+                depth=self.gen_params.ftq_size,
+                init=[],
+            )
+
         m.submodules.ras = ras = RAS(self.gen_params, self.gen_params.bpu_config.ras)
         m.submodules.ras_checkpoint = ras_checkpoint = MemoryBank(
             shape=ras.state_layout, depth=self.gen_params.ftq_size
@@ -234,8 +242,8 @@ class FetchTargetQueue(Elaboratable):
         )
 
         @def_method(m, self.bpu_correct_fetch_target)
-        def _(pc, ftq_ptr):
-            fetch_address_unit.bpu_redirect(m, pc=pc)
+        def _(pc, ftq_ptr, context):
+            fetch_address_unit.bpu_redirect(m, pc=pc, context=context)
 
             corrected_ptr = FTQPtr(ftq_ptr, gen_params=self.gen_params)
             younger_ptr = FTQPtr(gen_params=self.gen_params)
@@ -263,8 +271,12 @@ class FetchTargetQueue(Elaboratable):
 
             ret = fetch_address_unit.read(m)
 
-            self.bpu_request(m, pc=ret.pc, ftq_ptr=alloc_ptr)
+            checkpoint = self.bpu_request(m, pc=ret.pc, ftq_ptr=alloc_ptr, context=ret.context)
             pc_mem.write(m, ftq_ptr=alloc_ptr, data=ret.pc)
+            if checkpoint_mem is not None:
+                write = checkpoint_mem.write_port()
+                m.d.av_comb += [write.addr.eq(alloc_ptr.ptr), write.data.eq(checkpoint)]
+                m.d.comb += write.en.eq(1)
             m.d.sync += [
                 train_status[alloc_ptr.ptr].valid.eq(0),
                 train_status[alloc_ptr.ptr].branch_mask.eq(0),
@@ -300,8 +312,8 @@ class FetchTargetQueue(Elaboratable):
         ftq_alloc_transaction.schedule_before(send_fetch_req_transaction)
 
         @def_method(m, self.bpu_fetch_target)
-        def _(pc, ftq_ptr):
-            fetch_address_unit.write(m, pc=pc)
+        def _(pc, ftq_ptr, context):
+            fetch_address_unit.write(m, pc=pc, context=context)
 
         @def_method(m, self.bpu_prediction_details)
         def _(ftq_ptr, pc, prediction, meta):
@@ -352,8 +364,17 @@ class FetchTargetQueue(Elaboratable):
 
         @def_method(m, redirect_and_rollback, nonexclusive=True, combiner=prefer_backend)
         def _(arg):
-            self.bpu_flush(m)
-            fetch_address_unit.redirect(m, pc=arg.pc, pc_valid=~arg.stall)
+            checkpoint = {}
+            if checkpoint_mem is not None:
+                # The read is asynchronous on purpose: a redirect needs the checkpoint in the same cycle.
+                read = checkpoint_mem.read_port(domain="comb")
+                m.d.av_comb += read.addr.eq(arg.ftq_ptr.ptr)
+                checkpoint = read.data
+
+            recovered = self.bpu_recover(
+                m, checkpoint=checkpoint, cfi_type=arg.cfi_type, cfi_target=arg.pc, taken=arg.taken, stall=arg.stall
+            )
+            fetch_address_unit.redirect(m, pc=arg.pc, context=recovered.context, pc_valid=~arg.stall)
 
             next_ptr = FTQPtr(gen_params=self.gen_params)
             m.d.av_comb += next_ptr.eq(FTQPtr(arg.ftq_ptr, gen_params=self.gen_params) + 1)

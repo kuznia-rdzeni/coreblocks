@@ -29,18 +29,20 @@ class BranchPredictionUnit(Elaboratable):
     """Replace an FTQ entry's next fetch PC with S2's prediction when it differs from S1's."""
     write_prediction_details: Required[Method]
     update: Provided[Method]
-    flush: Provided[Method]
-    """Discard every request in the BPU, including one made in the same cycle, except that cycle's fetch targets."""
+    recover: Provided[Method]
+    """Discard every request in the BPU, including one made in the same cycle, except that cycle's fetch targets.
+    Return the context for the redirect PC."""
 
     def __init__(self, gen_params: GenParams) -> None:
         self.gen_params = gen_params
         self.layouts = gen_params.get(BranchPredictionLayouts)
-        self.request = Method(i=self.layouts.request)
+        self.history = gen_params.bpu_config.make_history()
+        self.request = Method(i=self.layouts.request, o=self.layouts.checkpoint_layout)
         self.write_fetch_target = Method(i=self.layouts.fetch_target)
         self.correct_fetch_target = Method(i=self.layouts.fetch_target)
         self.write_prediction_details = Method(i=self.layouts.prediction_details)
         self.update = Method(i=self.layouts.update)
-        self.flush = Method()
+        self.recover = Method(i=self.layouts.recover, o=self.layouts.recovery_result)
 
         self.perf_requests = HwCounter("frontend.bpu.requests", "Prediction requests accepted by the BPU")
         self.perf_s1_redirects = HwCounter(
@@ -147,6 +149,7 @@ class BranchPredictionUnit(Elaboratable):
             fields.ftq_ptr,
             ("fallthrough", xlen),
             ("entry_idx", self.gen_params.fetch_width_log),
+            self.layouts.context,
         ]
 
         m.submodules.fast_predictor = fast = config.fast_predictor.get_module(self.gen_params)
@@ -177,10 +180,10 @@ class BranchPredictionUnit(Elaboratable):
                 pipe.clear(m)
 
         live = Signal()
-        m.d.comb += live.eq(~self.flush.run)
+        m.d.comb += live.eq(~self.recover.run)
 
         @def_method(m, self.request)
-        def _(pc, ftq_ptr):
+        def _(pc, ftq_ptr, context):
             for component in components:
                 component.request_s0(m, pc=pc)
             self.perf_requests.incr(m)
@@ -190,7 +193,9 @@ class BranchPredictionUnit(Elaboratable):
                 ftq_ptr=ftq_ptr,
                 fallthrough=fparams.pc_from_fb(fparams.fb_addr(pc) + 1, 0),
                 entry_idx=fparams.fb_instr_idx(pc),
+                context=context,
             )
+            return self.history.checkpoint(context) if self.history else {}
 
         with Transaction(name="BPU_S1").always_body(m, log, ready=s1_pipe.read.ready):
             stage = s1_pipe.read(m)
@@ -206,7 +211,7 @@ class BranchPredictionUnit(Elaboratable):
                 next_pc.eq(Mux(usable, fast_prediction.target, stage.fallthrough)),
             ]
             self.perf_s1_redirects.incr(m, enable_call=live & usable)
-            self.write_fetch_target(m, pc=next_pc, ftq_ptr=stage.ftq_ptr)
+            self.write_fetch_target(m, pc=next_pc, ftq_ptr=stage.ftq_ptr, context=stage.context)
 
             if backing is not None:
                 cfi, direction, s2_pipe = backing
@@ -219,6 +224,7 @@ class BranchPredictionUnit(Elaboratable):
                     fallthrough=stage.fallthrough,
                     entry_idx=stage.entry_idx,
                     s1_next_pc=next_pc,
+                    context=stage.context,
                     fast_meta=fast_prediction.meta,
                 )
             else:
@@ -264,7 +270,7 @@ class BranchPredictionUnit(Elaboratable):
                     )
 
                 with m.If(correction):
-                    self.correct_fetch_target(m, pc=next_pc, ftq_ptr=stage.ftq_ptr)
+                    self.correct_fetch_target(m, pc=next_pc, ftq_ptr=stage.ftq_ptr, context=stage.context)
                     discard(m)
 
         @def_method(m, self.update)
@@ -293,8 +299,9 @@ class BranchPredictionUnit(Elaboratable):
                 )
                 offset += component.meta_width
 
-        @def_method(m, self.flush, nonexclusive=True)
-        def _():
+        @def_method(m, self.recover)
+        def _(checkpoint, cfi_type, cfi_target, taken, stall):
             discard(m)
+            return {"context": self.history.restore(checkpoint) if self.history else {}}
 
         return m

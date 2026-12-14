@@ -441,13 +441,13 @@ class TestBranchPredictionUnit(TestCaseWithSimulator):
         self.details: deque[dict] = deque()
 
     @def_method_mock(lambda self: self.bpu.write_fetch_target)
-    def write_fetch_target_mock(self, pc, ftq_ptr):
+    def write_fetch_target_mock(self, pc, ftq_ptr, context):
         @MethodMock.effect
         def eff():
             self.targets.append({"pc": pc, "ftq_ptr": ftq_ptr, "correction": 0})
 
     @def_method_mock(lambda self: self.bpu.correct_fetch_target)
-    def correct_fetch_target_mock(self, pc, ftq_ptr):
+    def correct_fetch_target_mock(self, pc, ftq_ptr, context):
         @MethodMock.effect
         def eff():
             self.targets.append({"pc": pc, "ftq_ptr": ftq_ptr, "correction": 1})
@@ -678,7 +678,7 @@ class TestBranchPredictionUnit(TestCaseWithSimulator):
 
         async def proc(sim: TestbenchContext):
             await self.bpu.request.call(sim, pc=PC, ftq_ptr={"ptr": 0, "parity": 0})
-            await self.bpu.flush.call(sim)
+            await self.bpu.recover.call(sim, stall=1)
             for _ in range(5):
                 await sim.tick()
             assert list(self.targets) == [{"pc": 0x280, "ftq_ptr": {"ptr": 0, "parity": 0}, "correction": 0}]
@@ -699,7 +699,7 @@ class TestBranchPredictionUnit(TestCaseWithSimulator):
             await self.bpu.request.call(sim, pc=PC, ftq_ptr={"ptr": 7, "parity": 0})
             for _ in range(cycles_before_flush):
                 await sim.tick()
-            await self.bpu.flush.call(sim)
+            await self.bpu.recover.call(sim, stall=1)
             self.targets.clear()
             self.details.clear()
             for _ in range(5):
@@ -727,12 +727,10 @@ class TestBranchPredictionUnit(TestCaseWithSimulator):
         )
 
         async def proc(sim: TestbenchContext):
-            await (
-                CallTrigger(sim)
-                .call(self.bpu.request, pc=PC, ftq_ptr={"ptr": 0, "parity": 0})
-                .call(self.bpu.flush)
-                .until_all_done()
+            req, recovery = await (
+                CallTrigger(sim).call(self.bpu.request, pc=PC, ftq_ptr={"ptr": 0, "parity": 0}).call(self.bpu.recover)
             )
+            assert req is not None and recovery is not None
             for _ in range(5):
                 await sim.tick()
             assert not self.targets

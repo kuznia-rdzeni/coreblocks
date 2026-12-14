@@ -2,6 +2,8 @@ import pytest
 from collections import deque
 from dataclasses import dataclass
 
+from amaranth.lib import data
+
 from transactron.testing import (
     CallTrigger,
     TestCaseWithSimulator,
@@ -18,6 +20,7 @@ from transactron.utils import DependencyContext, ModuleConnector
 
 from coreblocks.arch import CfiType, RasAction
 from coreblocks.frontend.ftq import FetchTargetQueue
+from coreblocks.frontend.bpu.history import BranchHistory
 from coreblocks.params import BranchPredictionConfig, GenParams, MicroBTBConfig
 from coreblocks.interface.keys import CSRInstancesKey
 from coreblocks.params import configurations
@@ -32,16 +35,49 @@ class DummyMicroBTBConfig(MicroBTBConfig):
         return self.META_WIDTH
 
 
+class OpaqueHistory(BranchHistory):
+    def __init__(self):
+        self.state_layout = data.StructLayout({"live": 8})
+        self.checkpoint_layout = data.StructLayout({"saved": 8})
+
+    def folds(self, state):
+        raise NotImplementedError
+
+    def advance(self, state, incoming):
+        raise NotImplementedError
+
+    def restore(self, checkpoint):
+        raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class OpaqueHistoryConfig(BranchPredictionConfig):
+    def make_history(self):
+        return OpaqueHistory()
+
+
+def context_for(value: int):
+    return {"live": value}
+
+
+def checkpoint_for(context):
+    return {"saved": context["live"] ^ 0x55}  # arbitrary, so that it differs from the context
+
+
 class TestFetchTargetQueue(TestCaseWithSimulator):
     @pytest.fixture(autouse=True)
     def setup(self, fixture_initialize_testing_env):
         self.start_pc = 0x100
-        self.gen_params = GenParams(configurations.test.replace(start_pc=self.start_pc))
+        self.gen_params = GenParams(
+            configurations.test.replace(start_pc=self.start_pc, bpu_config=OpaqueHistoryConfig())
+        )
         self.ifu_requests: deque = deque()
         self.bpu_corrections: deque = deque()
         self.bpu_corrections_done: int = 0
         self.bpu_updates: deque = deque()
-        self.bpu_flush_count: int = 0
+        self.recoveries: deque = deque()
+        self.recovered_context: dict = context_for(0)
+        self.bpu_requests: deque = deque()
         self.ifu_ready: bool = True
 
         self.csr_instances = CSRInstances(self.gen_params)
@@ -55,12 +91,6 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
     @def_method_mock(lambda self: self.stall_guard)
     def stall_guard_mock(self):
         pass
-
-    @def_method_mock(lambda self: self.ftq.bpu_flush)
-    def bpu_flush_mock(self):
-        @MethodMock.effect
-        def eff():
-            self.bpu_flush_count += 1
 
     @def_method_mock(lambda self: self.ftq.bpu_update)
     def bpu_update_mock(self, pc, branch_mask, cfi_target, cfi_idx, cfi_type, taken, mispredict, meta):
@@ -78,10 +108,47 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
                 }
             )
 
+    @def_method_mock(lambda self: self.ftq.bpu_recover)
+    def bpu_recover_mock(self, checkpoint, cfi_type, cfi_target, taken, stall):
+        @MethodMock.effect
+        def eff():
+            self.recoveries.append({"checkpoint": checkpoint, "cfi_type": cfi_type, "taken": taken, "stall": stall})
+
+        return {"context": self.recovered_context}
+
     # Requests are handled by `auto_bpu_process`
     @def_method_mock(lambda self: self.ftq.bpu_request)
-    def bpu_request_mock(self, pc, ftq_ptr):
-        pass
+    def bpu_request_mock(self, pc, ftq_ptr, context):
+        @MethodMock.effect
+        def eff():
+            self.bpu_requests.append({"pc": pc, "ftq_ptr": ftq_ptr, "context": context})
+
+        return checkpoint_for(context)
+
+    async def wait_for_bpu_request(self, sim: TestbenchContext, pc: int) -> dict:
+        for _ in range(10):
+            for request in self.bpu_requests:
+                if request["pc"] == pc:
+                    return request
+            await sim.tick()
+        raise AssertionError(f"no BPU request for pc=0x{pc:x}")
+
+    async def fill_ftq(self, sim: TestbenchContext) -> dict:
+        """Allocate every FTQ entry and return the pointer to the last one."""
+        request = await self.wait_for_bpu_request(sim, self.start_pc)
+        for i in range(1, self.gen_params.ftq_size):
+            pc = self.start_pc + 4 * i
+            await self.ftq.bpu_fetch_target.call(sim, pc=pc, ftq_ptr=request["ftq_ptr"], context=context_for(i))
+            request = await self.wait_for_bpu_request(sim, pc)
+        return request["ftq_ptr"]
+
+    async def allocate_with_context(self, sim: TestbenchContext, value: int) -> dict:
+        """Use a redirect to allocate an FTQ entry with a known context."""
+        self.recovered_context = context_for(value)
+        await self.ftq.backend_redirect.call(sim, ftq_ptr={"ptr": 0, "parity": 0}, pc=0x300)
+        request = await self.wait_for_bpu_request(sim, 0x300)
+        assert request["context"] == context_for(value)
+        return request["ftq_ptr"]
 
     @def_method_mock(lambda self: self.ftq.ifu_request, enable=lambda self: self.ifu_ready)
     def ifu_request_mock(self, pc, ftq_ptr, fetch_gen):
@@ -103,13 +170,13 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
         `correct_via_bpu`. Like the real one, it drops requests that were flushed or
         corrected, including one made in the same cycle as the flush.
         """
-        request, flush = self.ftq.bpu_request, self.ftq.bpu_flush
+        request = self.ftq.bpu_request
         target, correct = self.ftq.bpu_fetch_target, self.ftq.bpu_correct_fetch_target
         pending: deque[int] = deque()
         async for *_, request_done, request_pc, flush_done, target_done, correct_done in sim.tick().sample(
             request.adapter.done,
             request.adapter.data_out.pc,
-            flush.adapter.done,
+            self.ftq.bpu_recover.adapter.done,
             target.adapter.done,
             correct.adapter.done,
         ):
@@ -165,15 +232,18 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
             sim.add_process(self.auto_bpu_process)
             sim.add_testbench(proc)
 
-    def test_ifu_writeback_triggers_bpu_flush(self):
+    def test_ifu_stall_discards_predictions_and_pauses_allocation(self):
         async def proc(sim: TestbenchContext):
             for _ in range(5):
                 await sim.tick()
-            flush_count_before = self.bpu_flush_count
             await self.ftq.ifu_writeback.call(
                 sim, ftq_ptr={"ptr": 0, "parity": 0}, redirect=0, stall=1, cfi_idx=0, cfi_type=0, cfi_target=0
             )
-            assert self.bpu_flush_count > flush_count_before
+            assert self.recoveries[-1]["stall"]
+            count = len(self.bpu_requests)
+            for _ in range(4):
+                await sim.tick()
+            assert len(self.bpu_requests) == count
 
         with self.run_simulation(self.dut) as sim:
             sim.add_process(self.auto_bpu_process)
@@ -196,6 +266,28 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
             for _ in range(5):
                 await sim.tick()
             assert redirect_pc in [req["pc"] for req in self.ifu_requests]
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    def test_ifu_writeback_requests_taken_branch_history_recovery(self):
+        async def proc(sim: TestbenchContext):
+            ftq_ptr = await self.allocate_with_context(sim, 0x13)
+            await self.ftq.ifu_writeback.call(
+                sim,
+                ftq_ptr=ftq_ptr,
+                redirect=1,
+                stall=0,
+                cfi_idx=0,
+                cfi_type=CfiType.BRANCH,
+                cfi_target=0x400,
+            )
+            assert self.recoveries[-1] == {
+                "taken": 1,
+                "checkpoint": checkpoint_for(context_for(0x13)),
+                "cfi_type": CfiType.BRANCH,
+                "stall": 0,
+            }
 
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(proc)
@@ -236,11 +328,139 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(proc)
 
-    def test_backend_redirect_triggers_bpu_flush(self):
+    @pytest.mark.parametrize("with_resolve", [False, True])
+    def test_backend_redirect_recovers_with_its_own_outcome(self, with_resolve):
         async def proc(sim: TestbenchContext):
-            flush_count_before = self.bpu_flush_count
-            await self.ftq.backend_redirect.call(sim, ftq_ptr={"ptr": 0, "parity": 0}, pc=0x400)
-            assert self.bpu_flush_count == flush_count_before + 1
+            ftq_ptr = await self.allocate_with_context(sim, 0x15)
+            redirect = CallTrigger(sim).call(
+                self.ftq.backend_redirect, ftq_ptr=ftq_ptr, pc=0x400, cfi_type=CfiType.BRANCH, taken=0
+            )
+            if with_resolve:
+                redirect = redirect.call(
+                    self.ftq.resolve, ftq_ptr={"ptr": 0, "parity": 0}, cfi_type=CfiType.JAL, taken=1
+                )
+            assert all(result is not None for result in await redirect)
+            assert self.recoveries[-1] == {
+                "stall": 0,
+                "checkpoint": checkpoint_for(context_for(0x15)),
+                "cfi_type": CfiType.BRANCH,
+                "taken": 0,
+            }
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    @pytest.mark.parametrize("source", ["ifu", "backend"])
+    def test_redirect_resumes_fetch_with_the_recovered_context(self, source: str):
+        async def proc(sim: TestbenchContext):
+            for _ in range(3):
+                await sim.tick()
+            self.recovered_context = context_for(0x2A)
+            if source == "ifu":
+                await self.ftq.ifu_writeback.call(
+                    sim,
+                    ftq_ptr={"ptr": 0, "parity": 0},
+                    redirect=1,
+                    stall=0,
+                    cfi_idx=0,
+                    cfi_type=CfiType.BRANCH,
+                    cfi_target=0x400,
+                )
+            else:
+                await self.ftq.backend_redirect.call(sim, ftq_ptr={"ptr": 0, "parity": 0}, pc=0x400)
+            request = await self.wait_for_bpu_request(sim, 0x400)
+            assert request["context"] == context_for(0x2A)
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    @pytest.mark.parametrize("stall", [False, True], ids=["redirect", "stall"])
+    def test_ifu_and_backend_redirect_in_the_same_cycle(self, stall):
+        async def proc(sim: TestbenchContext):
+            previous = await self.wait_for_bpu_request(sim, self.start_pc)
+            for i in range(1, 5):
+                await self.ftq.bpu_fetch_target.call(
+                    sim, pc=self.start_pc + 4 * i, ftq_ptr=previous["ftq_ptr"], context=context_for(i)
+                )
+                previous = await self.wait_for_bpu_request(sim, self.start_pc + 4 * i)
+            self.recovered_context = context_for(0x22)
+            s1, s2, ifu, backend = await (
+                CallTrigger(sim)
+                .call(self.ftq.bpu_fetch_target, pc=0x200, ftq_ptr={"ptr": 4, "parity": 0}, context=context_for(5))
+                .call(
+                    self.ftq.bpu_correct_fetch_target, pc=0x300, ftq_ptr={"ptr": 3, "parity": 0}, context=context_for(6)
+                )
+                .call(
+                    self.ftq.ifu_writeback,
+                    ftq_ptr={"ptr": 2, "parity": 0},
+                    redirect=not stall,
+                    stall=stall,
+                    cfi_idx=0,
+                    cfi_type=CfiType.BRANCH,
+                    cfi_target=0x400,
+                )
+                .call(self.ftq.backend_redirect, ftq_ptr={"ptr": 1, "parity": 0}, pc=0x600)
+            )
+            assert s1 is not None and s2 is not None and ifu is not None and backend is not None
+            assert list(self.recoveries) == [
+                {"checkpoint": checkpoint_for(context_for(1)), "cfi_type": CfiType.INVALID, "taken": 0, "stall": 0}
+            ]
+
+            request = await self.wait_for_bpu_request(sim, 0x600)
+            assert request["ftq_ptr"] == {"ptr": 2, "parity": 0}
+            assert request["context"] == context_for(0x22)
+            fetched = self.ifu_requests[-1]
+            assert fetched["pc"] == request["pc"]
+            assert fetched["ftq_ptr"] == request["ftq_ptr"]["ptr"]
+            assert fetched["parity"] == request["ftq_ptr"]["parity"]
+            assert 0x400 not in [request["pc"] for request in self.bpu_requests]
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    @pytest.mark.parametrize("corrected", [False, True])
+    def test_bpu_target_context_goes_with_the_next_request(self, corrected: bool):
+        async def proc(sim: TestbenchContext):
+            first = await self.wait_for_bpu_request(sim, self.start_pc)
+            target = self.ftq.bpu_correct_fetch_target if corrected else self.ftq.bpu_fetch_target
+            await target.call(sim, pc=0x500, ftq_ptr=first["ftq_ptr"], context=context_for(0x7))
+            request = await self.wait_for_bpu_request(sim, 0x500)
+            assert request["context"] == context_for(0x7)
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    @pytest.mark.parametrize("corrected", [False, True])
+    def test_full_ftq_holds_context(self, corrected):
+        async def proc(sim: TestbenchContext):
+            last = await self.fill_ftq(sim)
+            pc, context = 0x500, context_for(0x21)
+            await self.ftq.bpu_fetch_target.call(sim, pc=pc, ftq_ptr=last, context=context)
+            if corrected:
+                pc, context = 0x600, context_for(0x22)
+                await self.ftq.bpu_correct_fetch_target.call(sim, pc=pc, ftq_ptr=last, context=context)
+            for _ in range(3):
+                await sim.tick()
+            assert len(self.bpu_requests) == self.gen_params.ftq_size
+
+            await self.ftq.commit.call(sim, ftq_ptr={"ptr": 1, "parity": 0})
+            request = await self.wait_for_bpu_request(sim, pc)
+            assert request["context"] == context
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    def test_reused_entry_overwrites_checkpoint(self):
+        async def proc(sim: TestbenchContext):
+            last = await self.fill_ftq(sim)
+            context = context_for(0x21)
+            await self.ftq.bpu_fetch_target.call(sim, pc=0x500, ftq_ptr=last, context=context)
+            await self.ftq.commit.call(sim, ftq_ptr={"ptr": 1, "parity": 0})
+            reused = await self.wait_for_bpu_request(sim, 0x500)
+            assert reused["ftq_ptr"] == {"ptr": 0, "parity": 1}
+
+            await self.ftq.backend_redirect.call(sim, ftq_ptr=reused["ftq_ptr"], pc=0x700)
+            assert self.recoveries[-1]["checkpoint"] == checkpoint_for(context)
 
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(proc)
@@ -445,37 +665,6 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(proc)
 
-    @pytest.mark.parametrize("stall", [False, True], ids=["redirect", "stall"])
-    def test_ifu_and_backend_redirect_in_the_same_cycle(self, stall):
-        async def proc(sim: TestbenchContext):
-            for _ in range(5):
-                await sim.tick()
-            s1, s2, ifu, backend = await (
-                CallTrigger(sim)
-                .call(self.ftq.bpu_fetch_target, pc=0x200, ftq_ptr={"ptr": 4, "parity": 0})
-                .call(self.ftq.bpu_correct_fetch_target, pc=0x300, ftq_ptr={"ptr": 3, "parity": 0})
-                .call(
-                    self.ftq.ifu_writeback,
-                    ftq_ptr={"ptr": 2, "parity": 0},
-                    redirect=not stall,
-                    stall=stall,
-                    cfi_idx=0,
-                    cfi_type=CfiType.BRANCH,
-                    cfi_target=0x400,
-                )
-                .call(self.ftq.backend_redirect, ftq_ptr={"ptr": 1, "parity": 0}, pc=0x600)
-            )
-            assert s1 is not None and s2 is not None and ifu is not None and backend is not None
-            assert self.bpu_flush_count == 1
-            await sim.tick()
-            fetched = self.ifu_requests[-1]
-            assert fetched["pc"] == 0x600
-            assert fetched["ftq_ptr"] == 2
-            assert fetched["parity"] == 0
-
-        with self.run_simulation(self.dut) as sim:
-            sim.add_testbench(proc)
-
     def test_bpu_correction_preserves_unconsumed_prediction(self):
         target = 0x400
 
@@ -590,16 +779,16 @@ class TestFetchTargetQueueFull(TestCaseWithSimulator):
     def stall_guard_mock(self):
         pass
 
-    @def_method_mock(lambda self: self.ftq.bpu_flush)
-    def bpu_flush_mock(self):
-        pass
+    @def_method_mock(lambda self: self.ftq.bpu_recover)
+    def bpu_recover_mock(self, checkpoint, cfi_type, cfi_target, taken, stall):
+        return {"context": {}}
 
     @def_method_mock(lambda self: self.ftq.bpu_update)
     def bpu_update_mock(self, pc, branch_mask, cfi_target, cfi_idx, cfi_type, taken, mispredict, meta):
         pass
 
     @def_method_mock(lambda self: self.ftq.bpu_request)
-    def bpu_request_mock(self, pc, ftq_ptr):
+    def bpu_request_mock(self, pc, ftq_ptr, context):
         @MethodMock.effect
         def eff():
             self.bpu_requests.append(pc)
@@ -705,12 +894,12 @@ class TestFetchTargetQueueTrain(TestCaseWithSimulator):
     def stall_guard_mock(self):
         pass
 
-    @def_method_mock(lambda self: self.ftq.bpu_flush)
-    def bpu_flush_mock(self):
-        pass
+    @def_method_mock(lambda self: self.ftq.bpu_recover)
+    def bpu_recover_mock(self, checkpoint, cfi_type, cfi_target, taken, stall):
+        return {"context": {}}
 
     @def_method_mock(lambda self: self.ftq.bpu_request)
-    def bpu_request_mock(self, pc, ftq_ptr):
+    def bpu_request_mock(self, pc, ftq_ptr, context):
         @MethodMock.effect
         def eff():
             self.bpu_requests.append(pc)
