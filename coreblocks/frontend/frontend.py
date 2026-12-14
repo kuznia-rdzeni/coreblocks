@@ -9,6 +9,7 @@ from transactron.utils.assign import AssignArg
 from transactron.utils.dependencies import DependencyContext
 
 from coreblocks.interface.layouts import ExceptionInformationRegisterLayouts
+from coreblocks.arch import CfiType
 from coreblocks.params.genparams import GenParams
 from coreblocks.frontend.ftq import FetchTargetQueue
 from coreblocks.frontend.decoder.decode_stage import DecodeStage
@@ -19,7 +20,13 @@ from coreblocks.cache.icache import ICache, ICacheBypass
 from coreblocks.cache.refiller import SimpleCommonBusCacheRefiller
 from coreblocks.cache.iface import CacheInterface, CacheRefillerInterface
 from coreblocks.interface.layouts import *
-from coreblocks.interface.keys import CoreStateKey, FlushICacheKey, RollbackKey, UnsafeInstructionResolvedKey
+from coreblocks.interface.keys import (
+    BranchRedirectKey,
+    CoreStateKey,
+    FlushICacheKey,
+    RollbackKey,
+    UnsafeInstructionResolvedKey,
+)
 from coreblocks.peripherals.bus_adapter import BusMasterInterface, PureBusMasterInterface
 
 log = logging.HardwareLogger("frontend")
@@ -72,7 +79,7 @@ class RollbackTagger(Elaboratable):
             self.push_instr(m, out)
 
         @def_method(m, self.rollback)
-        def _(tag, pc, ftq_ptr):
+        def _(tag):
             m.d.sync += rollback_tag.eq(tag)
             m.d.sync += rollback_tag_v.eq(1)
 
@@ -136,6 +143,9 @@ class CoreFrontend(Elaboratable):
         self.consume_instr = Method(o=self.gen_params.get(SchedulerLayouts).scheduler_in)
         self.redirect = Method(i=layouts.backend_redirect)
 
+        self._redirect_branch = Method(i=layouts.branch_redirect)
+        self.connections.add_dependency(BranchRedirectKey(), self._redirect_branch)
+
         self._resume_from_unsafe = Method(i=layouts.backend_redirect)
         self.connections.add_dependency(UnsafeInstructionResolvedKey(), self._resume_from_unsafe)
 
@@ -189,17 +199,15 @@ class CoreFrontend(Elaboratable):
         m.submodules.stall_ctrl = self.stall_ctrl
         self.stall_ctrl.get_exception_information.provide(self.get_exception_information)
 
-        rollback = Method(i=self.gen_params.get(RATLayouts).rollback_in)
-        self.connections.add_dependency(RollbackKey(), rollback)
-
         @def_method(m, self.redirect)
         def _(ftq_ptr, pc):
             flush(m)
-            self.ftq.backend_redirect(m, ftq_ptr=ftq_ptr, pc=pc)
+            self.ftq.backend_redirect(m, ftq_ptr=ftq_ptr, pc=pc, cfi_type=CfiType.INVALID, taken=0)
 
-        @def_method(m, rollback)
-        def _(tag, pc, ftq_ptr):
-            self.redirect(m, ftq_ptr=ftq_ptr, pc=pc)
+        @def_method(m, self._redirect_branch)
+        def _(arg):
+            flush(m)
+            self.ftq.backend_redirect(m, arg)
 
         def resume_combiner(m: Module, args: Sequence[MethodStruct], runs: Value) -> AssignArg:
             # Make sure that there is at most one caller - there can be only one unsafe instruction

@@ -19,6 +19,7 @@ __all__ = [
     "CommonBusDataKey",
     "SideFxGuardKey",
     "BranchResolveKey",
+    "BranchRedirectKey",
     "PredictedJumpTargetKey",
     "UnsafeInstructionResolvedKey",
     "ExceptionReportKey",
@@ -53,7 +54,12 @@ class SideFxGuardKey(SimpleKey[Method]):
 
 @dataclass(frozen=True)
 class BranchResolveKey(SimpleKey[Method]):
-    pass
+    """Report an executed control-flow instruction for predictor training."""
+
+
+@dataclass(frozen=True)
+class BranchRedirectKey(SimpleKey[Method]):
+    """Redirect fetch after a misprediction."""
 
 
 @dataclass(frozen=True)
@@ -153,12 +159,7 @@ class FTQCommitKey(SimpleKey[Method]):
 
 @dataclass(frozen=True)
 class RollbackKey(UnifierKey, unifier=MethodProduct.create):
-    """
-    Collects method that want to be notifed about tag rollback event.
-    Expected layout is `RATLayouts.rollback_in`.
-    """
-
-    pass
+    """Notify rollback listeners which checkpoint tag to restore."""
 
 
 @dataclass(frozen=True)

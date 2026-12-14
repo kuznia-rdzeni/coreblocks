@@ -17,6 +17,7 @@ from coreblocks.interface.layouts import JumpBranchLayouts, CommonLayoutFields
 from coreblocks.interface.keys import (
     ActiveTagsKey,
     AsyncInterruptInsertSignalKey,
+    BranchRedirectKey,
     BranchResolveKey,
     ExceptionReportKey,
     PredictedJumpTargetKey,
@@ -131,6 +132,7 @@ class JumpBranchFuncUnit(FuncUnitBase[JumpBranchFn]):
 
         jump_target = self.dm.get_dependency(PredictedJumpTargetKey())
         resolve_branch = self.dm.get_dependency(BranchResolveKey())
+        redirect_branch = self.dm.get_dependency(BranchRedirectKey())
 
         m.submodules.jb = jb = JumpBranch(self.gen_params, fn=self.fn)
 
@@ -165,6 +167,13 @@ class JumpBranchFuncUnit(FuncUnitBase[JumpBranchFn]):
             is_auipc = instr.type == JumpBranchFn.Fn.AUIPC
             is_jalr = instr.type == JumpBranchFn.Fn.JALR
 
+            cfi_type = Signal(CfiType)
+            m.d.av_comb += cfi_type.eq(CfiType.BRANCH)
+            with m.If(instr.type == JumpBranchFn.Fn.JAL):
+                m.d.av_comb += cfi_type.eq(CfiType.JAL)
+            with m.Elif(is_jalr):
+                m.d.av_comb += cfi_type.eq(CfiType.JALR)
+
             predicted_taken = Signal()
             m.d.av_comb += predicted_taken.eq(prediction.valid & (instr.cfi_idx == prediction.cfi_idx))
 
@@ -198,10 +207,10 @@ class JumpBranchFuncUnit(FuncUnitBase[JumpBranchFn]):
                 )
 
             with m.Elif(async_interrupt_active & ~is_auipc):
-                # Jump instructions are entry points for async interrupts.
-                # This way we can store known pc via report to global exception register and avoid it in ROB.
-                # Exceptions have priority, because the instruction that reports async interrupt is commited
-                # and exception would be lost.
+                # Take interrupts here because the successor PC is known without storing it in the ROB.
+                # Synchronous exceptions take priority because the interrupting instruction commits.
+                # Interrupts take priority over mispredictions because returning to jump_result
+                # already resumes execution on the correct path.
                 m.d.comb += exception.eq(1)
                 self.exception_report(
                     m,
@@ -217,17 +226,9 @@ class JumpBranchFuncUnit(FuncUnitBase[JumpBranchFn]):
                 with m.If(active_tags[instr.tag]):
                     unsafe_resolved(m, pc=jump_result, ftq_ptr=instr.ftq_ptr)
             with m.Elif(misprediction):
-                # Async interrupts can have priority, because `jump_result` both actions are done at the same time there
-                # No extra misprediction penalty will be introducted at interrupt return to `jump_result` address.
                 with m.If(active_tags[instr.tag]):
-                    rollback(m, tag=instr.tag, pc=jump_result, ftq_ptr=instr.ftq_ptr)
-
-            cfi_type = Signal(CfiType)
-            m.d.av_comb += cfi_type.eq(CfiType.BRANCH)
-            with m.If(instr.type == JumpBranchFn.Fn.JAL):
-                m.d.av_comb += cfi_type.eq(CfiType.JAL)
-            with m.Elif(instr.type == JumpBranchFn.Fn.JALR):
-                m.d.av_comb += cfi_type.eq(CfiType.JALR)
+                    rollback(m, tag=instr.tag)
+                    redirect_branch(m, ftq_ptr=instr.ftq_ptr, pc=jump_result, cfi_type=cfi_type, taken=instr.taken)
 
             with m.If(~is_auipc & active_tags[instr.tag]):
                 resolve_branch(
