@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from parameterized import parameterized_class
 
 from coreblocks.arch import Funct3, Funct7, OpType
@@ -13,12 +15,14 @@ from transactron.utils import signed_to_int, int_to_signed
     [("ipc" + str(s), DivComponent(ipc=s)) for s in [3, 4, 5, 8]],
 )
 class TestDivisionUnit(FunctionalUnitTestCase[DivFn.Fn]):
-    ops = {
-        DivFn.Fn.DIVU: ExecFn(OpType.DIV_REM, Funct3.DIVU, Funct7.MULDIV),
-        DivFn.Fn.DIV: ExecFn(OpType.DIV_REM, Funct3.DIV, Funct7.MULDIV),
-        DivFn.Fn.REMU: ExecFn(OpType.DIV_REM, Funct3.REMU, Funct7.MULDIV),
-        DivFn.Fn.REM: ExecFn(OpType.DIV_REM, Funct3.REM, Funct7.MULDIV),
-    }
+    ops = MappingProxyType(
+        {
+            DivFn.Fn.DIVU: ExecFn(OpType.DIV_REM, Funct3.DIVU, Funct7.MULDIV),
+            DivFn.Fn.DIV: ExecFn(OpType.DIV_REM, Funct3.DIV, Funct7.MULDIV),
+            DivFn.Fn.REMU: ExecFn(OpType.DIV_REM, Funct3.REMU, Funct7.MULDIV),
+            DivFn.Fn.REM: ExecFn(OpType.DIV_REM, Funct3.REM, Funct7.MULDIV),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: DivFn.Fn, xlen: int) -> dict[str, int]:

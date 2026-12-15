@@ -1,8 +1,7 @@
 import random
 import pytest
-from amaranth.lib.enum import auto
 from collections import deque
-from enum import Enum
+from enum import Enum, auto
 
 from coreblocks.arch import OpType
 from coreblocks.params import GenParams

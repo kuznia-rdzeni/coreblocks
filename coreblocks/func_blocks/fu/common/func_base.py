@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
 from amaranth import Elaboratable, Signal
 from transactron import Method, TModule, def_method
 from transactron.lib import HwMetric
@@ -14,13 +13,10 @@ from coreblocks.func_blocks.fu.common.fu_decoder import DecoderManager
 __all__ = ["FuncUnitBase"]
 
 
-_T_DecoderManager = TypeVar("_T_DecoderManager", bound=DecoderManager)
+class FuncUnitBase[T_DecoderManager: DecoderManager](ABC, FuncUnit, Elaboratable):
+    fn: T_DecoderManager
 
-
-class FuncUnitBase(ABC, FuncUnit, Elaboratable, Generic[_T_DecoderManager]):
-    fn: _T_DecoderManager
-
-    def __init__(self, gen_params: GenParams, fn: _T_DecoderManager):
+    def __init__(self, gen_params: GenParams, fn: T_DecoderManager):
         self.gen_params = gen_params
         self.layouts = gen_params.get(FuncUnitLayouts)
         self.issue = Method(i=self.layouts.issue)

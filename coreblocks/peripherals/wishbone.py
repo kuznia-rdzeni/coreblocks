@@ -429,7 +429,7 @@ class WishboneArbiter(Component):
         m.d.comb += [self.req_signal[i].eq(self.masters[i].cyc) for i in range(len(self.masters))]
         m.d.comb += rr.requests.eq(Mux(self.arb_enable, self.req_signal, 0))
 
-        master_array = Array([master for master in self.masters])
+        master_array = Array(list(self.masters))
         # If master ends wb cycle, enable rr input to select new master on next cycle if avaliable (cyc off for 1 cycle)
         # If selcted master is active, disable rr request input to preserve grant signal and correct rr state.
         # prev_cyc is used to select next master in new bus cycle, if previously selected master asserts cyc at the

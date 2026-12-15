@@ -76,7 +76,6 @@ class UnsafeInstructionResolvedKey(SimpleKey[Method]):
     """
 
 
-
 @dataclass(frozen=True)
 class ExceptionReportKey(SimpleKey[Callable[[], Callable[Concatenate[TModule, ...], MethodStruct]]]):
     """
@@ -85,7 +84,6 @@ class ExceptionReportKey(SimpleKey[Callable[[], Callable[Concatenate[TModule, ..
     returned acts like a method call and can be used multiple times
     in `elaborate`.
     """
-
 
 
 @dataclass(frozen=True)
@@ -125,7 +123,6 @@ class CSRListKey(ListKey[tuple[int, RegisteredCSRProtocol]]):
     """
 
 
-
 @dataclass(frozen=True)
 class FlushICacheKey(SimpleKey[Method]):
     pass
@@ -137,7 +134,6 @@ class SFenceVMAKey(UnifierKey, unifier=MethodProduct.create):
     Collects SFENCE.VMA handlers to invalidate translation caches.
     Expected layout is `AddressTranslationLayouts.sfence_vma`.
     """
-
 
 
 @dataclass(frozen=True)
@@ -169,14 +165,12 @@ class InstructionTaggedCounterKey(ListKey[tuple[str, Method]]):
     """
 
 
-
 @dataclass(frozen=True)
 class ActiveTagsKey(SimpleKey[Method]):
     """
     Provides `CRAT.get_active_tags` method, to check if instruction is on active speculation path or if its
     effects should be ignored.
     """
-
 
 
 @dataclass(frozen=True)

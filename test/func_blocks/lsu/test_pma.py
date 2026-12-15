@@ -3,7 +3,7 @@ from coreblocks.func_blocks.fu.lsu.pma import PMAChecker, PMARegion
 from amaranth import *
 from transactron.lib import Adapter
 from coreblocks.params import GenParams
-from coreblocks.func_blocks.fu.lsu.dummyLsu import LSUDummy
+from coreblocks.func_blocks.fu.lsu.dummy_lsu import LSUDummy
 from coreblocks.params import configurations
 from coreblocks.arch import *
 from coreblocks.interface.keys import ActiveTagsKey, CSRInstancesKey, ExceptionReportKey, SideFxGuardKey

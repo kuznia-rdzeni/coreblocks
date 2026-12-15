@@ -47,7 +47,7 @@ def pytest_addoption(parser: pytest.Parser):
 
 
 def generate_unittestname(item: pytest.Item) -> str:
-    full_name = ".".join(map(lambda s: s[:-3] if s[-3:] == ".py" else s, map(lambda x: x.name, item.listchain())))
+    full_name = ".".join(s[:-3] if s[-3:] == ".py" else s for s in (x.name for x in item.listchain()))
     return full_name
 
 
@@ -126,7 +126,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item], config: pytest.Confi
 
 def pytest_runtest_setup(item: pytest.Item):
     """
-    This function is called to perform the setup phase for every test, so
+    Perform the setup phase for every test, so
     it is a perfect moment to set environment variables.
     """
     if item.config.getoption("--coreblocks-traces", False):  # type: ignore

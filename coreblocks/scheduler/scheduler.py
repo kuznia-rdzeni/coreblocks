@@ -73,9 +73,7 @@ class RegAllocation(Elaboratable):
 
 
 class InstructionTagger(Elaboratable):
-    """
-    `Scheduler` driver of `CheckpointRAT` `tag` stage. See `CheckpointRAT.tag` for description.
-    """
+    """`Scheduler` driver of `CheckpointRAT` `tag` stage. See `CheckpointRAT.tag` for description."""
 
     get_instrs: Required[Method]
     push_instrs: Required[Method]
@@ -198,9 +196,7 @@ class Renaming(Elaboratable):
 
 
 class ROBAllocation(Elaboratable):
-    """
-    Module performing "ReOrder Buffer entry allocation" step of scheduling process.
-    """
+    """Module performing "ReOrder Buffer entry allocation" step of scheduling process."""
 
     get_instrs: Required[Method]
     push_instrs: Required[Method]

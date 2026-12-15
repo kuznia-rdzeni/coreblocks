@@ -7,7 +7,7 @@ from transactron.lib import ConnectTrans, Forwarder
 from transactron.utils import assign, layout_subset, AssignType
 
 from coreblocks.arch import Funct3, Funct7, OpType
-from coreblocks.func_blocks.fu.lsu.dummyLsu import LSUComponent
+from coreblocks.func_blocks.fu.lsu.dummy_lsu import LSUComponent
 from coreblocks.func_blocks.interface.func_protocols import FuncUnit
 from coreblocks.interface.layouts import FuncUnitLayouts
 from coreblocks.params import GenParams, FunctionalComponentParams
@@ -44,7 +44,7 @@ class LSUAtomicWrapper(FuncUnit, Elaboratable):
 
         atomic_in_progress = Signal()
         atomic_op = Signal(
-            layout_subset(self.fu_layouts.issue, fields=set(["rob_id", "s1_val", "s2_val", "rp_dst", "exec_fn", "tag"]))
+            layout_subset(self.fu_layouts.issue, fields={"rob_id", "s1_val", "s2_val", "rp_dst", "exec_fn", "tag"})
         )
 
         def atomic_op_res(v1: Value, v2: Value):

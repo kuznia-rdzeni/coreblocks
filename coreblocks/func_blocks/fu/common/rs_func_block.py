@@ -65,7 +65,7 @@ class RSFuncBlock(FuncBlock, Elaboratable):
         rs_number: int,
         rs_type: type[RSBase],
     ):
-        """
+        r"""
         Parameters
         ----------
         gen_params: GenParams

@@ -3,7 +3,7 @@ from itertools import product
 import random
 import pytest
 from collections import deque
-from typing import Generic, TypeVar
+from collections.abc import Mapping
 
 from amaranth import Signal
 
@@ -35,10 +35,7 @@ class ExecFn:
     funct7: Funct7 = Funct7.ADD
 
 
-_T = TypeVar("_T")
-
-
-class FunctionalUnitTestCase(TestCaseWithSimulator, Generic[_T]):
+class FunctionalUnitTestCase[T](TestCaseWithSimulator):
     """
     Common test unit for testing functional modules which are using @see{FuncUnitLayouts}.
     For example of usage see @see{MultiplierUnitTest}.
@@ -59,7 +56,7 @@ class FunctionalUnitTestCase(TestCaseWithSimulator, Generic[_T]):
         Core generation parameters.
     """
 
-    ops: dict[_T, ExecFn]
+    ops: Mapping[T, ExecFn]
     func_unit: FunctionalComponentParams
     number_of_tests = 50
     seed = 40
@@ -67,7 +64,7 @@ class FunctionalUnitTestCase(TestCaseWithSimulator, Generic[_T]):
     core_config = configurations.test
 
     @staticmethod
-    def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: _T, xlen: int) -> dict[str, int]:
+    def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: T, xlen: int) -> dict[str, int]:
         """
         Computes expected results.
 

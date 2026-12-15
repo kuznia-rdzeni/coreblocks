@@ -1,4 +1,3 @@
-
 from amaranth import *
 
 from coreblocks.params import GenParams

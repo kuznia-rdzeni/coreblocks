@@ -15,9 +15,7 @@ __all__ = [
 
 @unique
 class OpType(IntEnum):
-    """
-    Enum of operation types. Do not confuse with Opcode.
-    """
+    """Enum of operation types. Do not confuse with Opcode."""
 
     # needs to be first
     UNKNOWN = 0
@@ -68,9 +66,7 @@ impure_optypes = frozenset(optype for optype in range(OpType.JAL, OpType.ARITHME
 
 @unique
 class CfiType(Enum, shape=2):
-    """
-    Types of control flow instructions.
-    """
+    """Types of control flow instructions."""
 
     INVALID = 0b00  # Not a CFI
     BRANCH = 0b01
@@ -79,9 +75,7 @@ class CfiType(Enum, shape=2):
 
 
 class RasAction(Flag, shape=2):
-    """
-    Effect a control flow instruction has on the return address stack.
-    """
+    """Effect a control flow instruction has on the return address stack."""
 
     NONE = 0b00
     POP = 0b01  # a return: jumps to the address on top of the stack

@@ -288,7 +288,6 @@ class TestFetchUnit(TestCaseWithSimulator):
                         else access_fault
                     )
 
-            print(instr, v["pc"], v["access_fault"])
             assert v["pc"] == instr["pc"]
             assert v["access_fault"] == access_fault
             # Nothing is speculated past a faulting block - it stalls until the backend traps

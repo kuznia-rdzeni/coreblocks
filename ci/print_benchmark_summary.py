@@ -30,7 +30,7 @@ def main():
             pass
 
         old_keys = keys
-        keys = sorted(list(results.keys()))
+        keys = sorted(results.keys())
         if old_keys:
             assert keys == old_keys
 
