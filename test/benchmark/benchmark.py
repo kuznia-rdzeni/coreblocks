@@ -142,7 +142,7 @@ async def run_benchmark(sim_backend: SimulationBackend, benchmark_name: str):
         )
 
     if mmio.return_code() != 0:
-        raise RuntimeError("The benchmark exited with a non-zero return code: %d" % mmio.return_code())
+        raise RuntimeError(f"The benchmark exited with a non-zero return code: {mmio.return_code()}")
 
     bench_results = BenchmarkResult(
         cycles=mmio.cycle_cnt(),

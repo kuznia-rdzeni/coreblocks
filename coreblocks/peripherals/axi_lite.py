@@ -1,4 +1,4 @@
-from typing import Protocol, TypeAlias, runtime_checkable
+from typing import Protocol, runtime_checkable
 from amaranth import *
 from amaranth.lib.wiring import Component, Signature, In, Out
 from amaranth_types import AbstractInterface, AbstractSignature
@@ -141,8 +141,8 @@ class AXILiteInterface(AbstractInterface[AbstractSignature], Protocol):
     read_data: AXILiteReadDataInterface
 
 
-AXILiteOutChannel: TypeAlias = AXILiteWriteAddressInterface | AXILiteWriteDataInterface | AXILiteReadAddressInterface
-AXILiteInChannel: TypeAlias = AXILiteWriteResponseInterface | AXILiteReadDataInterface
+type AXILiteOutChannel = AXILiteWriteAddressInterface | AXILiteWriteDataInterface | AXILiteReadAddressInterface
+type AXILiteInChannel = AXILiteWriteResponseInterface | AXILiteReadDataInterface
 
 
 class AXILiteMasterMethodLayouts:

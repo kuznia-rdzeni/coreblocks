@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from coreblocks.frontend.bpu.history import BranchHistory, CachedHistory, FoldedHistoryConfig
@@ -194,7 +194,7 @@ class RASConfig:
 
 @dataclass(frozen=True)
 class HistoryConfig:
-    encoding: HistoryEncoding = TakenBranchHistory()
+    encoding: HistoryEncoding = field(default_factory=TakenBranchHistory)
     storage: type[BranchHistory] = CachedHistory
 
 

@@ -44,7 +44,7 @@ class MockTLBBackingDevice:
         self.io = io
 
         # Storage for mock translations: (vpn, asid) -> (ppn, permissions, size_class, result)
-        self.translations = dict()
+        self.translations = {}
 
         self.translated = []
 

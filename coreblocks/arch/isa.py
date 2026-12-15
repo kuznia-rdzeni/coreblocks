@@ -171,7 +171,7 @@ class ISA:
         self.xlen_log = self.xlen.bit_length() - 1
 
         if self.xlen not in [32, 64, 128]:
-            raise RuntimeError("Invalid native base integer ISA width %d" % self.xlen)
+            raise RuntimeError(f"Invalid native base integer ISA width {self.xlen}")
 
         self.extensions = Extension(extensions)
 

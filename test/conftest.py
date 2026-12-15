@@ -42,7 +42,7 @@ def pytest_addoption(parser: pytest.Parser):
 
 
 def generate_unittestname(item: pytest.Item) -> str:
-    full_name = ".".join(map(lambda s: s[:-3] if s[-3:] == ".py" else s, map(lambda x: x.name, item.listchain())))
+    full_name = ".".join(s[:-3] if s[-3:] == ".py" else s for s in (x.name for x in item.listchain()))
     return full_name
 
 

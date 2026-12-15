@@ -65,7 +65,7 @@ class FunctionalComponentParams(ABC):
 
 @dataclass(frozen=True, init=False)
 class FuncUnitGroup:
-    """A group of functional units in a reservation station block.
+    r"""A group of functional units in a reservation station block.
 
     The units in a group share a single wakeup-select unit, which reduces the
     number of transactions taking instructions from the reservation station.

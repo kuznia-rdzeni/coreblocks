@@ -62,7 +62,7 @@ async def run_test(sim_backend: SimulationBackend, test_name: str):
         raise RuntimeError("Simulation timed out")
 
     if mmio.failed_test:
-        raise RuntimeError("Failing test: %d" % mmio.failed_test)
+        raise RuntimeError(f"Failing test: {mmio.failed_test}")
 
 
 def regression_body_with_cocotb(test_name: str, traces: bool):

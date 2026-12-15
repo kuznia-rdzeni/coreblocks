@@ -46,7 +46,6 @@ class TestOTFCR2(TestCaseWithSimulator):
             for tc in test_cases:
                 await otfu.otfu_reset.call(sim)
                 for i, digit in enumerate(tc.digit_seq):
-                    print(i)
                     resp = await otfu.otfu_result.call(sim)
                     assert resp["f_one"] == tc.results_f1[i]
                     assert resp["f_m_one"] == tc.results_fm1[i]

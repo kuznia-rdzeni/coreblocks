@@ -53,9 +53,7 @@ class TestPageTableWalker(TestCaseWithSimulator):
         self.mem_expected = []
 
     def gen_random_translation_path(self, mode: SatpMode) -> TranslationInfo:
-        """
-        Implementation of 'Virtual Address Translation Process' from RISC-V Privileged Spec.
-        """
+        """Implementation of 'Virtual Address Translation Process' from RISC-V Privileged Spec."""
         translation_path = []
 
         vpn_len = mode.vpn_bits()
@@ -86,13 +84,13 @@ class TestPageTableWalker(TestCaseWithSimulator):
             "is_write": is_write,
         }
 
-        """1. Let a be satp.ppn×PAGESIZE, and let i=LEVELS-1."""
+        """1. Let a be satp.ppn*PAGESIZE, and let i=LEVELS-1."""
         a = root_ppn * PAGE_SIZE
 
         leaf_pte = None
         leaf_i = None
         for i in reversed(range(SatpMode.level_count(mode))):
-            """2. Let pte be the value of the PTE at address a+va.vpn[i]×PTESIZE. (For Sv32, PTESIZE=4.)
+            """2. Let pte be the value of the PTE at address a+va.vpn[i]*PTESIZE. (For Sv32, PTESIZE=4.)
             If accessing pte violates a PMA or PMP check, raise an access-fault exception corresponding
             to the original access type.
             """
@@ -144,7 +142,7 @@ class TestPageTableWalker(TestCaseWithSimulator):
             """4. Otherwise, the PTE is valid. If pte.r=1 or pte.x=1, go to step 5.
             Otherwise, this PTE is a pointer to the next level of the page table.
             Let i=i-1. If i<0, stop and raise a page-fault exception corresponding to the original access type.
-            Otherwise, let a=pte.ppn×PAGESIZE and go to step 2.
+            Otherwise, let a=pte.ppn*PAGESIZE and go to step 2.
             """
             if random.random() < 0.5:
                 leaf_pte = pte

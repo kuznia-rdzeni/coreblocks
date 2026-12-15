@@ -128,9 +128,7 @@ class TestRSSelect(TestCaseWithSimulator):
         return process
 
     def test_base_functionality(self):
-        """
-        Test checking basic functionality when both RS select methods are available.
-        """
+        """Test checking basic functionality when both RS select methods are available."""
         self.gen_instrs(100, _rs1_optypes.union(_rs2_optypes))
         with self.run_simulation(self.m, max_cycles=1500) as sim:
             sim.add_mock(self.create_instr_input_process())

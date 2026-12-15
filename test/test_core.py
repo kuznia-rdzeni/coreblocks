@@ -1,5 +1,6 @@
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
+from types import MappingProxyType
 from typing import Any
 from amaranth import *
 from amaranth.lib.wiring import connect
@@ -98,7 +99,7 @@ class TestCoreBase(TestCaseWithSimulator):
 class TestCoreAsmSourceBase(TestCoreBase):
     base_dir: str = "test/asm/"
     cycle_count: int
-    expected_regvals: dict[int, int]
+    expected_regvals: Mapping[int, int]
     exit_csr: bool = True
 
     def prepare_source(self, filename, *, c_extension=False):
@@ -429,7 +430,7 @@ class TestCoreInterruptOnPrivMode(TestCoreAsmSourceBase):
 class TestCoreSModeInterruptDelegation(TestCoreAsmSourceBase):
     source_file: str = "smode_interrupt.asm"
     cycle_count: int = 600
-    expected_regvals: dict[int, int] = {5: 1, 7: 1, 8: 0x80000011, 31: 0xDE}
+    expected_regvals: Mapping[int, int] = MappingProxyType({5: 1, 7: 1, 8: 0x80000011, 31: 0xDE})
 
     def setup_method(self):
         self.configuration = full_test_core.replace(
@@ -475,7 +476,7 @@ class TestCoreSModeInterruptDelegation(TestCoreAsmSourceBase):
 @pytest.mark.collection_order(1)
 class TestCoreRVVI(TestCoreAsmSourceBase):
     cycle_count: int = 400
-    expected_regvals: dict[int, int] = {}
+    expected_regvals: Mapping[int, int] = MappingProxyType({})
     exit_csr: bool = False
 
     def setup_method(self):

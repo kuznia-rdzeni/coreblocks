@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from coreblocks.func_blocks.fu.exception import ExceptionUnitFn, ExceptionUnitComponent
 from coreblocks.arch import ExceptionCause, Funct3
 from coreblocks.arch import OpType
@@ -11,14 +13,16 @@ class TestExceptionUnit(FunctionalUnitTestCase[ExceptionUnitFn.Fn]):
     number_of_tests = 1
     zero_imm = False
 
-    ops = {
-        ExceptionUnitFn.Fn.EBREAK: ExecFn(OpType.EBREAK),
-        ExceptionUnitFn.Fn.ECALL: ExecFn(OpType.ECALL),
-        ExceptionUnitFn.Fn.INSTR_ACCESS_FAULT: ExecFn(OpType.EXCEPTION, Funct3._EINSTRACCESSFAULT),
-        ExceptionUnitFn.Fn.ILLEGAL_INSTRUCTION: ExecFn(OpType.EXCEPTION, Funct3._EILLEGALINSTR),
-        ExceptionUnitFn.Fn.BREAKPOINT: ExecFn(OpType.EXCEPTION, Funct3._EBREAKPOINT),
-        ExceptionUnitFn.Fn.INSTR_PAGE_FAULT: ExecFn(OpType.EXCEPTION, Funct3._EINSTRPAGEFAULT),
-    }
+    ops = MappingProxyType(
+        {
+            ExceptionUnitFn.Fn.EBREAK: ExecFn(OpType.EBREAK),
+            ExceptionUnitFn.Fn.ECALL: ExecFn(OpType.ECALL),
+            ExceptionUnitFn.Fn.INSTR_ACCESS_FAULT: ExecFn(OpType.EXCEPTION, Funct3._EINSTRACCESSFAULT),
+            ExceptionUnitFn.Fn.ILLEGAL_INSTRUCTION: ExecFn(OpType.EXCEPTION, Funct3._EILLEGALINSTR),
+            ExceptionUnitFn.Fn.BREAKPOINT: ExecFn(OpType.EXCEPTION, Funct3._EBREAKPOINT),
+            ExceptionUnitFn.Fn.INSTR_PAGE_FAULT: ExecFn(OpType.EXCEPTION, Funct3._EINSTRPAGEFAULT),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: ExceptionUnitFn.Fn, xlen: int) -> dict[str, int]:

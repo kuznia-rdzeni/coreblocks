@@ -1,4 +1,4 @@
-from dataclasses import dataclass, KW_ONLY
+from dataclasses import dataclass, KW_ONLY, field
 from enum import IntFlag, auto
 from collections.abc import Sequence
 from amaranth import *
@@ -13,9 +13,7 @@ from coreblocks.func_blocks.fu.common import DecoderManager, FuncUnitBase
 
 
 class ZbsFn(DecoderManager):
-    """
-    Enum of Zbs functions.
-    """
+    """Enum of Zbs functions."""
 
     class Fn(IntFlag):
         BCLR = auto()  # Bit clear
@@ -83,9 +81,7 @@ class Zbs(Elaboratable):
 
 
 class ZbsUnit(FuncUnitBase[ZbsFn]):
-    """
-    Executes Zbs instructions.
-    """
+    """Executes Zbs instructions."""
 
     def __init__(self, gen_params: GenParams, fn=ZbsFn()):
         super().__init__(gen_params, fn)
@@ -109,7 +105,10 @@ class ZbsUnit(FuncUnitBase[ZbsFn]):
 @dataclass(frozen=True)
 class ZbsComponent(FunctionalComponentParams):
     _: KW_ONLY
-    decoder_manager: ZbsFn = ZbsFn()
+    decoder_manager: ZbsFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return ZbsFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return ZbsUnit(gen_params, self.decoder_manager)

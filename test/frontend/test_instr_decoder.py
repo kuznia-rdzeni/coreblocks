@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from amaranth.sim import *
 
 from transactron.testing import TestCaseWithSimulator, TestbenchContext
@@ -7,7 +9,6 @@ from coreblocks.params import configurations
 from coreblocks.frontend.decoder.instr_decoder import InstrDecoder, Encoding, instructions_by_optype
 from coreblocks.arch import *
 from unittest import TestCase
-from typing import TypeAlias
 
 
 class TestDecoder(TestCaseWithSimulator):
@@ -46,7 +47,7 @@ class TestDecoder(TestCaseWithSimulator):
             self.op = op
             self.illegal = illegal
 
-    DECODER_TESTS_I = [
+    DECODER_TESTS_I = (
         # Arithmetic
         InstrTest(0x02A28213, Opcode.OP_IMM, Funct3.ADD, rd=4, rs1=5, imm=42, op=OpType.ARITHMETIC),
         InstrTest(0x003100B3, Opcode.OP, Funct3.ADD, Funct7.ADD, rd=1, rs1=2, rs2=3, op=OpType.ARITHMETIC),
@@ -126,27 +127,27 @@ class TestDecoder(TestCaseWithSimulator):
         InstrTest(0x00000073, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.ECALL, op=OpType.ECALL),
         # EBREAK
         InstrTest(0x00100073, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.EBREAK, op=OpType.EBREAK),
-    ]
-    DECODER_TESTS_ZIFENCEI = [
+    )
+    DECODER_TESTS_ZIFENCEI = (
         InstrTest(0x0000100F, Opcode.MISC_MEM, Funct3.FENCEI, op=OpType.FENCEI),
         InstrTest(0x00001B0F, Opcode.MISC_MEM, Funct3.FENCEI, op=OpType.FENCEI),  # non-zero rd
         InstrTest(0x000A100F, Opcode.MISC_MEM, Funct3.FENCEI, op=OpType.FENCEI),  # non-zero rs1
         InstrTest(0x1E50100F, Opcode.MISC_MEM, Funct3.FENCEI, op=OpType.FENCEI),  # non-zero funct12
-    ]
-    DECODER_TESTS_ZICSR = [
+    )
+    DECODER_TESTS_ZICSR = (
         InstrTest(0x001A9A73, Opcode.SYSTEM, Funct3.CSRRW, rd=20, rs1=21, csr=0x01, op=OpType.CSR_REG),
         InstrTest(0x002B2AF3, Opcode.SYSTEM, Funct3.CSRRS, rd=21, rs1=22, csr=0x02, op=OpType.CSR_REG),
         InstrTest(0x004BBB73, Opcode.SYSTEM, Funct3.CSRRC, rd=22, rs1=23, csr=0x04, op=OpType.CSR_REG),
         InstrTest(0x001FDA73, Opcode.SYSTEM, Funct3.CSRRWI, rd=20, imm=0x1F, csr=0x01, op=OpType.CSR_IMM),
         InstrTest(0x0027EAF3, Opcode.SYSTEM, Funct3.CSRRSI, rd=21, imm=0xF, csr=0x02, op=OpType.CSR_IMM),
         InstrTest(0x00407B73, Opcode.SYSTEM, Funct3.CSRRCI, rd=22, imm=0x0, csr=0x04, op=OpType.CSR_IMM),
-    ]
-    DECODER_TESTS_ILLEGAL = [
+    )
+    DECODER_TESTS_ILLEGAL = (
         InstrTest(0xFFFFFFFF, Opcode.OP_IMM, illegal=1),
         InstrTest(0x003160FF, Opcode.OP, Funct3.OR, Funct7.OR, rd=1, rs1=2, rs2=3, op=OpType.LOGIC, illegal=1),
         InstrTest(0x000000F3, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.ECALL, op=OpType.ECALL, illegal=1),
-    ]
-    DECODER_TESTS_M = [
+    )
+    DECODER_TESTS_M = (
         InstrTest(0x02310133, Opcode.OP, Funct3.MUL, Funct7.MULDIV, rd=2, rs1=2, rs2=3, op=OpType.MUL),
         InstrTest(0x02341133, Opcode.OP, Funct3.MULH, Funct7.MULDIV, rd=2, rs1=8, rs2=3, op=OpType.MUL),
         InstrTest(0x02A12233, Opcode.OP, Funct3.MULHSU, Funct7.MULDIV, rd=4, rs1=2, rs2=10, op=OpType.MUL),
@@ -155,20 +156,20 @@ class TestDecoder(TestCaseWithSimulator):
         InstrTest(0x02745133, Opcode.OP, Funct3.DIVU, Funct7.MULDIV, rd=2, rs1=8, rs2=7, op=OpType.DIV_REM),
         InstrTest(0x02716233, Opcode.OP, Funct3.REM, Funct7.MULDIV, rd=4, rs1=2, rs2=7, op=OpType.DIV_REM),
         InstrTest(0x02A47233, Opcode.OP, Funct3.REMU, Funct7.MULDIV, rd=4, rs1=8, rs2=10, op=OpType.DIV_REM),
-    ]
-    DECODER_TESTS_XINTMACHINEMODE = [
+    )
+    DECODER_TESTS_XINTMACHINEMODE = (
         # MRET
         InstrTest(0x30200073, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.MRET, op=OpType.MRET),
         # WFI
         # InstrTest(0x10500073, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.WFI, op=OpType.WFI),
-    ]
-    DECODER_TESTS_XINTSUPERVISOR = [
+    )
+    DECODER_TESTS_XINTSUPERVISOR = (
         # SRET
         InstrTest(0x10200073, Opcode.SYSTEM, Funct3.PRIV, funct12=Funct12.SRET, op=OpType.SRET),
         # SFENCE.VMA
         InstrTest(0x12208073, Opcode.SYSTEM, Funct3.PRIV, Funct7.SFENCEVMA, rs1=1, rs2=2, op=OpType.SFENCEVMA),
-    ]
-    DECODER_TESTS_ZBB = [
+    )
+    DECODER_TESTS_ZBB = (
         InstrTest(
             0x60201013,
             Opcode.OP_IMM,
@@ -188,8 +189,8 @@ class TestDecoder(TestCaseWithSimulator):
             rs1=2,
             op=OpType.UNARY_BIT_MANIPULATION_1,
         ),
-    ]
-    DECODER_TESTS_ZICOND = [
+    )
+    DECODER_TESTS_ZICOND = (
         #      CZERO    RS2   RS1   EQZ   RD     OP
         # nez 0b0000111 00000 00000 111 00000 0110011
         # eqz 0b0000111 00000 00000 101 00000 0110011
@@ -197,9 +198,9 @@ class TestDecoder(TestCaseWithSimulator):
         InstrTest(0x0E007033, Opcode.OP, Funct3.CZERONEZ, Funct7.CZERO, rd=0, rs1=0, rs2=0, op=OpType.CZERO),
         # CZERO.EQZ
         InstrTest(0x0E005033, Opcode.OP, Funct3.CZEROEQZ, Funct7.CZERO, rd=0, rs1=0, rs2=0, op=OpType.CZERO),
-    ]
+    )
 
-    DECODER_TESTS_ZBKX = [
+    DECODER_TESTS_ZBKX = (
         # XPERM4
         InstrTest(
             0x28002033, Opcode.OP, Funct3.XPERM4, Funct7.XPERM, rd=0, rs1=0, rs2=0, op=OpType.CROSSBAR_PERMUTATION
@@ -208,15 +209,15 @@ class TestDecoder(TestCaseWithSimulator):
         InstrTest(
             0x28004033, Opcode.OP, Funct3.XPERM8, Funct7.XPERM, rd=0, rs1=0, rs2=0, op=OpType.CROSSBAR_PERMUTATION
         ),
-    ]
+    )
 
-    DECODER_TESTS_A = [
+    DECODER_TESTS_A = (
         InstrTest(0x0821A22F, Opcode.AMO, Funct3.W, Funct7.AMOSWAP, rd=4, rs2=2, rs1=3, op=OpType.ATOMIC_MEMORY_OP),
         InstrTest(
             0x0C21A22F, Opcode.AMO, Funct3.W, Funct7.AMOSWAP | 0x2, rd=4, rs2=2, rs1=3, op=OpType.ATOMIC_MEMORY_OP
         ),
         InstrTest(0x1812A1AF, Opcode.AMO, Funct3.W, Funct7.SC, rd=3, rs2=1, rs1=5, op=OpType.ATOMIC_LR_SC),
-    ]
+    )
 
     def setup_method(self):
         self.gen_params = GenParams(
@@ -232,7 +233,7 @@ class TestDecoder(TestCaseWithSimulator):
         self.decoder = InstrDecoder(self.gen_params)
         self.cnt = 1
 
-    def do_test(self, tests: list[InstrTest]):
+    def do_test(self, tests: Sequence[InstrTest]):
         async def process(sim: TestbenchContext):
             for test in tests:
                 sim.set(self.decoder.instr, test.encoding)
@@ -326,7 +327,7 @@ class TestDecoder(TestCaseWithSimulator):
 
 
 class TestDecoderEExtLegal(TestCaseWithSimulator):
-    E_TEST = [
+    E_TEST = (
         (0x00000033, False),  # add x0, x0, x0
         (0x00F787B3, False),  # add x15, x15, x15
         (0x00F807B3, True),  # add x15, x16, x15
@@ -334,7 +335,7 @@ class TestDecoderEExtLegal(TestCaseWithSimulator):
         (0xFFF78813, True),  # addi x16, x15, -1
         (0xFFFFF06F, False),  # jal x0, -2
         (0xFFFFFF6F, True),  # jal x30, -2
-    ]
+    )
 
     def test_e(self):
         self.gen_params = GenParams(configurations.test.replace(embedded=True, _implied_extensions=Extension.E))
@@ -349,8 +350,8 @@ class TestDecoderEExtLegal(TestCaseWithSimulator):
             sim.add_testbench(process)
 
 
-code_type: TypeAlias = tuple[int | None, int | None, int | None, int | None]
-funct_code_type: TypeAlias = tuple[int | None, int | None]
+type code_type = tuple[int | None, int | None, int | None, int | None]
+type funct_code_type = tuple[int | None, int | None]
 
 
 class TestEncodingUniqueness(TestCase):
@@ -382,7 +383,7 @@ class TestEncodingUniqueness(TestCase):
         # known_codes store insformation about already read encodings
         # if value is Encoding -> there is instruction with given code
         # if value is None -> there is an instruction with prefix equal to this code
-        known_codes: dict[code_type, Encoding | None] = dict()
+        known_codes: dict[code_type, Encoding | None] = {}
 
         for instructions in instructions_by_optype.values():
             for instruction in instructions:

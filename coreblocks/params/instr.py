@@ -117,7 +117,7 @@ class Field:
 
 def _get_fields(cls: type) -> list[Field]:
     fields = [cls.__dict__[member] for member in vars(cls) if isinstance(cls.__dict__[member], Field)]
-    field_ids = set([id(field) for field in fields])
+    field_ids = {id(field) for field in fields}
     for base in cls.__bases__:
         for field in _get_fields(base):
             if id(field) in field_ids:

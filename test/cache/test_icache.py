@@ -47,7 +47,7 @@ class TestSimpleCommonBusCacheRefiller(TestCaseWithSimulator):
 
         self.bad_addresses = set()
         self.bad_fetch_blocks = set()
-        self.mem = dict()
+        self.mem = {}
 
         self.requests = deque()
         for _ in range(100):
@@ -139,8 +139,8 @@ class TestICacheBypass(TestCaseWithSimulator):
 
         random.seed(42)
 
-        self.mem = dict()
-        self.bad_addrs = dict()
+        self.mem = {}
+        self.bad_addrs = {}
 
         self.requests = deque()
 
@@ -221,7 +221,7 @@ class TestICache(TestCaseWithSimulator):
     def setup_method(self) -> None:
         random.seed(42)
 
-        self.mem = dict()
+        self.mem = {}
         self.bad_addrs = set()
         self.bad_cache_lines = set()
         self.refill_requests = deque()

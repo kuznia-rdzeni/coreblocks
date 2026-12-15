@@ -65,13 +65,13 @@ class RSFuncBlock(FuncBlock, Elaboratable):
         rs_number: int,
         rs_type: type[RSBase],
     ):
-        """
+        r"""
         Parameters
         ----------
         gen_params: GenParams
             Core generation parameters.
         func_unit_groups: Iterable[Sequence[tuple[FuncUnit, set[OpType], bool]]]
-            Groups of functional units to be used by this module, with the `OpType`\\s handled
+            Groups of functional units to be used by this module, with the `OpType`\s handled
             by each unit, and whether the unit's results are buffered in a FIFO. The units in
             a group share a single wakeup-select unit. Grouped units should always be ready,
             otherwise a busy unit blocks issuing to the whole group.

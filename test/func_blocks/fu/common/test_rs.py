@@ -142,7 +142,7 @@ class TestRS(TestCaseWithSimulator):
 
             while not list(itertools.chain(*(possible_ids := get_possible_ids()))):
                 await sim.tick()
-            optype_group = random.choice(list(k for k, idxs in enumerate(possible_ids) if idxs))
+            optype_group = random.choice([k for k, idxs in enumerate(possible_ids) if idxs])
             rs_idx = random.choice(possible_ids[optype_group])
             rs_entry_id = sim.get(self.m._dut.order[rs_idx])
             k = self.rs_entries[rs_entry_id]

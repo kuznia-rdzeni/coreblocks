@@ -134,7 +134,7 @@ def make_xc7a200t_platform(resource_builder: ResourceBuilder):
             Resource("clk", 0, Pins(clk_pin, dir="i"), Clock(100e6), Attrs(IOSTANDARD="LVCMOS33")),
         ] + resource_builder(pins, attrs=Attrs(IOSTANDARD="LVCMOS33"))
 
-        connectors = []
+        connectors = ()
 
         def toolchain_program(self, products, name, **kwargs):
             pass
@@ -158,7 +158,7 @@ def make_xc7k480t_platform(resource_builder: ResourceBuilder):
             Resource("clk", 0, Pins(clk_pin, dir="i"), Clock(100e6), Attrs(IOSTANDARD="LVCMOS33")),
         ] + resource_builder(pins, attrs=Attrs(IOSTANDARD="LVCMOS33"))
 
-        connectors = []
+        connectors = ()
 
         @property
         def _xray_family(self):
