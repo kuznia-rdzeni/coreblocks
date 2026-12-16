@@ -9,38 +9,17 @@ sub_help(){
     echo "Subcommands:"
     echo "    format                Format the code"
     echo "    check_format          Verify formatting without making any changes"
-    echo "    check_format_flake8   Verify formatting using flake8 only"
-    echo "    check_format_black    Verify formatting using black only"
     echo "    check_types           Verify typing"
     echo "    verify                Run all checks"
     echo ""
 }
 
-sub_check_format_flake8() {
-    python3 -m flake8 \
-      --max-line-length=$MAX_LINE_LENGTH \
-      --exclude ".env,.venv,env,venv,ENV,env.bak,venv.bak,external,build" \
-      --ignore-names "OneHotSwitch,OneHotSwitchDynamic,OneHotCase,setUp,tearDown" \
-      --extend-ignore=F403,F405,E203 $@
-}
-
-sub_check_format_black() {
-    python3 -m black \
-      --line-length $MAX_LINE_LENGTH \
-      --extend-exclude "external|build" $@ \
-      --check $@
-}
-
-sub_check_format() {
-    sub_check_format_flake8 $@ && sub_check_format_black $@
+sub_check_format(){
+    ruff check $@ && ruff format --check $@
 }
 
 sub_format(){
-    python3 -m black \
-      --line-length $MAX_LINE_LENGTH \
-      --extend-exclude "stubs|external" $@
-
-    sub_check_format_flake8 $@
+    ruff check --fix $@ && ruff format $@
 }
 
 sub_check_types(){

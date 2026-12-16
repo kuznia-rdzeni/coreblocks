@@ -87,17 +87,17 @@ scripts/lint.sh subcommand [filename...]
 
 The following main subcommands are available:
 
-* `format` -- reformats the code using `black`.
-* `check_format` -- verifies code formatting using `black` and `flake8`.
+* `format` -- reformats the code using `ruff format`.
+* `check_format` -- verifies code formatting without making any changes.
 * `check_types` -- verifies typing using `pyright`.
 * `verify` -- runs all checks. The same set of checks is run in CI.
 
-When confronted with `would reformat [filename]` message from `black` you may run:
+When confronted with `would reformat [filename]` message from `check_format` you may run:
 
 ```
-black --diff [filename]
+ruff format --diff [filename]
 ```
-This way you may display the changes `black` would apply to `[filename]` if you chose the `format` option for `lint.sh` script. This may help you locate the formatting issues.
+to locate the formatting issues.
 
 ### core\_graph.py
 
