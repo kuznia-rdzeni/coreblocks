@@ -7,7 +7,7 @@ from transactron.utils import SrcLoc, get_src_loc
 from coreblocks.interface.layouts import AddressTranslationLayouts
 from coreblocks.params import GenParams
 
-__all__ = ["TLBBackingDevice", "PureTLBBackingDevice"]
+__all__ = ["PureTLBBackingDevice", "TLBBackingDevice"]
 
 
 class TLBBackingDevice(RequestResponseInterface, Protocol):

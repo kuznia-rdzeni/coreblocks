@@ -29,19 +29,24 @@ class OTFUMethodLayout:
     """
 
     def __init__(self, *, otfu_params: OTFUParams):
-        """
-        sign - sign of one root digit
-        q - bits of one root digit
-        result - result width of conversion
-        """
         self.otfu_add_digit_in_layout = [
             ("sign", 1),
             ("q", 1),
         ]
-        self.otfu_result_out_layout = [
+        """
+        | Input layout for on-the-fly update
+        | sign - sign of one root digit
+        | q - bits of one root digit
+        """
+        self.otfu_result_out_layout: list[tuple[str, int]] = [
             ("f_one", 2 + otfu_params.result_width),
             ("f_m_one", 2 + otfu_params.result_width),
         ]
+        """
+        | Output layout for on-the-fly update
+        | f_one - addend for recurrence in case of positive digit
+        | f_m_one - addend for recurrence in case of negative digit
+        """
 
 
 class OTFUModule(Elaboratable):

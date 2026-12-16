@@ -49,16 +49,21 @@ class QSFMethodLayout:
     """
 
     def __init__(self, *, qsf_params: QSFParams):
-        """
-        residual - bits of residual
-        divisor - bits of divisor
-        q - one digit of quotient
-        """
         self.qsf_in_layout = [
             ("residual", signed(qsf_params.residual_width)),
             ("divisor", qsf_params.divisor_width),
         ]
+        """
+        | Input layout for quotient selection function
+        | residual - bits of residual
+        | divisor - bits of divisor
+        """
         self.qsf_out_layout = [("q", qsf_params.q_bits), ("sign", 1)]
+        """
+        | Output layout for quotient selection function
+        | q - one digit of quotient
+        | sign - sign of the quotient digit
+        """
 
 
 class QSFModule(Elaboratable):
@@ -105,14 +110,14 @@ class QSFModule(Elaboratable):
         def _(residual, divisor):
             q = Signal(self.qsf_params.q_bits)
             sign = Signal()
-            for i in range(0, len(self.intervals)):
+            for i in range(len(self.intervals)):
                 with m.If(divisor == self.intervals[i]):
                     with m.If(residual < self.bounds[i][0]):
                         m.d.av_comb += q.eq(self.digits[0][1])
-                        m.d.av_comb += sign.eq((self.digits[0][0]))
+                        m.d.av_comb += sign.eq(self.digits[0][0])
                     for j in range(1, len(self.bounds[i])):
                         with m.Elif(residual < self.bounds[i][j]):
-                            m.d.av_comb += q.eq((self.digits[j][1]))
+                            m.d.av_comb += q.eq(self.digits[j][1])
                             m.d.av_comb += sign.eq(self.digits[j][0])
                     with m.Else():
                         m.d.av_comb += q.eq(self.digits[len(self.bounds[i])][1])

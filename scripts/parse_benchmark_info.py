@@ -21,7 +21,6 @@ def find_synthesis_information(line, information_to_search):
     Parses the given line for the given keyword and regex.
     Returns the found value if the keyword is found in the line.
     """
-
     for information in information_to_search:
         kws = [information["keyword"]] if isinstance(information["keyword"], str) else information["keyword"]
         for kw in [kw for kw in kws if kw in line]:
@@ -48,7 +47,6 @@ def omit_regex_and_keyword(information_to_search):
     """
     Removes the regex and keyword from the information.
     """
-
     for information in information_to_search:
         del information["regex"]
         del information["keyword"]
@@ -87,7 +85,7 @@ if __name__ == "__main__":
 
     information_to_search = pick_information_to_search(args.platform)
 
-    with open(args.input, "r") as synth_info_file:
+    with open(args.input) as synth_info_file:
         for line in synth_info_file:
             find_synthesis_information(line, information_to_search)
 

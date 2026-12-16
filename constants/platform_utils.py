@@ -6,7 +6,7 @@ from amaranth.build.dsl import Subsignal
 from amaranth.build import Attrs, Resource, Pins
 from amaranth.lib.wiring import Signature, Flow
 
-__all__ = ["PinManager", "ResourceBuilder", "signature_resources", "append_resources"]
+__all__ = ["PinManager", "ResourceBuilder", "append_resources", "signature_resources"]
 
 
 def iterate_members(signature: Signature):

@@ -154,5 +154,5 @@ async def run_benchmark(sim_backend: SimulationBackend, benchmark_name: str):
     )
 
     os.makedirs(str(results_dir), exist_ok=True)
-    with open(f"{str(results_dir)}/{benchmark_name}.json", "w") as outfile:
+    with open(f"{results_dir!s}/{benchmark_name}.json", "w") as outfile:
         outfile.write(bench_results.to_json())  # type: ignore

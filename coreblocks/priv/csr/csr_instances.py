@@ -26,7 +26,6 @@ from coreblocks.priv.csr.shadow import ShadowCSR
 from coreblocks.priv.csr.double_shadow import DoubleShadowCSR
 from coreblocks.socks.clint import ClintMtimeKey
 from coreblocks.interface.keys import CSRInstancesKey
-from typing import Optional
 from amaranth.lib import data
 from transactron.core import Method, Transaction, TModule, def_method
 from transactron.utils import DependencyContext, logging
@@ -153,7 +152,7 @@ class MachineModeCSRRegisters(Elaboratable):
 
             return pmp_filtermap
 
-        for i in range(0, pmpcfgx_cnt):
+        for i in range(pmpcfgx_cnt):
             # In RV64, odd-numbered configuration registers pmpcfg1, ... pmpcfg15 are illegal.
             pmpcfg_index = i * 2 if gen_params.isa.xlen == 64 else i
             pmpcfg = AliasedCSR(getattr(CSRAddress, f"PMPCFG{pmpcfg_index}"), gen_params)
@@ -288,7 +287,7 @@ class MachineModeCSRRegisters(Elaboratable):
 
         return m
 
-    def _menvcfg_fields_implementation(self, gen_params: GenParams, menvcfg: Optional[AliasedCSR]):
+    def _menvcfg_fields_implementation(self, gen_params: GenParams, menvcfg: AliasedCSR | None):
         self.menvcfg_fiom = None
         self.menvcfg_stce = None
         if menvcfg is None:

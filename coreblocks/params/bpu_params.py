@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 __all__ = [
     "BPUComponentConfig",
     "BPUPredictorConfig",
-    "FastPredictorConfig",
+    "BimodalConfig",
+    "BranchPredictionConfig",
     "CfiPredictorConfig",
     "DirectionPredictorConfig",
+    "FastPredictorConfig",
     "HistoryConfig",
-    "BranchPredictionConfig",
+    "MainBTBConfig",
     "MicroBTBConfig",
     "RASConfig",
-    "MainBTBConfig",
-    "BimodalConfig",
 ]
 
 
@@ -53,7 +53,7 @@ class BPUPredictorConfig(BPUComponentConfig):
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> "BPUComponent":
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)
@@ -62,7 +62,7 @@ class FastPredictorConfig(BPUPredictorConfig):
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> "FastPredictor":
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)
@@ -72,11 +72,11 @@ class CfiPredictorConfig(BPUPredictorConfig):
     @abstractmethod
     def candidate_count(self) -> int:
         """Maximum CFI candidates per fetch block."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> "CfiPredictor":
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)
@@ -85,7 +85,7 @@ class DirectionPredictorConfig(BPUPredictorConfig):
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> "DirectionPredictor":
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)

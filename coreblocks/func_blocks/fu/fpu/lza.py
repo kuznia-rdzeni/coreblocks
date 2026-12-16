@@ -85,17 +85,17 @@ class LZAModule(Elaboratable):
 
             m.d.av_comb += t.eq((sig_a ^ sig_b) << 1)
             m.d.av_comb += g.eq((sig_a & sig_b) << 1)
-            m.d.av_comb += z.eq(((sig_a | sig_b) << 1))
+            m.d.av_comb += z.eq((sig_a | sig_b) << 1)
             with m.If(carry):
                 m.d.av_comb += g[0].eq(1)
                 m.d.av_comb += z[0].eq(1)
 
             for i in reversed(range(1, self.lza_params.sig_width + 1)):
-                m.d.av_comb += f[i - 1].eq((t[i] ^ z[i - 1]))
+                m.d.av_comb += f[i - 1].eq(t[i] ^ z[i - 1])
 
             m.d.av_comb += shift_amount.eq(count_leading_zeros(f))
 
-            m.d.av_comb += is_zero.eq((carry & t[1 : self.lza_params.sig_width].all()))
+            m.d.av_comb += is_zero.eq(carry & t[1 : self.lza_params.sig_width].all())
 
             return {
                 "shift_amount": shift_amount,

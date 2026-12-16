@@ -23,7 +23,6 @@ class ClosePathMethodLayout:
         rounding_mode - rounding mode
         guard_bit - guard_bit (pth bit of second significand where p is precision)
         """
-
         self.close_path_in_layout = [
             ("r_sign", 1),
             ("sig_a", fpu_params.sig_width),

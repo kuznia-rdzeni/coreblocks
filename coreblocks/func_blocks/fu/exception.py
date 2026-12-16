@@ -1,5 +1,5 @@
 from dataclasses import dataclass, KW_ONLY
-from typing import Sequence
+from collections.abc import Sequence
 from amaranth import *
 from coreblocks.arch.isa_consts import PrivilegeLevel
 from transactron.utils.dependencies import DependencyContext

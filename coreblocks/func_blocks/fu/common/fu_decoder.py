@@ -1,4 +1,4 @@
-from typing import Sequence, Type
+from collections.abc import Sequence
 from amaranth import *
 
 from coreblocks.params import GenParams
@@ -22,7 +22,7 @@ class Decoder(Elaboratable):
     exec_fn: View
     """
 
-    def __init__(self, gen_params: GenParams, decode_fn: Type[IntFlag], ops: Sequence[tuple], check_optype: bool):
+    def __init__(self, gen_params: GenParams, decode_fn: type[IntFlag], ops: Sequence[tuple], check_optype: bool):
         layouts = gen_params.get(CommonLayoutFields)
 
         self.exec_fn = Signal(layouts.exec_fn_layout)
@@ -51,7 +51,7 @@ class Decoder(Elaboratable):
 class DecoderManager:
     """Class responsible for instruction management."""
 
-    Fn: Type[IntFlag]
+    Fn: type[IntFlag]
     """Enumeration of instructions implemented in given functional unit."""
 
     def get_instructions(self) -> Sequence[tuple]:

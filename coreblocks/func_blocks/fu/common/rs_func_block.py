@@ -13,7 +13,7 @@ from coreblocks.arch import OpType
 from coreblocks.interface.layouts import RSInterfaceLayouts, RSLayouts, FuncUnitLayouts
 from coreblocks.telemetry import FuIssue, func_unit_kind
 
-__all__ = ["RSFuncBlock", "RSBlockComponent"]
+__all__ = ["RSBlockComponent", "RSFuncBlock"]
 
 
 evlog = EventSource("backend.rs_func_block")

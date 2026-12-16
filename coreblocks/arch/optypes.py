@@ -6,10 +6,10 @@ from amaranth_types import ValueLike
 from .isa import Extension, extension_implications, extension_only_implies
 
 __all__ = [
-    "OpType",
-    "impure_optypes",
     "CfiType",
+    "OpType",
     "RasAction",
+    "impure_optypes",
 ]
 
 

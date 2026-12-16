@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from amaranth import C, Cat, Value
 from amaranth.lib import data
 
-__all__ = ["FoldedHistoryConfig", "BranchHistory", "RawHistory", "CachedHistory", "folded_history_fields"]
+__all__ = ["BranchHistory", "CachedHistory", "FoldedHistoryConfig", "RawHistory", "folded_history_fields"]
 
 
 def _fold(bits: Value, width: int) -> Value:
@@ -72,15 +72,15 @@ class BranchHistory(ABC):
     @abstractmethod
     def folds(self, state: data.View) -> dict[FoldedHistoryConfig, Value]:
         """Return one value per distinct request for this lookup."""
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def advance(self, state: data.View, incoming: Value) -> data.View:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def restore(self, checkpoint: data.View) -> data.View:
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class RawHistory(BranchHistory):

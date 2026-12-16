@@ -1,6 +1,6 @@
 from dataclasses import dataclass, KW_ONLY
 from enum import IntFlag, auto
-from typing import Sequence
+from collections.abc import Sequence
 from amaranth import *
 
 from coreblocks.params import GenParams, FunctionalComponentParams

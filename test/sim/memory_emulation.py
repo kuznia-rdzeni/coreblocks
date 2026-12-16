@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from collections.abc import Callable
-from typing import Optional, TypeVar
+from typing import TypeVar
 from dataclasses import replace
 
 from .memory import (
@@ -17,10 +17,10 @@ from .memory import (
 )
 
 __all__ = [
-    "SegmentEmulation",
-    "RAMEmulation",
-    "MMIOEmulation",
     "CoreMemoryEmulation",
+    "MMIOEmulation",
+    "RAMEmulation",
+    "SegmentEmulation",
 ]
 
 
@@ -89,7 +89,7 @@ class CoreMemoryEmulation:
         self.model = model
         self.emulations = [_emulate_segment(segment) for segment in model.segments]
 
-    def _run_on_range(self, f: Callable[[MemorySegment, SegmentEmulation, TReq], TRep], req: TReq) -> Optional[TRep]:
+    def _run_on_range(self, f: Callable[[MemorySegment, SegmentEmulation, TReq], TRep], req: TReq) -> TRep | None:
         for seg, emulation in zip(self.model.segments, self.emulations):
             if req.addr in seg.address_range:
                 return f(seg, emulation, req)

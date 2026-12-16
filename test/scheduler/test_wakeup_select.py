@@ -1,4 +1,4 @@
-from typing import Optional, cast
+from typing import cast
 from amaranth import *
 from amaranth.lib.data import StructLayout
 
@@ -45,7 +45,7 @@ class TestWakeupSelect(TestCaseWithSimulator):
                 result[key] = self.random_entry(width_or_layout)
         return result
 
-    def maybe_insert(self, rs: list[Optional[NameIntDict]]):
+    def maybe_insert(self, rs: list[NameIntDict | None]):
         empty_entries = sum(1 for entry in rs if entry is None)
         if empty_entries > 0 and random.random() < 0.5:
             empty_idx = random.randrange(empty_entries)
@@ -60,7 +60,7 @@ class TestWakeupSelect(TestCaseWithSimulator):
     async def process(self, sim: TestbenchContext):
         inserted_count = 0
         issued_count = 0
-        rs: list[Optional[NameIntDict]] = [None for _ in range(self.gen_params.max_rs_entries)]
+        rs: list[NameIntDict | None] = [None for _ in range(self.gen_params.max_rs_entries)]
 
         self.m.take_row.enable(sim)
         self.m.issue.enable(sim)

@@ -267,7 +267,7 @@ def main():
     results: dict[str, BenchmarkResult] = {}
 
     for name in benchmarks:
-        with open(f"{str(test.benchmark.benchmark.results_dir)}/{name}.json", "r") as f:
+        with open(f"{test.benchmark.benchmark.results_dir!s}/{name}.json") as f:
             result = BenchmarkResult.from_json(f.read())  # type: ignore
 
         results[name] = result

@@ -2,7 +2,6 @@ import re
 import os
 import logging
 from collections.abc import Callable
-from typing import Optional
 
 from amaranth.utils import exact_log2
 from amaranth import *
@@ -31,7 +30,7 @@ from ..peripherals.test_wishbone import WishboneInterfaceWrapper
 
 
 class PySimulation(SimulationBackend):
-    def __init__(self, traces_file: Optional[str] = None):
+    def __init__(self, traces_file: str | None = None):
         self.core = REGRESSION_CORE
         self.gp = self.core.gen_params()
         self.running = False
@@ -131,7 +130,7 @@ class PySimulation(SimulationBackend):
         self,
         mem_model: CoreMemoryModel,
         timeout_cycles: int = 5000,
-        get_interrupt_value: Optional[Callable[[], int]] = None,
+        get_interrupt_value: Callable[[], int] | None = None,
     ) -> SimulationExecutionResult:
         memory = CoreMemoryEmulation(mem_model)
 

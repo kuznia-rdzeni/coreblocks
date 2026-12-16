@@ -1,6 +1,5 @@
 from abc import abstractmethod
 from collections.abc import Iterable
-from typing import Optional
 from amaranth import *
 from amaranth.lib.data import ArrayLayout
 from amaranth.utils import ceil_log2
@@ -20,7 +19,7 @@ from transactron.utils.assign import assign, AssignType
 from transactron.utils.amaranth_ext.functions import popcount
 from transactron.utils.transactron_helpers import make_layout
 
-__all__ = ["RSBase", "RS"]
+__all__ = ["RS", "RSBase"]
 
 
 evlog = EventSource("backend.rs")
@@ -36,7 +35,7 @@ class RSBase(Elaboratable):
         rs_entries: int,
         rs_number: int,
         rs_ways: int = 1,
-        ready_for: Optional[Iterable[Iterable[OpType]]] = None,
+        ready_for: Iterable[Iterable[OpType]] | None = None,
     ) -> None:
         ready_for = ready_for or ((op for op in OpType),)
         self.gen_params = gen_params
