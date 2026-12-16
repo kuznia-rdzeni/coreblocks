@@ -175,9 +175,9 @@ class TestCoreAsmSourceBase(TestCoreBase):
         )
 
         if self.exit_csr:
-            assert (
-                sim.get(self.m.core.csr_instances.csr_coreblocks_test_exit.value) == TEST_EXIT_SUCCESS
-            ), f"Bad exit CSR, timeout:{not success}"
+            assert sim.get(self.m.core.csr_instances.csr_coreblocks_test_exit.value) == TEST_EXIT_SUCCESS, (
+                f"Bad exit CSR, timeout:{not success}"
+            )
 
         for reg_id, val in self.expected_regvals.items():
             assert self.get_arch_reg_val(sim, reg_id) == val, "Bad register value"

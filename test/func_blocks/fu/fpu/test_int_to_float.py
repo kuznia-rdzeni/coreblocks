@@ -14,7 +14,6 @@ import random
 
 
 class TestComp(TestCaseWithSimulator):
-
     def test_manual(self):
         params = IEEE754_F32
         int_values = IntConversionValues(int_width=64, sig_width=24, bias=127)

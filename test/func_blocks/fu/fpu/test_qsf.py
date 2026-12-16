@@ -5,7 +5,6 @@ from amaranth import *
 
 
 class TestQSF(TestCaseWithSimulator):
-
     def test_manual(self):
         params = R4A2RED_PARAMS
         intervals = params.qsf_table.intervals

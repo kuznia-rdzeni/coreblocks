@@ -11,7 +11,6 @@ class TCase:
 
 
 class TestOTFCR4(TestCaseWithSimulator):
-
     def test_manual(self):
         params = OTFCParams(result_width=12, digit_width=DigitWidth.WIDTH_TWO)
         otfc = SimpleTestCircuit(
