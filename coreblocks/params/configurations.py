@@ -16,16 +16,16 @@ from coreblocks.func_blocks.fu.zbkx import ZbkxComponent
 from coreblocks.func_blocks.fu.zbs import ZbsComponent
 from coreblocks.func_blocks.fu.exception import ExceptionUnitComponent
 from coreblocks.func_blocks.fu.priv import PrivilegedUnitComponent
-from coreblocks.func_blocks.fu.lsu.dummyLsu import LSUComponent
+from coreblocks.func_blocks.fu.lsu.dummy_lsu import LSUComponent
 from coreblocks.func_blocks.fu.lsu.lsu_atomic_wrapper import LSUAtomicWrapperComponent
 from coreblocks.func_blocks.csr.csr_unit import CSRBlockComponent
 
 __all__ = [
     "basic",
-    "tiny",
-    "small_linux",
     "full",
+    "small_linux",
     "test",
+    "tiny",
 ]
 
 # Default core configuration

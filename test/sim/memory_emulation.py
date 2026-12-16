@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from collections.abc import Callable
-from typing import Optional, TypeVar
+from typing import TypeVar
 from dataclasses import replace
 
 from .memory import (
@@ -17,10 +17,10 @@ from .memory import (
 )
 
 __all__ = [
-    "SegmentEmulation",
-    "RAMEmulation",
-    "MMIOEmulation",
     "CoreMemoryEmulation",
+    "MMIOEmulation",
+    "RAMEmulation",
+    "SegmentEmulation",
 ]
 
 
@@ -89,22 +89,22 @@ class CoreMemoryEmulation:
         self.model = model
         self.emulations = [_emulate_segment(segment) for segment in model.segments]
 
-    def _run_on_range(self, f: Callable[[MemorySegment, SegmentEmulation, TReq], TRep], req: TReq) -> Optional[TRep]:
+    def _run_on_range(self, f: Callable[[MemorySegment, SegmentEmulation, TReq], TRep], req: TReq) -> TRep | None:
         for seg, emulation in zip(self.model.segments, self.emulations):
             if req.addr in seg.address_range:
                 return f(seg, emulation, req)
 
     def _do_read(self, seg: MemorySegment, emulation: SegmentEmulation, req: ReadRequest) -> ReadReply:
         if SegmentFlags.READ not in seg.flags:
-            raise RuntimeError("Tried to read from non-read memory: %x" % req.addr)
+            raise RuntimeError(f"Tried to read from non-read memory: {req.addr}")
         if req.exec and SegmentFlags.EXECUTABLE not in seg.flags:
-            raise RuntimeError("Memory is not executable: %x" % req.addr)
+            raise RuntimeError(f"Memory is not executable: {req.addr}")
 
         return emulation.read(replace(req, addr=req.addr - seg.address_range.start))
 
     def _do_write(self, seg: MemorySegment, emulation: SegmentEmulation, req: WriteRequest) -> WriteReply:
         if SegmentFlags.WRITE not in seg.flags:
-            raise RuntimeError("Tried to write to non-writable memory: %x" % req.addr)
+            raise RuntimeError(f"Tried to write to non-writable memory: {req.addr}")
 
         return emulation.write(replace(req, addr=req.addr - seg.address_range.start))
 
@@ -113,7 +113,7 @@ class CoreMemoryEmulation:
         if rep is not None:
             return rep
         if self.model.fail_on_undefined_read:
-            raise RuntimeError("Undefined read: %x" % req.addr)
+            raise RuntimeError(f"Undefined read: {req.addr}")
         else:
             return ReadReply(status=ReplyStatus.ERROR)
 
@@ -122,6 +122,6 @@ class CoreMemoryEmulation:
         if rep is not None:
             return rep
         if self.model.fail_on_undefined_write:
-            raise RuntimeError("Undefined write: %x <= %x" % (req.addr, req.data))
+            raise RuntimeError(f"Undefined write: {req.addr} <= {req.data}")
         else:
             return WriteReply(status=ReplyStatus.ERROR)

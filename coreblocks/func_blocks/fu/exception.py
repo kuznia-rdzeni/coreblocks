@@ -1,5 +1,5 @@
-from dataclasses import dataclass, KW_ONLY
-from typing import Sequence
+from dataclasses import dataclass, KW_ONLY, field
+from collections.abc import Sequence
 from amaranth import *
 from coreblocks.arch.isa_consts import PrivilegeLevel
 from transactron.utils.dependencies import DependencyContext
@@ -102,7 +102,10 @@ class ExceptionFuncUnit(FuncUnitBase[ExceptionUnitFn]):
 class ExceptionUnitComponent(FunctionalComponentParams):
     _: KW_ONLY
     result_fifo: bool = True
-    decoder_manager: ExceptionUnitFn = ExceptionUnitFn()
+    decoder_manager: ExceptionUnitFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return ExceptionUnitFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return ExceptionFuncUnit(gen_params, self.decoder_manager)

@@ -6,7 +6,7 @@ from coreblocks.interface.layouts import UnsignedMulUnitLayouts
 from transactron import *
 from transactron.core import def_method
 
-__all__ = ["MulBaseUnsigned", "DSPMulUnit"]
+__all__ = ["DSPMulUnit", "MulBaseUnsigned"]
 
 
 class MulBaseUnsigned(Elaboratable):
@@ -38,7 +38,7 @@ class MulBaseUnsigned(Elaboratable):
 
     @abstractmethod
     def elaborate(self, platform) -> TModule:
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class DSPMulUnit(Elaboratable):

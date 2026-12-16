@@ -22,7 +22,7 @@ from coreblocks.params import *
 from coreblocks.peripherals.bus_adapter import BusMasterInterface, PureBusMasterInterface
 from coreblocks.priv.vmem.translation import AddressTranslator, AddressTranslatorMode
 
-__all__ = ["LSUDummy", "LSUComponent"]
+__all__ = ["LSUComponent", "LSUDummy"]
 
 
 class LSUDummy(FuncUnit, Elaboratable):
@@ -42,7 +42,6 @@ class LSUDummy(FuncUnit, Elaboratable):
         gen_params : GenParams
             Parameters to be used during processor generation.
         """
-
         self.gen_params = gen_params
         self.fu_layouts = gen_params.get(FuncUnitLayouts)
         self.lsu_layouts = gen_params.get(LSULayouts)

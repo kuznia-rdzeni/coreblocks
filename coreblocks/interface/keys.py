@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Callable, Concatenate
+from typing import TYPE_CHECKING, Concatenate
+from collections.abc import Callable
 
 from transactron.utils import MethodStruct
 from transactron.lib.dependencies import SimpleKey, UnifierKey, ListKey
@@ -16,29 +17,29 @@ if TYPE_CHECKING:
     from coreblocks.telemetry.rvvi import RVVIHartCollector  # noqa: F401
 
 __all__ = [
-    "CommonBusDataKey",
-    "SideFxGuardKey",
-    "BranchResolveKey",
-    "BranchRedirectKey",
-    "PredictedJumpTargetKey",
-    "UnsafeInstructionResolvedKey",
-    "ExceptionReportKey",
-    "CSRInstancesKey",
-    "AsyncInterruptInsertSignalKey",
-    "WaitForInterruptResumeKey",
-    "MretKey",
-    "SretKey",
-    "CoreStateKey",
-    "CSRListKey",
-    "FlushICacheKey",
-    "SFenceVMAKey",
-    "InstructionAddressTranslatorBackingDeviceKey",
-    "DataAddressTranslatorBackingDeviceKey",
-    "FTQCommitKey",
-    "RollbackKey",
-    "InstructionTaggedCounterKey",
     "ActiveTagsKey",
+    "AsyncInterruptInsertSignalKey",
+    "BranchRedirectKey",
+    "BranchResolveKey",
+    "CSRInstancesKey",
+    "CSRListKey",
+    "CommonBusDataKey",
+    "CoreStateKey",
+    "DataAddressTranslatorBackingDeviceKey",
+    "ExceptionReportKey",
+    "FTQCommitKey",
+    "FlushICacheKey",
+    "InstructionAddressTranslatorBackingDeviceKey",
+    "InstructionTaggedCounterKey",
+    "MretKey",
+    "PredictedJumpTargetKey",
     "RVVIHartCollectorKey",
+    "RollbackKey",
+    "SFenceVMAKey",
+    "SideFxGuardKey",
+    "SretKey",
+    "UnsafeInstructionResolvedKey",
+    "WaitForInterruptResumeKey",
 ]
 
 
@@ -74,8 +75,6 @@ class UnsafeInstructionResolvedKey(SimpleKey[Method]):
     an unsafe instruction is executed and the core should be resumed.
     """
 
-    pass
-
 
 @dataclass(frozen=True)
 class ExceptionReportKey(SimpleKey[Callable[[], Callable[Concatenate[TModule, ...], MethodStruct]]]):
@@ -85,8 +84,6 @@ class ExceptionReportKey(SimpleKey[Callable[[], Callable[Concatenate[TModule, ..
     returned acts like a method call and can be used multiple times
     in `elaborate`.
     """
-
-    pass
 
 
 @dataclass(frozen=True)
@@ -122,9 +119,8 @@ class CoreStateKey(SimpleKey[Method]):
 @dataclass(frozen=True)
 class CSRListKey(ListKey[tuple[int, RegisteredCSRProtocol]]):
     """DependencyManager key collecting CSR registers globally as a list.
-    Requires tuple of architectural CSR number to register and the register itself."""
-
-    pass
+    Requires tuple of architectural CSR number to register and the register itself.
+    """
 
 
 @dataclass(frozen=True)
@@ -138,8 +134,6 @@ class SFenceVMAKey(UnifierKey, unifier=MethodProduct.create):
     Collects SFENCE.VMA handlers to invalidate translation caches.
     Expected layout is `AddressTranslationLayouts.sfence_vma`.
     """
-
-    pass
 
 
 @dataclass(frozen=True)
@@ -170,8 +164,6 @@ class InstructionTaggedCounterKey(ListKey[tuple[str, Method]]):
     A separate counter will be created for different tag types.
     """
 
-    pass
-
 
 @dataclass(frozen=True)
 class ActiveTagsKey(SimpleKey[Method]):
@@ -179,8 +171,6 @@ class ActiveTagsKey(SimpleKey[Method]):
     Provides `CRAT.get_active_tags` method, to check if instruction is on active speculation path or if its
     effects should be ignored.
     """
-
-    pass
 
 
 @dataclass(frozen=True)

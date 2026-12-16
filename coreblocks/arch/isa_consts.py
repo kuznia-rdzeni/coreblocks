@@ -4,23 +4,23 @@ from amaranth.lib.data import StructLayout
 from amaranth.lib.enum import Flag, unique, Enum, IntEnum
 
 __all__ = [
-    "InstrType",
-    "Opcode",
+    "PAGE_SIZE",
+    "PAGE_SIZE_LOG",
+    "ExceptionCause",
+    "FenceFm",
+    "FenceTarget",
     "Funct3",
     "Funct7",
     "Funct12",
-    "ExceptionCause",
-    "FenceTarget",
-    "FenceFm",
-    "Registers",
-    "PrivilegeLevel",
-    "InterruptCauseNumber",
     "HPMEvent",
-    "XlenEncoding",
+    "InstrType",
+    "InterruptCauseNumber",
+    "Opcode",
     "PMPAFlagEncoding",
     "PMPCfgLayout",
-    "PAGE_SIZE",
-    "PAGE_SIZE_LOG",
+    "PrivilegeLevel",
+    "Registers",
+    "XlenEncoding",
 ]
 
 
@@ -211,7 +211,8 @@ class InterruptCauseNumber(IntEnum):
 @unique
 class HPMEvent(IntEnum):
     """Implementation-defined hardware performance monitoring event numbers,
-    selectable via the `mhpmeventN` CSRs."""
+    selectable via the `mhpmeventN` CSRs.
+    """
 
     NO_EVENT = 0
     BRANCH_MISPREDICTION = 1

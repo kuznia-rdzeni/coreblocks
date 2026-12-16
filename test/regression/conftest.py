@@ -62,7 +62,7 @@ def load_regression_tests() -> list[str]:
     # rv32si-dirty requires MMU
     # rv32mi-instret_overflow until #937 is solved
 
-    return sorted(list(all_tests - exclude))
+    return sorted(all_tests - exclude)
 
 
 def load_arch_regression_tests() -> list[str]:
@@ -96,7 +96,7 @@ def pytest_generate_tests(metafunc: pytest.Metafunc):
             all_tests = loader()
             metafunc.parametrize(
                 test_name,
-                [test_name for test_name in all_tests],
+                list(all_tests),
             )
 
 

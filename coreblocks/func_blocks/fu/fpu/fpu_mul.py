@@ -120,8 +120,8 @@ class FPUMulModule(Elaboratable):
 
             # One of the ways to deal with subnormal values is to normalise them,
             # record additional shifts in exponent and adjust for this during normalization
-            op_1_norm_shift = Signal(range(0, self.fpu_params.sig_width + 1))
-            op_2_norm_shift = Signal(range(0, self.fpu_params.sig_width + 1))
+            op_1_norm_shift = Signal(range(self.fpu_params.sig_width + 1))
+            op_2_norm_shift = Signal(range(self.fpu_params.sig_width + 1))
             m.d.av_comb += op_1_norm_shift.eq(count_leading_zeros(op_1.sig))
             m.d.av_comb += op_2_norm_shift.eq(count_leading_zeros(op_2.sig))
 

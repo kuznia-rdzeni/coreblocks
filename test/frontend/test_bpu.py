@@ -793,15 +793,15 @@ class TestBranchPredictionUnit(TestCaseWithSimulator):
 
         async def proc(sim: TestbenchContext):
             _, details = await self.predict(sim, PC)
-            update = dict(
-                pc=details["pc"],
-                branch_mask=0b1010,
-                cfi_target=0x340,
-                cfi_idx=3,
-                cfi_type=CfiType.BRANCH,
-                taken=1,
-                mispredict=1,
-            )
+            update = {
+                "pc": details["pc"],
+                "branch_mask": 0b1010,
+                "cfi_target": 0x340,
+                "cfi_idx": 3,
+                "cfi_type": CfiType.BRANCH,
+                "taken": 1,
+                "mispredict": 1,
+            }
             await self.bpu.update.call(sim, **update, meta=details["meta"])
             for predictor, expected_meta in zip(predictors, (0xA, 0x5C, 0xD3)):
                 assert isinstance(predictor, MockUpdateRecorder)

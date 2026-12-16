@@ -94,7 +94,6 @@ class FPURounding(Elaboratable):
             m.d.av_comb += rounded_sig.eq(arg.sig + add_one)
 
             with m.If(rounded_sig[-1]):
-
                 m.d.av_comb += normalised_sig.eq(rounded_sig >> 1)
                 m.d.av_comb += final_round_bit.eq(rounded_sig[0])
                 m.d.av_comb += final_sticky_bit.eq(arg.round_bit | arg.sticky_bit)

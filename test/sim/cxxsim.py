@@ -3,7 +3,7 @@
 import importlib.util
 import threading
 from types import ModuleType
-from typing import Callable, Optional
+from collections.abc import Callable
 
 from .common import SimulationBackend, SimulationExecutionResult
 from .cxxsim_paths import MODULE_NAME, MODULE_PATH
@@ -16,7 +16,7 @@ from .memory import (
     WriteRequest,
 )
 
-_native: Optional[ModuleType] = None
+_native: ModuleType | None = None
 _native_lock = threading.Lock()
 
 _NOT_BUILT_MESSAGE = "The cxxsim backend has not been built. Run: python3 -m test.sim.cxx_build"
@@ -77,7 +77,7 @@ class CxxSimulation(SimulationBackend):
         self,
         mem_model: CoreMemoryModel,
         timeout_cycles: int = 5000,
-        get_interrupt_value: Optional[Callable[[], int]] = None,
+        get_interrupt_value: Callable[[], int] | None = None,
     ) -> SimulationExecutionResult:
         native = load_native_module()
 

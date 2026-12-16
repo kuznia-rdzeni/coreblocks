@@ -95,7 +95,7 @@ class FPUErrorModule(Elaboratable):
 
         @def_method(m, self.error_checking_request)
         def _(arg):
-            is_nan = arg.invalid_operation | ((arg.exp == max_exp) & (((arg.sig & ~(implicit_bit)).any())))
+            is_nan = arg.invalid_operation | ((arg.exp == max_exp) & ((arg.sig & ~(implicit_bit)).any()))
             is_inf = arg.division_by_zero | arg.input_inf
             input_not_special = ~(is_nan) & ~(is_inf)
             m.d.av_comb += overflow.eq(input_not_special & (arg.exp == max_exp))
@@ -104,50 +104,40 @@ class FPUErrorModule(Elaboratable):
             m.d.av_comb += underflow.eq(tininess & inexact)
 
             with m.If(is_nan | is_inf):
-
                 m.d.av_comb += final_exp.eq(arg.exp)
                 m.d.av_comb += final_sig.eq(arg.sig)
                 m.d.av_comb += final_sign.eq(arg.sign)
 
             with m.Elif(overflow):
-
                 with m.Switch(arg.rounding_mode):
                     with m.Case(RoundingModes.ROUND_NEAREST_AWAY, RoundingModes.ROUND_NEAREST_EVEN):
-
                         m.d.av_comb += final_exp.eq(max_exp)
                         m.d.av_comb += final_sig.eq(implicit_bit)
                         m.d.av_comb += final_sign.eq(arg.sign)
 
                     with m.Case(RoundingModes.ROUND_ZERO):
-
                         m.d.av_comb += final_exp.eq(max_normal_exp)
                         m.d.av_comb += final_sig.eq(max_sig)
                         m.d.av_comb += final_sign.eq(arg.sign)
 
                     with m.Case(RoundingModes.ROUND_DOWN):
-
                         with m.If(arg.sign):
-
                             m.d.av_comb += final_exp.eq(max_exp)
                             m.d.av_comb += final_sig.eq(implicit_bit)
                             m.d.av_comb += final_sign.eq(arg.sign)
 
                         with m.Else():
-
                             m.d.av_comb += final_exp.eq(max_normal_exp)
                             m.d.av_comb += final_sig.eq(max_sig)
                             m.d.av_comb += final_sign.eq(arg.sign)
 
                     with m.Case(RoundingModes.ROUND_UP):
-
                         with m.If(arg.sign):
-
                             m.d.av_comb += final_exp.eq(max_normal_exp)
                             m.d.av_comb += final_sig.eq(max_sig)
                             m.d.av_comb += final_sign.eq(arg.sign)
 
                         with m.Else():
-
                             m.d.av_comb += final_exp.eq(max_exp)
                             m.d.av_comb += final_sig.eq(implicit_bit)
                             m.d.av_comb += final_sign.eq(arg.sign)

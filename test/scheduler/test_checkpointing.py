@@ -1,8 +1,7 @@
 import random
 import pytest
-from amaranth.lib.enum import auto
 from collections import deque
-from enum import Enum
+from enum import Enum, auto
 
 from coreblocks.arch import OpType
 from coreblocks.params import GenParams
@@ -257,8 +256,8 @@ class TestSchedulerCheckpointing(TestCaseWithSimulator):
                 await sim.delay(1e-9)
 
                 active_tags_val = dut.get_active_tags.get_outputs(sim)["active_tags"]
-                wrong_path_rollback_legal = instr["encoding"] == BranchEncoding.WRONG_PATH_WITH_ROLLBACK and (
-                    active_tags_val[instr["tag"]]
+                wrong_path_rollback_legal = (
+                    instr["encoding"] == BranchEncoding.WRONG_PATH_WITH_ROLLBACK and (active_tags_val[instr["tag"]])
                 )
 
                 if wrong_path_rollback_legal or instr["encoding"] == BranchEncoding.CORRECT_PATH_MISPRED_EXIT:

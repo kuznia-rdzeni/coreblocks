@@ -6,7 +6,7 @@ from amaranth.build.dsl import Subsignal
 from amaranth.build import Attrs, Resource, Pins
 from amaranth.lib.wiring import Signature, Flow
 
-__all__ = ["PinManager", "ResourceBuilder", "signature_resources", "append_resources"]
+__all__ = ["PinManager", "ResourceBuilder", "append_resources", "signature_resources"]
 
 
 def iterate_members(signature: Signature):
@@ -42,7 +42,7 @@ class PinManager:
             if name in self.pin_bag:
                 self.pin_bag.remove(name)
                 return name
-        raise RuntimeError("Named pins %s not free" % ", ".join(names))
+        raise RuntimeError("Named pins {} not free".format(", ".join(names)))
 
 
 class ResourceBuilder(Protocol):
@@ -59,6 +59,6 @@ def signature_resources(signature: Signature, default_name: str, number: int) ->
 
 def append_resources(*args: ResourceBuilder):
     def make_resources(pins: PinManager, attrs: Attrs | None = None):
-        return list(chain.from_iterable(map(lambda f: f(pins, attrs=attrs), args)))
+        return list(chain.from_iterable(f(pins, attrs=attrs) for f in args))
 
     return make_resources

@@ -17,8 +17,8 @@ if TYPE_CHECKING:
 
 __all__ = [
     "BlockComponentParams",
-    "FunctionalComponentParams",
     "FuncUnitGroup",
+    "FunctionalComponentParams",
     "optypes_supported",
 ]
 
@@ -27,19 +27,19 @@ __all__ = [
 class BlockComponentParams(ABC):
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> FuncBlock:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def get_optypes(self) -> set["OpType"]:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def get_layouts(self, gen_params: "GenParams") -> "RSInterfaceLayouts":
-        raise NotImplementedError()
+        raise NotImplementedError
 
     @abstractmethod
     def get_rs_entry_count(self) -> int:
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)
@@ -54,10 +54,10 @@ class FunctionalComponentParams(ABC):
 
     @abstractmethod
     def get_module(self, gen_params: "GenParams") -> FuncUnit:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_decoder_manager(self) -> "DecoderManager":
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_optypes(self) -> set["OpType"]:
         return self.decoder_manager.get_op_types()
@@ -65,7 +65,7 @@ class FunctionalComponentParams(ABC):
 
 @dataclass(frozen=True, init=False)
 class FuncUnitGroup:
-    """A group of functional units in a reservation station block.
+    r"""A group of functional units in a reservation station block.
 
     The units in a group share a single wakeup-select unit, which reduces the
     number of transactions taking instructions from the reservation station.

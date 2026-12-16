@@ -28,8 +28,8 @@ from coreblocks.interface.keys import (
 )
 
 __all__ = [
-    "CSRUnit",
     "CSRBlockComponent",
+    "CSRUnit",
 ]
 
 

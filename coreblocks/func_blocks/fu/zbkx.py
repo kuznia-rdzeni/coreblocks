@@ -1,6 +1,6 @@
-from dataclasses import dataclass, KW_ONLY
+from dataclasses import dataclass, KW_ONLY, field
 from enum import IntFlag, auto
-from typing import Sequence
+from collections.abc import Sequence
 
 from amaranth import *
 
@@ -78,7 +78,10 @@ class ZbkxUnit(FuncUnitBase[ZbkxFn]):
 @dataclass(frozen=True)
 class ZbkxComponent(FunctionalComponentParams):
     _: KW_ONLY
-    decoder_manager: ZbkxFn = ZbkxFn()
+    decoder_manager: ZbkxFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return ZbkxFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return ZbkxUnit(gen_params, self.decoder_manager)

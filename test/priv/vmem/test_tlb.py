@@ -1,5 +1,4 @@
 import random
-from typing import Optional
 
 from attr import dataclass
 
@@ -45,7 +44,7 @@ class MockTLBBackingDevice:
         self.io = io
 
         # Storage for mock translations: (vpn, asid) -> (ppn, permissions, size_class, result)
-        self.translations = dict()
+        self.translations = {}
 
         self.translated = []
 
@@ -63,12 +62,11 @@ class MockTLBBackingDevice:
         ppn: int,
         permissions: Permissions = Permissions(),
         size_class: int = 0,
-        asid: Optional[int] = None,
+        asid: int | None = None,
     ):
         """Add a translation to the backing device.
         asid == None means global entry.
         """
-
         assert 0 <= size_class <= self.gen_params.vmem_params.max_tlb_size_class
         size_class_mask = self.size_class_mask(size_class)
         assert (ppn & ~size_class_mask) == 0, "PPN must be aligned to the size class"
@@ -82,7 +80,7 @@ class MockTLBBackingDevice:
             AddressTranslationLayouts.TLBResult.HIT,
         )
 
-    def add_access_fault(self, vpn: int, asid: Optional[int] = None):
+    def add_access_fault(self, vpn: int, asid: int | None = None):
         """Add an access fault for the given VPN and ASID."""
         self.translations[(vpn, asid)] = (
             0,

@@ -176,7 +176,7 @@ class FarPathModule(Elaboratable):
                 m.d.av_comb += carry_add1.eq(0)
 
             m.d.av_comb += output_sig_add_0.eq(input_sig_add_0_a + input_sig_add_0_b)
-            m.d.av_comb += output_sig_add_1.eq((input_sig_add_1_a + input_sig_add_1_b + 1))
+            m.d.av_comb += output_sig_add_1.eq(input_sig_add_1_a + input_sig_add_1_b + 1)
 
             m.d.av_comb += nrs.eq((~sub_op) & (~output_sig_add_0[-1]))
             m.d.av_comb += ors.eq((~sub_op) & (output_sig_add_0[-1]))
@@ -304,7 +304,7 @@ class FarPathModule(Elaboratable):
 
             with m.Else():
                 m.d.av_comb += output_final_sig.eq(output_sig)
-                with m.If((output_exp == 0) & ((output_sig[-2]))):
+                with m.If((output_exp == 0) & (output_sig[-2])):
                     m.d.av_comb += output_final_exp.eq(1)
                 with m.Else():
                     m.d.av_comb += output_final_exp.eq(output_exp)

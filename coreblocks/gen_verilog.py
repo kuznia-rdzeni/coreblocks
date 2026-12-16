@@ -2,7 +2,6 @@
 
 import os
 import argparse
-from typing import Optional
 from importlib.machinery import SourceFileLoader
 from importlib.metadata import version
 
@@ -24,7 +23,7 @@ def gen_verilog(
     *,
     wrap_socks: bool = False,
     enable_vivado_hacks: bool = False,
-    sim_logs: Optional[tuple[int, str]] = None,
+    sim_logs: tuple[int, str] | None = None,
 ):
     with DependencyContext(DependencyManager()):
         gp = GenParams(core_config)

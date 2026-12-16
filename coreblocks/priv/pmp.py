@@ -205,9 +205,7 @@ class DynamicAreaPMPChecker(Elaboratable):
 
 
 class PMPChecker(Elaboratable):
-    """
-    Like DynamicAreaPMPChecker, but with constant access size.
-    """
+    """Like DynamicAreaPMPChecker, but with constant access size."""
 
     paddr: Value
     """
