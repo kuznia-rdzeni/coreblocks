@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797440902356,
+  "lastUpdate": 1797440904934,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -88936,6 +88936,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 375,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 3,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "73536877+sea-of-fog@users.noreply.github.com",
+            "name": "Krzysztof Szymański",
+            "username": "sea-of-fog"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "7da8a0919251adb3d754b1c6988ff3f05591be70",
+          "message": "Add mcountinhibit instance (#1163)\n\n* Add mcountinhibit instance (#1134)\n\n* Extend DoubleCounter to use an inhibit signal (#1134)\n\n* Add mcountinhibit signals to relevant counters (#1134)\n\n* Enable counters by default (#1134)\n\n* fix riscv-arch-test config\n\n---------\n\nCo-authored-by: Jakub Janeczko <kuba@ev1.pl>",
+          "timestamp": "2026-12-16T14:07:44Z",
+          "tree_id": "e7e72fe722479d4f5bb2bc1c961abaa91efe7305",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/7da8a0919251adb3d754b1c6988ff3f05591be70"
+        },
+        "date": 1797440904330,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 47.27,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 20261,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 9318,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 378,
             "unit": "Slice"
           },
           {
