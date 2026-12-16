@@ -1,5 +1,4 @@
 from amaranth.lib import data
-from typing import Optional
 from amaranth_types import ValueLike
 from amaranth import *
 
@@ -24,7 +23,7 @@ class CircularBufferPointer(data.View):
 
             self.ptr_width = size_log
 
-    def __init__(self, layout: Layout, target: Optional[ValueLike] = None, **kwargs):
+    def __init__(self, layout: Layout, target: ValueLike | None = None, **kwargs):
         super().__init__(layout=layout, target=target if target is not None else Signal(layout), **kwargs)
 
         self.layout = layout

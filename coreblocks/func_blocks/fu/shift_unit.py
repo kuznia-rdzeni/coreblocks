@@ -1,5 +1,5 @@
 from dataclasses import dataclass, KW_ONLY, field
-from typing import Sequence
+from collections.abc import Sequence
 from amaranth import *
 
 from transactron import *

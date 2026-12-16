@@ -1,6 +1,5 @@
 import random
 from dataclasses import dataclass
-from typing import Optional
 import pytest
 
 from amaranth.utils import exact_log2
@@ -23,12 +22,12 @@ class TranslationInfo:
     satp_asid: int
     vpn: int
     is_write: bool
-    path: list[tuple[int, Optional[int]]]  # list of (PTE address, PTE value) pairs representing the translation path
+    path: list[tuple[int, int | None]]  # list of (PTE address, PTE value) pairs representing the translation path
     result: AddressTranslationLayouts.TLBResult
-    ppn: Optional[int] = None
-    permissions: Optional[int] = None
+    ppn: int | None = None
+    permissions: int | None = None
     # expected size class is determined by the length of the path
-    pmp_failing: Optional[int] = None  # address to cause a PMP violation, if any
+    pmp_failing: int | None = None  # address to cause a PMP violation, if any
 
 
 class TestPageTableWalker(TestCaseWithSimulator):
@@ -57,7 +56,6 @@ class TestPageTableWalker(TestCaseWithSimulator):
         """
         Implementation of 'Virtual Address Translation Process' from RISC-V Privileged Spec.
         """
-
         translation_path = []
 
         vpn_len = mode.vpn_bits()

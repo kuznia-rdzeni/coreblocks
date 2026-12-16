@@ -3,7 +3,7 @@ from amaranth import *
 
 from enum import IntFlag, auto
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from transactron import *
 from transactron.core import def_method

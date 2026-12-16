@@ -7,7 +7,6 @@ https://github.com/wallento/riscv-python-model
 from dataclasses import dataclass
 from abc import ABC
 from enum import Enum
-from typing import Optional
 
 from amaranth.hdl import ValueCastable
 from amaranth import *
@@ -17,15 +16,15 @@ from coreblocks.arch import Opcode, Registers, Funct3, Funct12
 
 
 __all__ = [
+    "BTypeInstr",
+    "EBreakInstr",
+    "ITypeInstr",
+    "IllegalInstr",
+    "JTypeInstr",
     "RISCVInstr",
     "RTypeInstr",
-    "ITypeInstr",
     "STypeInstr",
-    "BTypeInstr",
     "UTypeInstr",
-    "JTypeInstr",
-    "IllegalInstr",
-    "EBreakInstr",
 ]
 
 
@@ -56,7 +55,7 @@ class Field:
 
     signed: bool = False
     offset: int = 0
-    static_value: Optional[Value] = None
+    static_value: Value | None = None
 
     _name: str = ""
 

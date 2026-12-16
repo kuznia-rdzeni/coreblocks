@@ -1,5 +1,4 @@
 from dataclasses import KW_ONLY, dataclass
-from typing import Optional
 
 from coreblocks.arch import *
 
@@ -31,11 +30,11 @@ class Encoding:
     """
 
     opcode: Opcode
-    funct3: Optional[Funct3] = None
-    funct7: Optional[Funct7] = None
-    funct12: Optional[Funct12] = None
+    funct3: Funct3 | None = None
+    funct7: Funct7 | None = None
+    funct12: Funct12 | None = None
     _ = KW_ONLY
-    instr_type_override: Optional[InstrType] = None
+    instr_type_override: InstrType | None = None
     rd_zero: bool = False
     rs1_zero: bool = False
     rs2_zero: bool = False

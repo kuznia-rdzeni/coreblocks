@@ -150,7 +150,7 @@ class InstrDecoder(Elaboratable):
             Signal into which fragment (with length of sig's length) of input will be extracted.
 
         Returns
-        ----------
+        -------
         Assign
             Assignment of signal.
         """

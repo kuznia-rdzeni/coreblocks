@@ -4,7 +4,7 @@ import os
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator, Optional
+from collections.abc import Iterator
 
 from coreblocks.core import Core
 from coreblocks.gen_verilog import gen_verilog
@@ -16,7 +16,7 @@ START_PC = 0x80000000
 
 
 @contextmanager
-def _environment(**variables: Optional[str]) -> Iterator[None]:
+def _environment(**variables: str | None) -> Iterator[None]:
     """Sets environment variables for the duration of the block."""
     previous = {name: os.environ.get(name) for name in variables}
     try:

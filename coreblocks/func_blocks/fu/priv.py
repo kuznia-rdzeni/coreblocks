@@ -3,7 +3,7 @@ from amaranth import *
 from amaranth.lib import data
 
 from enum import IntFlag, auto, unique
-from typing import Sequence
+from collections.abc import Sequence
 from coreblocks.arch.isa_consts import Funct12, Funct3, Funct7, Opcode, PrivilegeLevel
 
 
@@ -183,7 +183,7 @@ class PrivilegedFuncUnit(FuncUnitBase[PrivilegedFn]):
                             # - by the TLB construction, all translations are linearized after the flushes,
                             #   so all later translations will see the flushes.
 
-                with branch((instr_fn == PrivilegedFn.Fn.FENCEI)):
+                with branch(instr_fn == PrivilegedFn.Fn.FENCEI):
                     flush_icache(m)
                 with branch((instr_fn == PrivilegedFn.Fn.WFI) & ~illegal_wfi):
                     # async_interrupt_active implies wfi_resume. WFI should continue normal execution

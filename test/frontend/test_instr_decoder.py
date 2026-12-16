@@ -7,7 +7,7 @@ from coreblocks.params import configurations
 from coreblocks.frontend.decoder.instr_decoder import InstrDecoder, Encoding, instructions_by_optype
 from coreblocks.arch import *
 from unittest import TestCase
-from typing import Optional, TypeAlias
+from typing import TypeAlias
 
 
 class TestDecoder(TestCaseWithSimulator):
@@ -349,8 +349,8 @@ class TestDecoderEExtLegal(TestCaseWithSimulator):
             sim.add_testbench(process)
 
 
-code_type: TypeAlias = tuple[Optional[int], Optional[int], Optional[int], Optional[int]]
-funct_code_type: TypeAlias = tuple[Optional[int], Optional[int]]
+code_type: TypeAlias = tuple[int | None, int | None, int | None, int | None]
+funct_code_type: TypeAlias = tuple[int | None, int | None]
 
 
 class TestEncodingUniqueness(TestCase):
@@ -382,7 +382,7 @@ class TestEncodingUniqueness(TestCase):
         # known_codes store insformation about already read encodings
         # if value is Encoding -> there is instruction with given code
         # if value is None -> there is an instruction with prefix equal to this code
-        known_codes: dict[code_type, Optional[Encoding]] = dict()
+        known_codes: dict[code_type, Encoding | None] = dict()
 
         for instructions in instructions_by_optype.values():
             for instruction in instructions:

@@ -1,7 +1,6 @@
 from amaranth import *
 from amaranth_types import SrcLoc
 
-from typing import Optional
 from enum import Enum
 
 from coreblocks.params.genparams import GenParams
@@ -15,9 +14,9 @@ from transactron.utils import get_src_loc
 class AliasedCSR(CSRRegisterBase):
     def __init__(
         self,
-        csr_number: Optional[int],
+        csr_number: int | None,
         gen_params: GenParams,
-        width: Optional[int] = None,
+        width: int | None = None,
         src_loc: int | SrcLoc = 0,
     ):
         if width is None:

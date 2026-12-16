@@ -1,6 +1,5 @@
 import re
 import os
-from typing import Optional
 import pytest
 import hypothesis
 from datetime import timedelta
@@ -68,7 +67,7 @@ def pytest_collection_finish(session: pytest.Session):
 
 
 @pytest.hookimpl(tryfirst=True)
-def pytest_runtestloop(session: pytest.Session) -> Optional[bool]:
+def pytest_runtestloop(session: pytest.Session) -> bool | None:
     if session.config.getoption("coreblocks_list"):
         return True
     return None

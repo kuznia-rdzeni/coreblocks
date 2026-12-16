@@ -131,7 +131,6 @@ class TestRSSelect(TestCaseWithSimulator):
         """
         Test checking basic functionality when both RS select methods are available.
         """
-
         self.gen_instrs(100, _rs1_optypes.union(_rs2_optypes))
         with self.run_simulation(self.m, max_cycles=1500) as sim:
             sim.add_mock(self.create_instr_input_process())
@@ -144,7 +143,6 @@ class TestRSSelect(TestCaseWithSimulator):
         Test checking if instruction will get allocated if first the RS is full and
         the RS select method is not available.
         """
-
         self.gen_instrs(100, _rs1_optypes.intersection(_rs2_optypes))
         with self.run_simulation(self.m, max_cycles=1500) as sim:
             sim.add_mock(self.create_instr_input_process())
@@ -156,7 +154,6 @@ class TestRSSelect(TestCaseWithSimulator):
         Test checking if an instruction will get allocated if the second RS is full and
         the RS select method is not available.
         """
-
         self.gen_instrs(100, _rs1_optypes.intersection(_rs2_optypes))
         with self.run_simulation(self.m, max_cycles=1500) as sim:
             sim.add_mock(self.create_instr_input_process())
@@ -168,7 +165,6 @@ class TestRSSelect(TestCaseWithSimulator):
         Test checking if instructions get allocated correctly if there are delays
         in methods availability.
         """
-
         self.gen_instrs(300, _rs1_optypes.union(_rs2_optypes))
         with self.run_simulation(self.m, max_cycles=5000) as sim:
             sim.add_mock(self.create_instr_input_process(enable_prob=0.3))

@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from typing import Optional
 from amaranth import *
 from amaranth_types import ValueLike
 
@@ -25,11 +24,11 @@ class DoubleCounterCSR(Elaboratable):
     def __init__(
         self,
         gen_params: GenParams,
-        low_addr: Optional[CSRAddress] = None,
-        high_addr: Optional[CSRAddress] = None,
-        shadow_low_addr: Optional[CSRAddress] = None,
-        shadow_high_addr: Optional[CSRAddress] = None,
-        shadow_access_filter: Optional[Callable[[TModule, Value], ValueLike]] = None,
+        low_addr: CSRAddress | None = None,
+        high_addr: CSRAddress | None = None,
+        shadow_low_addr: CSRAddress | None = None,
+        shadow_high_addr: CSRAddress | None = None,
+        shadow_access_filter: Callable[[TModule, Value], ValueLike] | None = None,
         read_only_zero: bool = False,
     ):
         """

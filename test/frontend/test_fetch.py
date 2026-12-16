@@ -1,5 +1,4 @@
 import pytest
-from typing import Optional
 from collections import deque
 from dataclasses import dataclass
 from parameterized import parameterized_class
@@ -79,7 +78,7 @@ class TestFetchUnit(TestCaseWithSimulator):
 
         # BPU predictions, keyed by fetch block address
         self.predictions_by_block: dict[int, dict] = {}
-        self.pred_of_ptr: dict[tuple[int, int], Optional[dict]] = {}
+        self.pred_of_ptr: dict[tuple[int, int], dict | None] = {}
 
         random.seed(41)
 
@@ -728,7 +727,7 @@ class TestPredictionChecker(TestCaseWithSimulator):
         branch_mask: int,
         cfi_offset: int,
         cfi_type: CfiType,
-        cfi_target: Optional[int],
+        cfi_target: int | None,
         valid_mask: int = -1,
     ) -> CheckerResult:
         # Fill the array with non-CFI instructions
@@ -777,10 +776,10 @@ class TestPredictionChecker(TestCaseWithSimulator):
     def assert_resp(
         self,
         res: CheckerResult,
-        mispredicted: Optional[bool] = None,
-        cfi_idx: Optional[int] = None,
-        cfi_type: Optional[CfiType] = None,
-        cfi_target: Optional[int] = None,
+        mispredicted: bool | None = None,
+        cfi_idx: int | None = None,
+        cfi_type: CfiType | None = None,
+        cfi_target: int | None = None,
     ):
         if mispredicted is not None:
             assert res.mispredicted == mispredicted

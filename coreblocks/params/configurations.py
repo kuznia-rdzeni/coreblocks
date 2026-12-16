@@ -22,10 +22,10 @@ from coreblocks.func_blocks.csr.csr_unit import CSRBlockComponent
 
 __all__ = [
     "basic",
-    "tiny",
-    "small_linux",
     "full",
+    "small_linux",
     "test",
+    "tiny",
 ]
 
 # Default core configuration

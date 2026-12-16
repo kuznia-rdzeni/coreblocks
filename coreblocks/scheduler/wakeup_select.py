@@ -1,4 +1,3 @@
-from typing import Optional
 
 from amaranth import *
 
@@ -38,7 +37,7 @@ class WakeupSelect(Elaboratable):
     take_row: Required[Method]
     issue: Required[Method]
 
-    def __init__(self, *, gen_params: GenParams, rs_entries: int, fu_kind: Optional[str] = None):
+    def __init__(self, *, gen_params: GenParams, rs_entries: int, fu_kind: str | None = None):
         """
         Parameters
         ----------

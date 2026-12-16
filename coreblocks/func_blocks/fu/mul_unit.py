@@ -18,7 +18,7 @@ from transactron.lib import *
 from transactron.utils import MethodStruct, OneHotSwitch
 
 
-__all__ = ["MulUnit", "MulFn", "MulComponent", "MulType"]
+__all__ = ["MulComponent", "MulFn", "MulType", "MulUnit"]
 
 
 class MulFn(DecoderManager):

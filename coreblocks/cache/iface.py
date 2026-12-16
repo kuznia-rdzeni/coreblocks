@@ -7,7 +7,7 @@ from transactron.utils import SrcLoc, get_src_loc
 from coreblocks.interface.layouts import ICacheLayouts
 from coreblocks.params import GenParams
 
-__all__ = ["CacheInterface", "PureCacheInterface", "CacheRefillerInterface", "PureCacheRefillerInterface"]
+__all__ = ["CacheInterface", "CacheRefillerInterface", "PureCacheInterface", "PureCacheRefillerInterface"]
 
 
 class CacheInterface(RequestResponseInterface, Protocol):

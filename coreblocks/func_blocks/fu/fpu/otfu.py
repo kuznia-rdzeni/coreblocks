@@ -30,7 +30,7 @@ class OTFUMethodLayout:
 
     def __init__(self, *, otfu_params: OTFUParams):
         """
-        sign - sign of one root digit
+        Sign - sign of one root digit
         q - bits of one root digit
         result - result width of conversion
         """

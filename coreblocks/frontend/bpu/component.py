@@ -8,11 +8,11 @@ from coreblocks.params import GenParams
 from coreblocks.interface.layouts import BranchPredictionLayouts, CommonLayoutFields
 
 __all__ = [
-    "BPUComponentLayouts",
     "BPUComponent",
-    "FastPredictor",
+    "BPUComponentLayouts",
     "CfiPredictor",
     "DirectionPredictor",
+    "FastPredictor",
 ]
 
 
@@ -72,7 +72,7 @@ class BPUComponent(Elaboratable):
         self.update = Method(i=self.component_layouts.update)
 
     def elaborate(self, platform) -> TModule:
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class FastPredictor(BPUComponent):

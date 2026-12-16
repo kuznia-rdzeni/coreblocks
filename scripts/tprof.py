@@ -4,7 +4,6 @@ import argparse
 import sys
 import re
 from pathlib import Path
-from typing import Optional
 from collections.abc import Callable, Iterable
 from tabulate import tabulate
 from dataclasses import asdict
@@ -17,7 +16,7 @@ from transactron.profiler import Profile, RunStat, RunStatNode  # noqa: E402
 
 
 def process_stat_tree(
-    xs: Iterable[RunStatNode], recursive: bool, ret: Optional[list[tuple]] = None, depth=0
+    xs: Iterable[RunStatNode], recursive: bool, ret: list[tuple] | None = None, depth=0
 ) -> list[tuple]:
     if ret is None:
         ret = list[tuple]()

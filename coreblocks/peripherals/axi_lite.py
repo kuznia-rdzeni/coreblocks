@@ -7,12 +7,12 @@ from transactron.core import Transaction
 from transactron.lib.connectors import Forwarder
 
 __all__ = [
+    "AXILiteInterface",
+    "AXILiteMaster",
+    "AXILiteMasterInterface",
     "AXILiteParameters",
     "AXILiteSignature",
-    "AXILiteInterface",
-    "AXILiteMasterInterface",
     "PureAXILiteMasterInterface",
-    "AXILiteMaster",
 ]
 
 

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Collection
+from collections.abc import Collection
 
 from coreblocks.arch.isa_consts import SatpMode, SatpLayout, PAGE_SIZE_LOG
 

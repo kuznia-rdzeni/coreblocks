@@ -1,4 +1,4 @@
-from typing import Optional, Callable
+from collections.abc import Callable
 
 from amaranth import *
 from amaranth import ValueLike
@@ -29,16 +29,16 @@ class ShadowCSR(CSRRegisterBase):
 
     def __init__(
         self,
-        csr_number: Optional[int],
+        csr_number: int | None,
         gen_params: GenParams,
         shadowed: CSRRegisterBase,
         *,
-        width: Optional[int] = None,
-        offset: Optional[int] = None,
-        mask: Optional[ValueLike | Method] = None,
-        read_mask: Optional[ValueLike | Method] = None,
-        write_mask: Optional[ValueLike | Method] = None,
-        access_filter: Optional[Callable[[TModule, Value], ValueLike]] = None,
+        width: int | None = None,
+        offset: int | None = None,
+        mask: ValueLike | Method | None = None,
+        read_mask: ValueLike | Method | None = None,
+        write_mask: ValueLike | Method | None = None,
+        access_filter: Callable[[TModule, Value], ValueLike] | None = None,
         src_loc: int | SrcLoc = 0,
     ):
         self.offset = offset = 0 if offset is None else offset
