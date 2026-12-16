@@ -54,7 +54,6 @@ test_cases = [
 
 
 class TestComp(TestCaseWithSimulator):
-
     def test_manual(self):
         params = FPUParams(sig_width=24, exp_width=8)
         cl = SimpleTestCircuit(FPUClassModule(fpu_params=params))

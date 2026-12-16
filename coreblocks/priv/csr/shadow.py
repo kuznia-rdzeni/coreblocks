@@ -60,9 +60,9 @@ class ShadowCSR(CSRRegisterBase):
         super().__init__(gen_params, csr_number, width=width, src_loc=get_src_loc(src_loc))
 
         if mask is not None:
-            assert (
-                read_mask is None and write_mask is None
-            ), "Cannot specify both full mask and separate read/write masks"
+            assert read_mask is None and write_mask is None, (
+                "Cannot specify both full mask and separate read/write masks"
+            )
             read_mask = write_mask = mask
 
         self.shadowed = shadowed

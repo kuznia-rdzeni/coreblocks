@@ -266,7 +266,6 @@ class TestFPURounding(TestCaseWithSimulator):
             num_of_test_cases = len(test_cases) if rm == RoundingModes.ROUND_NEAREST_EVEN else len(test_cases) - 2
 
             for i in range(num_of_test_cases):
-
                 resp = await fpurt.rounding_request_adapter.call(sim, test_cases[i])
                 assert resp.exp == expected_results[i]["exp"]
                 assert resp.sig == expected_results[i]["sig"]

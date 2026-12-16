@@ -304,7 +304,7 @@ class FarPathModule(Elaboratable):
 
             with m.Else():
                 m.d.av_comb += output_final_sig.eq(output_sig)
-                with m.If((output_exp == 0) & ((output_sig[-2]))):
+                with m.If((output_exp == 0) & (output_sig[-2])):
                     m.d.av_comb += output_final_exp.eq(1)
                 with m.Else():
                     m.d.av_comb += output_final_exp.eq(output_exp)
