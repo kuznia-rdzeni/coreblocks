@@ -666,6 +666,15 @@ class BranchPredictionLayouts:
         fields = gen_params.get(CommonLayoutFields)
         fetch_layouts = gen_params.get(FetchLayouts)
 
+        history = gen_params.bpu_config.make_history()
+        self.context_layout = history.state_layout if history else make_layout()
+        self.context: LayoutListField = ("context", self.context_layout)
+        """Opaque live prediction state accompanying the fetch PC."""
+
+        self.checkpoint_layout = history.checkpoint_layout if history else make_layout()
+        self.checkpoint: LayoutListField = ("checkpoint", self.checkpoint_layout)
+        """Pre-block state saved in the FTQ for redirect recovery."""
+
         self.meta: LayoutListField = ("meta", gen_params.bpd_meta_width)
         """Per-block predictor metadata returned to the BPU for training."""
 
