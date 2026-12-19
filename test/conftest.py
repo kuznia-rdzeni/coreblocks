@@ -1,5 +1,4 @@
 import re
-import os
 from typing import Optional
 import pytest
 import hypothesis
@@ -28,9 +27,6 @@ def pytest_addoption(parser: pytest.Parser):
         choices=["cocotb", "pysim", "cxxsim"],
         help="Simulation backend for regression tests",
     )
-    group.addoption("--coreblocks-traces", action="store_true", help="Generate traces from regression tests")
-    group.addoption("--coreblocks-profile", action="store_true", help="Write execution profiles")
-    group.addoption("--coreblocks-evlog", action="store_true", help="Write captured event logs")
     group.addoption("--coreblocks-list", action="store_true", help="List all tests in flatten format.")
     group.addoption(
         "--coreblocks-test-name",
@@ -44,7 +40,6 @@ def pytest_addoption(parser: pytest.Parser):
         type=int,
         help="Number of tests to start. If less than number of all selected tests, then starts only subset of them.",
     )
-    group.addoption("--coreblocks-log-filter", default=".*", action="store", help="Regexp used to filter out logs.")
 
 
 def generate_unittestname(item: pytest.Item) -> str:
@@ -123,24 +118,3 @@ def pytest_collection_modifyitems(items: list[pytest.Item], config: pytest.Confi
             return (1, val)
 
     items.sort(key=sort_key)
-
-
-def pytest_runtest_setup(item: pytest.Item):
-    """
-    This function is called to perform the setup phase for every test, so
-    it is a perfect moment to set environment variables.
-    """
-    if item.config.getoption("--coreblocks-traces", False):  # type: ignore
-        os.environ["__TRANSACTRON_DUMP_TRACES"] = "1"
-
-    if item.config.getoption("--coreblocks-profile", False):  # type: ignore
-        os.environ["__TRANSACTRON_PROFILE"] = "1"
-
-    if item.config.getoption("--coreblocks-evlog", False):  # type: ignore
-        os.environ["__TRANSACTRON_EVLOG"] = "1"
-
-    log_filter = item.config.getoption("--coreblocks-log-filter")
-    os.environ["__TRANSACTRON_LOG_FILTER"] = ".*" if not isinstance(log_filter, str) else log_filter
-
-    log_level = item.config.getoption("--log-level")
-    os.environ["__TRANSACTRON_LOG_LEVEL"] = "WARNING" if not isinstance(log_level, str) else log_level
