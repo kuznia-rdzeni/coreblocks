@@ -6,7 +6,7 @@ from transactron import *
 
 from coreblocks.params import GenParams, FunctionalComponentParams
 from coreblocks.arch import OpType, Funct3, Funct7
-from transactron.utils import OneHotSwitch
+from transactron.utils import OneHotSwitch, rotate_left, rotate_right
 
 from coreblocks.func_blocks.fu.common import DecoderManager, FuncUnitBase
 from enum import IntFlag, auto
@@ -67,9 +67,9 @@ class ShiftUnit(Elaboratable):
 
             if self.zbb_enable:
                 with OneHotCase(ShiftUnitFn.Fn.ROL):
-                    m.d.comb += self.out.eq((Cat(self.in1, self.in1) << self.in2[0:xlen_log])[xlen : (2 * xlen)])
+                    m.d.comb += self.out.eq(rotate_left(self.in1, self.in2[0:xlen_log]))
                 with OneHotCase(ShiftUnitFn.Fn.ROR):
-                    m.d.comb += self.out.eq(Cat(self.in1, self.in1) >> self.in2[0:xlen_log])
+                    m.d.comb += self.out.eq(rotate_right(self.in1, self.in2[0:xlen_log]))
 
         return m
 
