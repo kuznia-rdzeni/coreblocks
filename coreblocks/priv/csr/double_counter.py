@@ -31,6 +31,7 @@ class DoubleCounterCSR(Elaboratable):
         shadow_high_addr: Optional[CSRAddress] = None,
         shadow_access_filter: Optional[Callable[[TModule, Value], ValueLike]] = None,
         read_only_zero: bool = False,
+        inhibit: ValueLike = C(0),
     ):
         """
         Parameters
@@ -60,6 +61,7 @@ class DoubleCounterCSR(Elaboratable):
         )
 
         self.read_only_zero = read_only_zero
+        self.inhibit = Value.cast(inhibit).bool()
 
     def elaborate(self, platform):
         m = TModule()
@@ -72,7 +74,8 @@ class DoubleCounterCSR(Elaboratable):
             if self.read_only_zero:
                 return
 
-            register_read = self.register.read(m).data
-            self.register.write(m, data=register_read + 1)
+            with m.If(~self.inhibit):
+                register_read = self.register.read(m).data
+                self.register.write(m, data=register_read + 1)
 
         return m

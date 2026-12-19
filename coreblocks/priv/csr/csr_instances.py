@@ -101,6 +101,9 @@ class MachineModeCSRRegisters(Elaboratable):
             ro_bits=~counteren_writeable,
         )
 
+        inhibit_writeable = counteren_writeable & ~(1 << CounterEnableFieldOffsets.TM)
+        self.mcountinhibit = CSRRegister(CSRAddress.MCOUNTINHIBIT, gen_params, init=0x0, ro_bits=~inhibit_writeable)
+
         self.mtvec = AliasedCSR(CSRAddress.MTVEC, gen_params)
 
         mepc_ro_bits = 0b1 if Extension.ZCA in gen_params.isa.extensions else 0b11  # pc alignment (SPEC)
@@ -122,6 +125,7 @@ class MachineModeCSRRegisters(Elaboratable):
             CSRAddress.CYCLE,
             CSRAddress.CYCLEH,
             shadow_access_filter=counteren_access_filter(gen_params, CounterEnableFieldOffsets.CY),
+            inhibit=self.mcountinhibit.value[CounterEnableFieldOffsets.CY],
         )
 
         self.pmpxcfg = []
@@ -246,6 +250,7 @@ class MachineModeCSRRegisters(Elaboratable):
                 shadow_high_addr=CSRAddress[f"HPMCOUNTER{i}H"],
                 shadow_access_filter=counteren_access_filter(gen_params, i),
                 read_only_zero=not is_implemented,
+                inhibit=self.mcountinhibit.value[i],
             )
             event = CSRRegister(CSRAddress[f"MHPMEVENT{i}"], gen_params, ro_bits=0 if is_implemented else ~0)
             setattr(self, f"mhpmevent{i}", event)

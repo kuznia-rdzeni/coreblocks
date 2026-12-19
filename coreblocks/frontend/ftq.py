@@ -134,7 +134,7 @@ class FetchTargetQueue(Elaboratable):
     resolve: Provided[Method]
     """Record branch resolution information for a committed FTQ entry (stub)."""
     backend_redirect: Provided[Method]
-    """Handle a backend misprediction: reset alloc/fetch pointers to commit+1 and redirect the FAU."""
+    """Rewind to the entry after the redirecting block and resume at the supplied PC."""
 
     def __init__(
         self,
@@ -172,7 +172,7 @@ class FetchTargetQueue(Elaboratable):
         ftq_layouts = self.gen_params.get(FetchTargetQueueLayouts)
         self.commit = Method(i=ftq_layouts.commit)
         self.resolve = Method(i=ftq_layouts.branch_resolve)
-        self.backend_redirect = Method(i=ifu_layouts.backend_redirect)
+        self.backend_redirect = Method(i=ifu_layouts.branch_redirect)
 
         self.dep_manager.add_dependency(BranchResolveKey(), self.resolve)
         self.dep_manager.add_dependency(FTQCommitKey(), self.commit)
@@ -255,9 +255,10 @@ class FetchTargetQueue(Elaboratable):
         # a request back to BPU
         alloc_fetch_bypass = Signal(make_layout(fields.pc))
         # An entry can be reused once training has passed it. Allocation also waits out the
-        # cycle of a BPU correction, which sets alloc_ptr itself.
+        # cycle of a BPU correction, which sets alloc_ptr itself. Not a conflict, as that would
+        # block allocation whenever the correcting BPU stage runs.
         with Transaction(name="FTQ_Alloc").body(
-            m, ready=~FTQPtr.queue_full(alloc_ptr, train_mem.read_ptr)
+            m, ready=~FTQPtr.queue_full(alloc_ptr, train_mem.read_ptr) & ~self.bpu_correct_fetch_target.run
         ) as ftq_alloc_transaction:
             self.stall_guard(m)
 
@@ -275,7 +276,8 @@ class FetchTargetQueue(Elaboratable):
             m.d.av_comb += alloc_fetch_bypass.eq(ret)
             m.d.sync += alloc_ptr.eq(alloc_ptr + 1)
 
-        self.bpu_correct_fetch_target.add_conflict(ftq_alloc_transaction, priority=Priority.LEFT)
+        # FTQ_Alloc's readiness depends on the correction running
+        self.bpu_correct_fetch_target.schedule_before(ftq_alloc_transaction)
 
         # FTQ_Send_Fetch_Requests follows fetch_ptr and sends requests to IFU. It has its data
         # bypassed from FTQ_Alloc.
@@ -420,7 +422,7 @@ class FetchTargetQueue(Elaboratable):
             m.d.sync += commit_ptr.eq(ftq_ptr)
 
         @def_method(m, self.backend_redirect)
-        def _(ftq_ptr, pc):
+        def _(ftq_ptr, pc, cfi_type, taken):
             ftq_ptr_plus_one = FTQPtr(gen_params=self.gen_params)
             m.d.av_comb += ftq_ptr_plus_one.eq(FTQPtr(ftq_ptr, gen_params=self.gen_params) + 1)
 

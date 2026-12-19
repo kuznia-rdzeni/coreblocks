@@ -266,7 +266,7 @@ class MockDirectionPredictor(MockUpdateRecorder, DirectionPredictor):
 class MockFastConfig(FastPredictorConfig):
     cases: tuple[FastCase, ...] = ()
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         return FAST_META_WIDTH
 
     def get_module(self, gen_params: GenParams):
@@ -277,7 +277,7 @@ class MockFastConfig(FastPredictorConfig):
 class MockCfiConfig(CfiPredictorConfig):
     cases: tuple[CfiCase, ...] = ()
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         return CFI_META_WIDTH
 
     def candidate_count(self) -> int:
@@ -291,7 +291,7 @@ class MockCfiConfig(CfiPredictorConfig):
 class MockDirectionConfig(DirectionPredictorConfig):
     cases: tuple[DirectionCase, ...] = ()
 
-    def meta_width(self, fetch_width: int) -> int:
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
         return DIRECTION_META_WIDTH
 
     def get_module(self, gen_params: GenParams):

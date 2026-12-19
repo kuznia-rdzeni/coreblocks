@@ -347,7 +347,7 @@ class CheckpointRAT(Elaboratable):
         active_tags_reset_mask_0 = Signal.like(active_tags, init=0)
 
         @def_method(m, self.rollback)
-        def _(tag: Value, ftq_ptr: Value, pc: Value):
+        def _(tag: Value):
             tag_map.read[0].request(m, addr=tag)
             m.d.sync += rollback_tag_s1.eq(tag)
 

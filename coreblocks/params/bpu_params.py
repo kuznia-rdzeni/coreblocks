@@ -7,6 +7,8 @@ if TYPE_CHECKING:
     from coreblocks.params.genparams import GenParams
     from coreblocks.frontend.bpu.component import BPUComponent, FastPredictor, CfiPredictor, DirectionPredictor
     from coreblocks.frontend.bpu.micro_btb import MicroBTB
+    from coreblocks.frontend.bpu.main_btb import MainBTB
+    from coreblocks.frontend.bpu.bimodal import Bimodal
 
 __all__ = [
     "BPUComponentConfig",
@@ -17,6 +19,8 @@ __all__ = [
     "BranchPredictionConfig",
     "MicroBTBConfig",
     "RASConfig",
+    "MainBTBConfig",
+    "BimodalConfig",
 ]
 
 
@@ -24,8 +28,12 @@ __all__ = [
 class BPUComponentConfig(ABC):
     """Configuration for a BPU component."""
 
-    def meta_width(self, fetch_width: int) -> int:
-        """Bits of prediction metadata this component needs back for training."""
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
+        """Bits of prediction metadata this component needs back for training.
+
+        `candidate_count` is the number of CFI candidates the CFI predictor offers per
+        fetch block, or zero without one.
+        """
         return 0
 
     def validate(self) -> None:
@@ -96,6 +104,76 @@ class MicroBTBConfig(FastPredictorConfig):
 
 
 @dataclass(frozen=True)
+class MainBTBConfig(CfiPredictorConfig):
+    """Configuration of the main BTB."""
+
+    sets_log: int = 6
+    """Log of the number of sets."""
+
+    ways: int = 4
+    """Number of ways in a set. A way holds a single CFI, so this is also the maximum
+    number of CFIs of one fetch block that the BTB can predict."""
+
+    tag_width: int = 16
+    """Width of the stored tag. Tags narrower than the fetch block address make different
+    blocks alias onto the same entry."""
+
+    target_width: int = 20
+    """Number of the target's low bits stored in an entry, counted in the minimal
+    instruction width. The remaining high bits are reconstructed from the fetch block
+    address and a two-bit carry."""
+
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
+        from coreblocks.arch import CfiType
+
+        position_width = (fetch_width - 1).bit_length()
+        return self.ways * (2 + position_width + CfiType.as_shape().width)
+
+    def candidate_count(self) -> int:
+        return self.ways
+
+    def validate(self):
+        if self.sets_log < 1:
+            raise ValueError("Main BTB must have at least 2 sets")
+        if self.ways < 2 or self.ways & (self.ways - 1) != 0:
+            raise ValueError("Main BTB way count must be a power of two, at least 2")
+        if self.tag_width < 1:
+            raise ValueError("Main BTB tag must be at least 1 bit wide")
+        if self.target_width < 1:
+            raise ValueError("Main BTB target must be at least 1 bit wide")
+
+    def get_module(self, gen_params: "GenParams") -> "MainBTB":
+        from coreblocks.frontend.bpu.main_btb import MainBTB
+
+        return MainBTB(gen_params, self)
+
+
+@dataclass(frozen=True)
+class BimodalConfig(DirectionPredictorConfig):
+    """Configuration of the position-indexed bimodal direction predictor."""
+
+    sets_log: int = 8
+    """Log of the number of table rows."""
+
+    counter_width: int = 2
+    """Width of each saturating direction counter."""
+
+    def meta_width(self, fetch_width: int, candidate_count: int) -> int:
+        return fetch_width * self.counter_width
+
+    def validate(self):
+        if self.sets_log < 1:
+            raise ValueError("Bimodal predictor must have at least 2 sets")
+        if self.counter_width < 2:
+            raise ValueError("Bimodal counters must be at least 2 bits wide")
+
+    def get_module(self, gen_params: "GenParams") -> "Bimodal":
+        from coreblocks.frontend.bpu.bimodal import Bimodal
+
+        return Bimodal(gen_params, self)
+
+
+@dataclass(frozen=True)
 class RASConfig:
     """Configuration of the return address stack."""
 
@@ -128,8 +206,12 @@ class BranchPredictionConfig:
             if component is not None
         )
 
+    def candidate_count(self) -> int:
+        """CFI candidates per fetch block that the CFI predictor offers, zero without one."""
+        return self.cfi_predictor.candidate_count() if self.cfi_predictor is not None else 0
+
     def bpd_meta_width(self, fetch_width: int) -> int:
-        return sum(component.meta_width(fetch_width) for component in self.components())
+        return sum(component.meta_width(fetch_width, self.candidate_count()) for component in self.components())
 
     def validate(self):
         self.ras.validate()

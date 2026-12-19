@@ -428,7 +428,7 @@ class RATLayouts:
 
         self.rrat_peek_out = make_layout(self.entries)
 
-        self.rollback_in = make_layout(fields.tag, fields.pc, fields.ftq_ptr)
+        self.rollback_in = make_layout(fields.tag)
         self.get_active_tags_out = make_layout(self.active_tags_bitmask)
 
         self.crat_commit_checkpoint_in = make_layout(fields.tag, fields.commit_checkpoint)
@@ -771,6 +771,8 @@ class FetchLayouts:
         # The ftq_ptr points to an FTQ entry such that no newer entries contain instructions that will be
         # (or have already been) committed before the instruction the core is being redirected to.
         self.backend_redirect = make_layout(fields.ftq_ptr, fields.pc)
+        self.branch_redirect = make_layout(fields.ftq_ptr, fields.pc, fields.cfi_type, ("taken", 1))
+        """The actual successor PC and outcome of the instruction that redirected fetch."""
 
         self.predecoded_instr = make_layout(
             fields.cfi_type, fields.ras_action, ("cfi_offset", signed(21)), ("unsafe", 1)
