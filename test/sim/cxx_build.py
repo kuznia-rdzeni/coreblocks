@@ -29,6 +29,7 @@ VERILATOR_WARNING_FLAGS = [
     "-Wno-CMPCONST",
     "-Wno-LITENDIAN",
     "-Wno-UNOPTFLAT",
+    "-Wno-LATCH",
 ]
 
 MODULE_CXX_FLAGS = [
