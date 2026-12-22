@@ -3,6 +3,10 @@
   "base": {
     "xlen": 32,
     "E": false,
+    "misa": {
+      "implemented": true,
+      "has_non_standard_extensions": false
+    },
     // Whether a `mhpmcounter` increments if the event it is counting
     // was generated during a write to its corresponding `mhpmevent`
     // CSR (which could change the monitored event).
@@ -151,6 +155,10 @@
       "delegatable_bits": {
         "len": "xlen",
         "value": "0x0000_0222"
+      },
+      "read_only_one_bits": {
+        "len": "xlen",
+        "value": "0x0000_0000"
       }
     },
     "reserved_behavior": {
@@ -178,6 +186,14 @@
       // "Xtvec_Fatal"  – raise a Sail exception, stopping execution.
       // "Xtvec_Ignore" – use old Mode of xtvec.
       "xtvec_mode": "Xtvec_Ignore",
+      // WARL policy for an unsupported privilege encoding written to `mstatus.MPP`
+      // (Reserved, or a mode the hart does not implement).
+      // "IllegalPriv_Lowest" – map to the least-privileged implemented mode (U if U is
+      //                        present, else M).
+      // "IllegalPriv_Ignore" – keep the previous field value if it is still a supported
+      //                        mode. Fall back to lowest if the previous
+      //                        value is not legal.
+      "illegal_privilege": "IllegalPriv_Lowest",
       // The configuration option determines how to handle the reserved behavior: Odd-numbered registers for RV32Zdinx.
       // "Zdinx_Fatal"  – raise a Sail exception, stopping execution.
       // "Zdinx_Illegal" – treat it as an illegal instruction.
@@ -193,10 +209,18 @@
       "fs_legal_states": "ExtContext_Off",
       "vs_legal_states": "ExtContext_Off"
     },
+    "envcfg": {
+      "menvcfg_legal_cbie": "CBIE_None",
+      "senvcfg_legal_cbie": "CBIE_None",
+      "henvcfg_legal_cbie": "CBIE_None"
+    },
     "privileged_isa_version": "Privileged_ISA_1_13"
   },
   "memory": {
     "physaddr_bits": 34,
+    "invalid_physical_address": {
+      "None": null
+    },
     "asidlen": 9,
     "vmidlen": 0,
     "pmp": {
@@ -370,7 +394,8 @@
       // reservation on stores from the same hart.  If this is set to `true`, the
       // model invalidates the reservation if a store from the same hart lies within
       // the reservation set.
-      "invalidate_on_same_hart_store": false
+      "invalidate_on_same_hart_store": false,
+      "invalidate_on_xret": false
     },
     "interrupts": {
       "machine": {
@@ -504,6 +529,8 @@
       "mutable_misa": false,
       "supported": false,
       "geilen": 31,
+      "hedeleg_zero_writable": true,
+      "implicit_vs_pte_access_sets_gstage_d": false,
       "guest_page_fault_writes_htval": true,
       // Whether a trap into M or HS mode caused by the specified exception
       // writes the transformed trapping instruction to `mtinst`/`htinst`.
@@ -536,6 +563,7 @@
     "Sha": { "supported": false },
     "Shcounterenw": { "supported": false },
     "Shgatpa": { "supported": false },
+    "Shlcofideleg": { "supported": false },
     "Shtvala": { "supported": false },
     "Shvsatpa": { "supported": false },
     "Shvstvala": { "supported": false },
@@ -808,6 +836,7 @@
       "supported_pmlen_7": true,
       "supported_pmlen_16": true
     },
+    "Smcdeleg": { "supported": false },
     "Smcntrpmf": {
       "supported": false
     },
@@ -835,7 +864,40 @@
         "supported": false
       },
       "C_readonly_zero": true,
-      "SE0_readonly_zero": false
+      "SE0_readonly_zero": false,
+      "mstateen0": {
+        "SE0": "CSRBit_Writable",
+        "ENVCFG": "CSRBit_Writable",
+        "CSRIND": "CSRBit_Writable",
+        "CONTEXT": "CSRBit_Writable",
+        "P1P13": "CSRBit_Writable",
+        "SRMCFG": "CSRBit_Writable",
+        "FCSR": "CSRBit_ReadOnlyZero",
+        "C": "CSRBit_ReadOnlyZero"
+      },
+      // Bit 63 of mstateen1, mstateen2 and mstateen3. These can only be
+      // read-only zero if H is not supported.
+      "mstateen1": {
+        "SE1": "CSRBit_Writable"
+      },
+      "mstateen2": {
+        "SE2": "CSRBit_Writable"
+      },
+      "mstateen3": {
+        "SE3": "CSRBit_Writable"
+      },
+      // hstateen0.SE0 is always writable.
+      "hstateen0": {
+        "ENVCFG": "CSRBit_Writable",
+        "CSRIND": "CSRBit_Writable",
+        "CONTEXT": "CSRBit_Writable",
+        "FCSR": "CSRBit_ReadOnlyZero",
+        "C": "CSRBit_ReadOnlyZero"
+      },
+      "sstateen0": {
+        "FCSR": "CSRBit_ReadOnlyZero",
+        "C": "CSRBit_ReadOnlyZero"
+      }
     },
     "Ssqosid": {
       "supported": false,
@@ -843,10 +905,23 @@
       "mcid_length": 12
     },
     "Svpbmt": {
-      "supported": false
+      "supported": false,
+      // Optional PMA overrides can be specified for `PBMT=NC` in
+      // `nc_overrides` and `PBMT=IO` in `io_overrides`.  If an
+      // override is used, all PMA fields under the `attributes` of a
+      // memory region (in `memory.regions`) must be specified in
+      // these overrides except `mem_type`, `cacheable`, and
+      // `{read,write}_idempotent`.
+      "nc_overrides": { "None": null },
+      "io_overrides": { "None": null }
     },
     "Svvptc": {
       "supported": true
+    },
+    "Smcsrind": {
+      "supported": false,
+      // Number of writable miselect bits, maximum XLEN.
+      "miselectlen": 0
     },
     "Sdtrig": {
       "supported": false,
@@ -865,8 +940,18 @@
         // value is ignored when `etrigger` is not supported.
         "supported_exceptions": { "len": "xlen", "value": "0" }
       },
-      "hcontext": { "supported": false },
+      "mcontrol6": {
+        // Maximum length of a chain. This cannot exceed the number of
+        // triggers.  A value of 0 implies chains are not supported.
+        // This is ignored if no `mcontrol6` triggers are specified.
+        "max_chain_length": 4
+      },
+      "hcontext": {
+        "supported": false,
+        "width": 0
+      },
       // Triggers
+      "triggers": [],
       "icount": {
         "supported": true,
         "count_hardwired_one": false,
@@ -883,16 +968,33 @@
         // value is ignored when `itrigger` is not supported.
         "supported_interrupts": { "len": "xlen", "value": "0" }
       },
+      "textra": {
+        // This must be true if any of the triggers has a "Some"
+        // object for its `"textra_cfg"`.  Otherwise, the other
+        // settings are ignored.
+        "supported": true,
+        // The number of implemented `mhvalue` and `svalue` bits. Bits
+        // above these are read only zero. At most 6 and 16 on RV32,
+        // 13 and 32 on RV64.
+        "mhvalue_len": 6,
+        "svalue_len": 16
+      },
       // CSRs
+      "tcontrol": { "supported": false },
       "mcontext": { "supported": false },
       // The number of supported triggers.  This has to be
       // non-negative, and greater than 0 if Sdtrig is supported.
       // The model does not support more than 16 triggers.
       "num_triggers": 16,
-      "scontext": { "supported": false }
+      "scontext": {
+        "supported": false,
+        "width": 0
+      }
     },
     "Smdbltrp": { "supported": false },
     "Ssdbltrp": { "supported": false },
-    "Ssstrict": { "supported": true }
+    "Ssstrict": { "supported": true },
+    "Ssccfg": { "supported": false },
+    "Sscsrind": { "supported": false, "siselectlen": 0 }
   }
 }

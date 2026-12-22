@@ -16,10 +16,10 @@ ARCH_EXPECTED_FAIL = {
     # so the misaligned exception is not raised on coreblocks if the SC doesn't match,
     # while upstream expects it.
     ".*exceptions.*zalrsc.*",
-    "pmpzalrsc_cfg_wr",
+    "PMP_Zalrsc_cfg_wr",
     # [#960] AMOs should cause write flavoured exception
     ".*exceptions.*zaamo.*",
-    "pmpzaamo_cfg_wr",
+    "PMP_Zaamo_cfg_wr",
     # [#937] writes to CSRs don't stop automatic writes from happening
     # "cg: Sm_mcsr_cg; cp: cp_minstret_wraparound; bin: minstret_wrap"
     r"Sm_mcsr_cntr",

@@ -158,7 +158,7 @@ jobs:
     name: Build arch regression tests (riscv-arch-test)
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/riscv/act4-build:sha-3aa11845f2c2aaddff458afa5aeaa734e2d254ba
+      image: ghcr.io/riscv/act4-build:sha-7d50bc42953882c94ba2dd6e656682c18172e2fc
       options: --user root
     timeout-minutes: 20
     steps:
