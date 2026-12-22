@@ -298,6 +298,7 @@ class Retirement(Elaboratable):
                         m,
                         data=self.instret_csr.read(m).data
                         + Mux(exception, active_no_trap_count + commit_trapping, popcount(instr_active_mask)),
+                        enable_call=~instret_inhibit,
                     )
 
                     last_commit_ftq_ptr = Signal.like(rob_entries.entries[0].rob_data.ftq_ptr)
