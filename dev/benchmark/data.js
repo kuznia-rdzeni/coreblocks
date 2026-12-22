@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797965610448,
+  "lastUpdate": 1797965613605,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -94196,6 +94196,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "Slice carry chains used",
             "value": 1110,
+            "unit": "Slice"
+          },
+          {
+            "name": "Block RAM used",
+            "value": 5,
+            "unit": "RAMB36E1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "d7c04d71e15e9e16062b17cc7d11e3630f042c5a",
+          "message": "Update riscv arch test (#1189)\n\n* update riscv-arch-test\n\n* ignore LATCH warning on Verilator\n\n* fix count inhibition for minstret\n\n* use working act4 docker",
+          "timestamp": "2026-12-22T16:56:41Z",
+          "tree_id": "f8f3a2cbbc240b299b221baed418abfb1391becb",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/d7c04d71e15e9e16062b17cc7d11e3630f042c5a"
+        },
+        "date": 1797965612933,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 34.81,
+            "unit": "MHz"
+          },
+          {
+            "name": "LUT used",
+            "value": 54883,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUT DFF used",
+            "value": 17645,
+            "unit": "LUT"
+          },
+          {
+            "name": "Slice carry chains used",
+            "value": 1111,
             "unit": "Slice"
           },
           {
