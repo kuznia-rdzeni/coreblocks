@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797440907600,
+  "lastUpdate": 1797965598930,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31765,6 +31765,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/7da8a0919251adb3d754b1c6988ff3f05591be70"
         },
         "date": 1797440879119,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1979949115580324,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.8470007593014427,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.4336145923811887,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.3196745302347363,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.8174965976899187,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5965051179098569,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.860894580549369,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "d7c04d71e15e9e16062b17cc7d11e3630f042c5a",
+          "message": "Update riscv arch test (#1189)\n\n* update riscv-arch-test\n\n* ignore LATCH warning on Verilator\n\n* fix count inhibition for minstret\n\n* use working act4 docker",
+          "timestamp": "2026-12-22T16:56:41Z",
+          "tree_id": "f8f3a2cbbc240b299b221baed418abfb1391becb",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/d7c04d71e15e9e16062b17cc7d11e3630f042c5a"
+        },
+        "date": 1797965583306,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
