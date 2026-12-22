@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797965598930,
+  "lastUpdate": 1797965601966,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -98652,6 +98652,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "LUTs used as carry: (ECP5)",
             "value": 556,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as ram: (ECP5)",
+            "value": 1264,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as DFF: (ECP5)",
+            "value": 3589,
+            "unit": "LUT"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kuba@ev1.pl",
+            "name": "Jakub Janeczko",
+            "username": "qbojj"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "d7c04d71e15e9e16062b17cc7d11e3630f042c5a",
+          "message": "Update riscv arch test (#1189)\n\n* update riscv-arch-test\n\n* ignore LATCH warning on Verilator\n\n* fix count inhibition for minstret\n\n* use working act4 docker",
+          "timestamp": "2026-12-22T16:56:41Z",
+          "tree_id": "f8f3a2cbbc240b299b221baed418abfb1391becb",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/d7c04d71e15e9e16062b17cc7d11e3630f042c5a"
+        },
+        "date": 1797965601283,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 66.05,
+            "unit": "MHz"
+          },
+          {
+            "name": "Device utilisation: (ECP5)",
+            "value": 9165,
+            "unit": "LUT4"
+          },
+          {
+            "name": "LUTs used as carry: (ECP5)",
+            "value": 526,
             "unit": "LUT"
           },
           {
