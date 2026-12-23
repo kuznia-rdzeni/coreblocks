@@ -413,7 +413,8 @@ class CheckpointRAT(Elaboratable):
             # If we deallocate a tag, it means that we have just retired some next one (tag+count+1).
             # Tag is no longer referenced in core, so it can be freed.
 
-            deallocated_tags = cyclic_mask_count(self.gen_params.tag_count, tags_tail, count)
+            deallocated_tags = Signal(self.gen_params.tag_count)
+            m.d.comb += deallocated_tags.eq(cyclic_mask_count(self.gen_params.tag_count, tags_tail, count))
             next_tags_tail = Signal.like(tags_tail)
             m.d.comb += active_tags_reset_mask_1.eq(deallocated_tags)
             m.d.av_comb += next_tags_tail.eq(
