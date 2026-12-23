@@ -8,7 +8,7 @@ from transactron.lib.connectors import Pipe
 from transactron.lib.metrics import HwExpHistogram
 from transactron.lib.simultaneous import condition
 from transactron.lib.storage import MemoryBank
-from transactron.utils import DependencyContext, assign, cyclic_mask, cyclic_mask_count, mod_incr, popcount
+from transactron.utils import DependencyContext, assign, cyclic_mask, cyclic_mask_count, mod_incr, popcount, to_signal
 
 from coreblocks.params import GenParams
 from coreblocks.interface.layouts import RATLayouts
@@ -413,8 +413,7 @@ class CheckpointRAT(Elaboratable):
             # If we deallocate a tag, it means that we have just retired some next one (tag+count+1).
             # Tag is no longer referenced in core, so it can be freed.
 
-            deallocated_tags = Signal(self.gen_params.tag_count)
-            m.d.comb += deallocated_tags.eq(cyclic_mask_count(self.gen_params.tag_count, tags_tail, count))
+            deallocated_tags = to_signal(m, cyclic_mask_count(self.gen_params.tag_count, tags_tail, count))
             next_tags_tail = Signal.like(tags_tail)
             m.d.comb += active_tags_reset_mask_1.eq(deallocated_tags)
             m.d.av_comb += next_tags_tail.eq(
