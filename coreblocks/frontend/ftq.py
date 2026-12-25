@@ -3,7 +3,7 @@ from amaranth.lib.data import Layout
 import amaranth.lib.memory as memory
 from transactron import *
 from transactron.evlog import EventSource
-from transactron.utils import extend_layout, make_layout, mux, DependencyContext
+from transactron.utils import extend_layout, make_layout, one_hot_mux, DependencyContext
 from transactron.utils import logging
 from transactron.lib.metrics import *
 from transactron.lib.storage import MemoryBank
@@ -341,16 +341,16 @@ class FetchTargetQueue(Elaboratable):
             p = FTQPtr(ftq_ptr, gen_params=self.gen_params)
             return {"stale": (entry_gen[p.ptr] != fetch_gen) | (p >= fetch_ptr) | (~self.stall_guard.ready)}
 
-        # The backend takes priority when it redirects fetch in the same cycle as the IFU.
         redirect_layout = extend_layout(fetch_layouts.branch_redirect, ("stall", 1), ("backend", 1))
         redirect_and_rollback = Method(i=redirect_layout)
 
-        def select_redirect(m, args, runs):
-            first, second = args
-            use_first = Mux(first.backend, runs[0], ~runs[1])
-            return mux(use_first, first, second)
+        # The IFU and the backend can redirect in the same cycle. The backend's redirect is older, so it wins.
+        def prefer_backend(m, args, runs):
+            backend_calls = [(run & arg.backend, arg) for run, arg in zip(runs, args)]
+            all_calls = list(zip(runs, args))
+            return one_hot_mux(backend_calls + all_calls, priority=True)
 
-        @def_method(m, redirect_and_rollback, nonexclusive=True, combiner=select_redirect)
+        @def_method(m, redirect_and_rollback, nonexclusive=True, combiner=prefer_backend)
         def _(arg):
             self.bpu_flush(m)
             fetch_address_unit.redirect(m, pc=arg.pc, pc_valid=~arg.stall)
