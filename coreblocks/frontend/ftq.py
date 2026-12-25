@@ -3,7 +3,7 @@ from amaranth.lib.data import Layout
 import amaranth.lib.memory as memory
 from transactron import *
 from transactron.evlog import EventSource
-from transactron.utils import make_layout, DependencyContext
+from transactron.utils import extend_layout, make_layout, one_hot_mux, DependencyContext
 from transactron.utils import logging
 from transactron.lib.metrics import *
 from transactron.lib.storage import MemoryBank
@@ -94,10 +94,10 @@ class FetchTargetQueue(Elaboratable):
     """Issue a fetch request to the instruction fetch unit for the given PC and FTQ pointer."""
     bpu_request: Required[Method]
     """Request a branch prediction for the given PC and FTQ pointer."""
-    bpu_flush: Required[Method]
-    """Flush pending branch prediction requests (called on any redirect)."""
     bpu_update: Required[Method]
     """Train the branch predictor with a resolved branch."""
+    bpu_flush: Required[Method]
+    """Flush pending branch prediction requests (called on any redirect)."""
 
     ifu_writeback: Provided[Method]
     """
@@ -146,22 +146,22 @@ class FetchTargetQueue(Elaboratable):
 
         self.stall_guard = Method()
 
-        ifu_layouts = self.gen_params.get(FetchLayouts)
-        self.ifu_request = Method(i=ifu_layouts.fetch_request)
-        self.ifu_writeback = Method(i=ifu_layouts.fetch_writeback)
+        fetch_layouts = self.gen_params.get(FetchLayouts)
+        self.ifu_request = Method(i=fetch_layouts.fetch_request)
+        self.ifu_writeback = Method(i=fetch_layouts.fetch_writeback)
 
         bpu_layouts = self.gen_params.get(BranchPredictionLayouts)
         self.bpu_request = Method(i=bpu_layouts.request)
         self.bpu_fetch_target = Method(i=bpu_layouts.fetch_target)
         self.bpu_correct_fetch_target = Method(i=bpu_layouts.fetch_target)
         self.bpu_prediction_details = Method(i=bpu_layouts.prediction_details)
-        self.bpu_flush = Method()
-        self.check_stale = Methods(2, i=ifu_layouts.check_stale_req, o=ifu_layouts.check_stale_resp)
+        self.check_stale = Methods(2, i=fetch_layouts.check_stale_req, o=fetch_layouts.check_stale_resp)
         self.bpu_update = Method(i=bpu_layouts.update)
-        self.read_prediction = Method(i=ifu_layouts.read_prediction_req, o=ifu_layouts.bpu_prediction)
+        self.bpu_flush = Method()
+        self.read_prediction = Method(i=fetch_layouts.read_prediction_req, o=fetch_layouts.bpu_prediction)
 
-        self.ras_peek = Method(o=ifu_layouts.ras_top)
-        self.ras_predict = Method(i=ifu_layouts.ras_predict)
+        self.ras_peek = Method(o=fetch_layouts.ras_top)
+        self.ras_predict = Method(i=fetch_layouts.ras_predict)
 
         jb_layouts = self.gen_params.get(JumpBranchLayouts)
         self.jump_target = PureRequestResponseInterface(
@@ -172,7 +172,7 @@ class FetchTargetQueue(Elaboratable):
         ftq_layouts = self.gen_params.get(FetchTargetQueueLayouts)
         self.commit = Method(i=ftq_layouts.commit)
         self.resolve = Method(i=ftq_layouts.branch_resolve)
-        self.backend_redirect = Method(i=ifu_layouts.branch_redirect)
+        self.backend_redirect = Method(i=fetch_layouts.branch_redirect)
 
         self.dep_manager.add_dependency(BranchResolveKey(), self.resolve)
         self.dep_manager.add_dependency(FTQCommitKey(), self.commit)
@@ -195,7 +195,7 @@ class FetchTargetQueue(Elaboratable):
         m.submodules.fetch_address_unit = fetch_address_unit = FetchAddressUnit(self.gen_params)
 
         m.submodules.pc_mem = pc_mem = FTQReadQueue(
-            gen_params=self.gen_params, layout=make_layout(fields.pc), rollback_ports=3
+            gen_params=self.gen_params, layout=make_layout(fields.pc), rollback_ports=2
         )
         m.submodules.jb_unit_prediction_mem = jb_unit_prediction_mem = MemoryBank(
             shape=self.jump_target.response.data_out.shape(), depth=self.gen_params.ftq_size
@@ -219,7 +219,6 @@ class FetchTargetQueue(Elaboratable):
         train_status = Array(
             Signal(train_status_layout, name=f"train_status_{i}") for i in range(self.gen_params.ftq_size)
         )
-
         m.submodules.ras = ras = RAS(self.gen_params, self.gen_params.bpu_config.ras)
         m.submodules.ras_checkpoint = ras_checkpoint = MemoryBank(
             shape=ras.state_layout, depth=self.gen_params.ftq_size
@@ -273,7 +272,7 @@ class FetchTargetQueue(Elaboratable):
 
             evlog.emit(m, FTQAlloc.hw(ftq_ptr=alloc_ptr, pc=ret.pc))
 
-            m.d.av_comb += alloc_fetch_bypass.eq(ret)
+            m.d.av_comb += alloc_fetch_bypass.eq(ret.pc)
             m.d.sync += alloc_ptr.eq(alloc_ptr + 1)
 
         # FTQ_Alloc's readiness depends on the correction running
@@ -342,19 +341,34 @@ class FetchTargetQueue(Elaboratable):
             p = FTQPtr(ftq_ptr, gen_params=self.gen_params)
             return {"stale": (entry_gen[p.ptr] != fetch_gen) | (p >= fetch_ptr) | (~self.stall_guard.ready)}
 
-        @def_method(m, self.ifu_writeback)
-        def _(
-            ftq_ptr,
-            redirect,
-            stall,
-            cfi_idx,
-            cfi_type,
-            cfi_target,
-        ):
-            ftq_ptr_casted = FTQPtr(ftq_ptr, gen_params=self.gen_params)
-            ftq_ptr_plus_one = FTQPtr(gen_params=self.gen_params)
-            m.d.av_comb += ftq_ptr_plus_one.eq(ftq_ptr_casted + 1)
+        redirect_layout = extend_layout(fetch_layouts.branch_redirect, ("stall", 1), ("backend", 1))
+        redirect_and_rollback = Method(i=redirect_layout)
 
+        # The IFU and the backend can redirect in the same cycle. The backend's redirect is older, so it wins.
+        def prefer_backend(m, args, runs):
+            backend_calls = [(run & arg.backend, arg) for run, arg in zip(runs, args)]
+            all_calls = list(zip(runs, args))
+            return one_hot_mux(backend_calls + all_calls, priority=True)
+
+        @def_method(m, redirect_and_rollback, nonexclusive=True, combiner=prefer_backend)
+        def _(arg):
+            self.bpu_flush(m)
+            fetch_address_unit.redirect(m, pc=arg.pc, pc_valid=~arg.stall)
+
+            next_ptr = FTQPtr(gen_params=self.gen_params)
+            m.d.av_comb += next_ptr.eq(FTQPtr(arg.ftq_ptr, gen_params=self.gen_params) + 1)
+            m.d.sync += alloc_ptr.eq(next_ptr)
+            pc_mem.rollback[1](m, ftq_ptr=next_ptr)
+            prediction_mem.rollback[1](m, ftq_ptr=next_ptr)
+            log.assertion(m, ~FTQPtr.queue_empty(next_ptr, commit_ptr), "FTQ recovery emptied the queue")
+
+            with m.If(arg.backend):
+                evlog.emit(m, FTQRollback.hw(ftq_ptr=next_ptr, cause="backend_redirect"))
+            with m.Else():
+                evlog.emit(m, FTQRollback.hw(ftq_ptr=next_ptr, cause="ifu_writeback"))
+
+        @def_method(m, self.ifu_writeback)
+        def _(ftq_ptr, redirect, stall, cfi_idx, cfi_type, cfi_target):
             # The record is valid only if fetch followed a taken CFI in this block. On a stall
             # (JALR with unknown target or fault/unsafe) no CFI was followed - the jump-branch
             # unit will detect the mispredict and the backend will redirect. A fall-through
@@ -370,13 +384,15 @@ class FetchTargetQueue(Elaboratable):
             )
 
             with m.If(redirect | stall):
-                self.bpu_flush(m)
-                m.d.sync += alloc_ptr.eq(ftq_ptr_plus_one)
-                pc_mem.rollback[1](m, ftq_ptr=ftq_ptr_plus_one)
-
-                evlog.emit(m, FTQRollback.hw(ftq_ptr=ftq_ptr_plus_one, cause="ifu_writeback"))
-
-                fetch_address_unit.ifu_redirect(m, pc=cfi_target, pc_valid=redirect)
+                redirect_and_rollback(
+                    m,
+                    ftq_ptr=ftq_ptr,
+                    pc=cfi_target,
+                    cfi_type=cfi_type,
+                    taken=1,
+                    stall=stall,
+                    backend=0,
+                )
 
         # Commits arrive in order, so training simply walks the queue behind the commit
         # pointer. An entry is trained once commit moves past it, i.e. once all of its
@@ -423,22 +439,11 @@ class FetchTargetQueue(Elaboratable):
 
         @def_method(m, self.backend_redirect)
         def _(ftq_ptr, pc, cfi_type, taken):
-            ftq_ptr_plus_one = FTQPtr(gen_params=self.gen_params)
-            m.d.av_comb += ftq_ptr_plus_one.eq(FTQPtr(ftq_ptr, gen_params=self.gen_params) + 1)
-
             log.debug(m, True, "Backend redirected to pc=0x{:x}", pc)
 
-            self.bpu_flush(m)
-            fetch_address_unit.backend_redirect(m, pc=pc)
-
-            evlog.emit(m, FTQRollback.hw(ftq_ptr=ftq_ptr_plus_one, cause="backend_redirect"))
-            m.d.sync += alloc_ptr.eq(ftq_ptr_plus_one)
-            pc_mem.rollback[2](m, ftq_ptr=ftq_ptr_plus_one)
-            prediction_mem.rollback[1](m, ftq_ptr=ftq_ptr_plus_one)
+            redirect_and_rollback(m, ftq_ptr=ftq_ptr, pc=pc, cfi_type=cfi_type, taken=taken, stall=0, backend=1)
 
             ras_checkpoint.read[0].request(m, addr=FTQPtr(ftq_ptr, gen_params=self.gen_params).ptr)
-
-            log.assertion(m, ~FTQPtr.queue_empty(ftq_ptr_plus_one, commit_ptr), "FTQ backend redirect overflow")
 
         with Transaction(name="FTQ_RAS_Recover").body(m):
             redirect_checkpoint = ras_checkpoint.read[0].response(m).data
