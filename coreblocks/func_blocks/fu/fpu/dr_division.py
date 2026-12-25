@@ -46,7 +46,7 @@ class DrDivMethodLayout:
 
     def __init__(self, *, dr_div_params: DrDivParams):
         """
-        d - divisor
+        D - divisor
         x - dividend
         result - result of operation
         zero_rem - flag indicating if remainder is zero
@@ -105,7 +105,7 @@ class DrDivModule(Elaboratable):
         integer_bits = 3
         counter_max = self.div_params.iterations
 
-        counter = Signal(range(0, counter_max + 1))
+        counter = Signal(range(counter_max + 1))
         residual = Signal(signed(integer_bits + self.div_params.fractional_bits))
         divisor = Signal(1 + self.div_params.fractional_bits)
 
@@ -193,7 +193,7 @@ class DrDivModule(Elaboratable):
                     # We can also do this by setting correct signal shape
                     with m.If(residual_negative):
                         m.d.av_comb += zero_rem.eq(residual_is_minus_d)
-                        m.d.av_comb += adjusted_result.eq((otfc_response["result"] - 1))
+                        m.d.av_comb += adjusted_result.eq(otfc_response["result"] - 1)
                     with m.Else():
                         m.d.av_comb += zero_rem.eq(residual_is_zero)
                         m.d.av_comb += adjusted_result.eq(otfc_response["result"])

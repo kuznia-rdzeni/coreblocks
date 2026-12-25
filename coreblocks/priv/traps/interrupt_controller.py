@@ -403,9 +403,7 @@ class InternalInterruptController(Component):
             InterruptCauseNumber.SEI,
             InterruptCauseNumber.SSI,
             InterruptCauseNumber.STI,
-        ] + [
-            i for i in range(16, 16 + self.gen_params.interrupt_custom_count)
-        ]  # custom use range
+        ] + list(range(16, 16 + self.gen_params.interrupt_custom_count))  # custom use range
 
         top_interrupt = Signal(range(self.gen_params.isa.xlen))
         for bit in reversed(interrupt_priority):

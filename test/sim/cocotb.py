@@ -1,7 +1,7 @@
 import inspect
 import re
 import os
-from typing import Any, Optional
+from typing import Any
 from collections.abc import Callable, Coroutine
 from pathlib import Path
 import shutil
@@ -262,7 +262,7 @@ class CocotbSimulation(SimulationBackend):
         self,
         mem_model: CoreMemoryModel,
         timeout_cycles: int = 5000,
-        get_interrupt_value: Optional[Callable[[], int]] = None,
+        get_interrupt_value: Callable[[], int] | None = None,
     ) -> SimulationExecutionResult:
         Clock(self.dut.clk, 1, "ns").start()
 

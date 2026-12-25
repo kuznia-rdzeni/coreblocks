@@ -106,9 +106,7 @@ class FastRecursiveMul(Elaboratable):
 
 
 class RecursiveUnsignedMul(MulBaseUnsigned):
-    """
-    Module with @see{MulBaseUnsigned} interface performing fast recursive multiplication within 1 clock cycle.
-    """
+    """Module with @see{MulBaseUnsigned} interface performing fast recursive multiplication within 1 clock cycle."""
 
     def __init__(self, gen_params: GenParams, dsp_width: int = 8):
         super().__init__(gen_params)

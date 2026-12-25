@@ -37,7 +37,7 @@ master_doc = "index"
 project = "Coreblocks documentation"
 output_filename = "coreblocks-docs"
 authors = "Kuźnia Rdzeni"
-copyright = authors + ", {}".format(datetime.datetime.now().year)
+copyright = authors + f", {datetime.datetime.now().year}"
 
 # Specify time format. Used in 'Last Updated On:'.
 today_fmt = "%H:%M %Y-%m-%d"

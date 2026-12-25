@@ -48,7 +48,6 @@ class ResultAnnouncement(Elaboratable):
             Instance of GenParams with parameters which should be used to generate
             fetch unit.
         """
-
         self.push_result = Method(i=gen_params.get(FuncUnitLayouts).push_result)
         self.rob_mark_done = Method(i=gen_params.get(ROBLayouts).mark_done_layout)
         self.rs_update = Method(i=gen_params.get(RSLayouts, rs_entries=gen_params.max_rs_entries).rs.update_in)

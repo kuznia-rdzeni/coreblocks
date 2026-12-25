@@ -1,7 +1,6 @@
 import cocotb_tools
 import cocotb_tools.config
 from cocotb_tools.runner import Verilator, _Command
-from typing import Optional
 from multiprocessing import cpu_count
 
 
@@ -10,7 +9,7 @@ class VerilatorManualPublic(Verilator):
         self.skip_build = skip_build
         super().__init__(*args, **kwargs)
 
-    def _waves_file(self) -> Optional[str]:
+    def _waves_file(self) -> str | None:
         return "dump.fst"  # originally dump.vcd
 
     def _build_command(self) -> list[_Command]:

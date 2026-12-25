@@ -55,7 +55,7 @@ class GenParams(DependentCache):
         self.phys_addr_bits = cfg.phys_addr_bits if cfg.phys_addr_bits is not None else max_phys_addr_bits
         if self.phys_addr_bits < bytes_in_word_log:
             raise ValueError(
-                f"Physical address width ({self.phys_addr_bits}) " f"must be at least {bytes_in_word_log} bits"
+                f"Physical address width ({self.phys_addr_bits}) must be at least {bytes_in_word_log} bits"
             )
         if self.phys_addr_bits > max_phys_addr_bits:
             raise ValueError(

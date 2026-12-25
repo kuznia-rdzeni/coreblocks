@@ -5,7 +5,6 @@ from amaranth import *
 
 
 class TestQSF(TestCaseWithSimulator):
-
     def test_manual(self):
         params = R4A2RED_PARAMS
         intervals = params.qsf_table.intervals
@@ -16,9 +15,9 @@ class TestQSF(TestCaseWithSimulator):
         async def qsf_test(sim, intervals, bounds, digits):
             test_offset = 2
             residual_bits_lower_bound = bounds[0][0] - test_offset
-            for i in range(0, len(intervals)):
+            for i in range(len(intervals)):
                 divisor_bits = intervals[i]
-                for j in range(0, len(bounds[i])):
+                for j in range(len(bounds[i])):
                     residual_bits_upper_bound = bounds[i][j]
                     for residual_bits in range(residual_bits_lower_bound, residual_bits_upper_bound):
                         input_dict = {

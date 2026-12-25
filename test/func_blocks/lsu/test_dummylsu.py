@@ -15,7 +15,7 @@ from transactron.testing import (
     TestbenchContext,
 )
 from coreblocks.params import GenParams
-from coreblocks.func_blocks.fu.lsu.dummyLsu import LSUDummy
+from coreblocks.func_blocks.fu.lsu.dummy_lsu import LSUDummy
 from coreblocks.params import configurations
 from coreblocks.arch import *
 from coreblocks.interface.keys import ActiveTagsKey, CSRInstancesKey, ExceptionReportKey, SideFxGuardKey
@@ -161,7 +161,7 @@ class TestDummyLSULoads(TestCaseWithSimulator):
                     "addr": word_addr,
                     "mask": mask,
                     "sign": signess,
-                    "rnd_bytes": bytes.fromhex(f"{random.randint(0, 2**32-1):08x}"),
+                    "rnd_bytes": bytes.fromhex(f"{random.randint(0, 2**32 - 1):08x}"),
                     "misaligned": misaligned,
                     "err": bus_err,
                 }
@@ -293,7 +293,7 @@ class TestDummyLSULoadsCycles(TestCaseWithSimulator):
         data = {
             "addr": (s1_val + imm) >> 2,
             "mask": 0xF,
-            "rnd_bytes": bytes.fromhex(f"{random.randint(0, 2**32-1):08x}"),
+            "rnd_bytes": bytes.fromhex(f"{random.randint(0, 2**32 - 1):08x}"),
         }
         return instr, data
 

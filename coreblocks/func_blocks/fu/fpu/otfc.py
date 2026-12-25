@@ -35,7 +35,7 @@ class OTFCMethodLayout:
 
     def __init__(self, *, otfc_params: OTFCParams):
         """
-        sign - sign of quotient
+        Sign - sign of quotient
         q - bits of one quotient digit
         shift - last shift before returning result, mostly needed in case of zero remainder termination
         result - result of conversion
@@ -47,7 +47,7 @@ class OTFCMethodLayout:
         self.otfc_result_in_layout = [
             (
                 "shift",
-                range(0, otfc_params.digit_width + otfc_params.result_width + 1),
+                range(otfc_params.digit_width + otfc_params.result_width + 1),
             )
         ]
         self.otfc_result_out_layout = [("result", otfc_params.digit_width.value + otfc_params.result_width)]

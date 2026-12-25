@@ -34,9 +34,7 @@ Issues = "https://github.com/kuznia-rdzeni/coreblocks/issues"
 [project.optional-dependencies]
 dev = [
     # Linting
-    "pyright==1.1.393",
-    "flake8==7.0.0",
-    "black==24.4.2",
+    "ruff == 0.16.5",
     # Testing
     "pytest==8.0.0",
     "pytest-xdist==3.5.0",
@@ -88,6 +86,65 @@ reportMissingTypeStubs = false
 reportWildcardImportFromLibrary = false
 pythonVersion = "3.13"
 pythonPlatform = "Linux"
+
+[tool.ruff]
+line-length = 120
+exclude = ["test/external"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle error
+    "W",    # pycodestyle warning
+    "F",    # pyflakes
+    "N",    # pep8-naming
+    "YTT",  # flake8-2020 (sys.version)
+    "C4",   # flake8-comprehensions
+    "INP",  # flake8-no-pep420 (all packages must have __init__.py)
+    "PIE",  # flake8-pie (various code redundancy tests)
+    "T20",  # flake8-print (don't use print)
+    "Q",    # flake8-quotes
+    "RSE",  # flake8-raise
+    "FLY",  # flynt (don't use old style formatting)
+    "PLE",  # pylint error
+    "RUF",  # ruff-specific rules
+    "UP",   # pyupgrade
+    "D",    # pydocstyle
+]
+ignore = [
+    "F403",   # star imports
+    "F405",   # use of name from star imports
+    "RUF005", # does not like list concatenation for some reason
+    "RUF021", # requires redundant parentheses around and expressions
+    "RUF100", # unused noqa, seems nice but does spurious reports
+    "UP037",  # remove quotes from type annotation (TODO py3.14)
+    "D1",     # missing docstrings
+    "D205",   # blank line after summary (TODO)
+    "D400",   # summary ends with a period (TODO)
+    "D401",   # imperative mood
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["OneHotCase", "OneHotSwitch", "OneHotSwitchDynamic"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "coreblocks.arch.isa.Extension",
+    "coreblocks.params.vmem_params.TLBCacheConfiguration",
+    "coreblocks.params.bpu_params.BranchPredictionConfig"
+]
+
+[tool.ruff.lint.per-file-ignores]
+"docs/**" = ["INP"]
+"test/sim/cocotb/**" = ["INP"]
+"ci/**" = ["T20"]
+"scripts/**" = ["T20"]
+"coreblocks/gen_verilog.py" = ["T20"]
+"test/conftest.py" = ["T20"]
+"test/sim/**" = ["T20"]
+"test/regression/**" = ["T20"]
 
 [tool.pytest.ini_options]
 minversion = "7.2.2"

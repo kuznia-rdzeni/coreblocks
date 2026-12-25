@@ -432,9 +432,9 @@ class Retirement(Elaboratable):
             m,
             self.side_fx_guard,
             ready=~core_flushing,
-            validate_arguments=lambda rob_id, tag, require_done: (rob_id == side_fx_rob_id)
-            & (~require_done | (pure_count == retire_count))
-            & active_tags[tag],  # FUTURE-TODO: inactive instructions are pure
+            validate_arguments=lambda rob_id, tag, require_done: (
+                (rob_id == side_fx_rob_id) & (~require_done | (pure_count == retire_count)) & active_tags[tag]
+            ),  # FUTURE-TODO: inactive instructions are pure
             nonexclusive=True,
             combiner=lambda m, args, runs: {"rob_id": 0, "tag": 0, "require_done": 0},
         )

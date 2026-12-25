@@ -14,7 +14,7 @@ class TestISA(unittest.TestCase):
         reg_cnt: int | None = None
         extensions: Extension | None = None
 
-    ISA_TESTS = [
+    ISA_TESTS = (
         ISATestEntry(Extension.I, True, 32, 32, Extension.I),
         ISATestEntry(
             Extension.I | Extension.M | Extension.A,
@@ -126,7 +126,7 @@ class TestISA(unittest.TestCase):
         ISATestEntry(Extension.E, False, 64),
         ISATestEntry(Extension.F | Extension.D | Extension.C, False, 32),
         ISATestEntry(Extension.I, False, 42),
-    ]
+    )
 
     def do_test(self, test):
         def _do_test():

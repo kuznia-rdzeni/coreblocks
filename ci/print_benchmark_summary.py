@@ -18,19 +18,19 @@ def main():
     table = []
     keys: list[str] = []
     for results_name, results_file in args.results:
-        with open(os.path.join(args.results_dir, results_file), "r") as f:
+        with open(os.path.join(args.results_dir, results_file)) as f:
             results = {entry["name"]: entry["value"] for entry in json.load(f)}
 
         baseline_results: dict[str, float] = {}
         try:
             if args.baseline_dir:
-                with open(os.path.join(args.baseline_dir, results_file), "r") as f:
+                with open(os.path.join(args.baseline_dir, results_file)) as f:
                     baseline_results = {entry["name"]: entry["value"] for entry in json.load(f)}
         except FileNotFoundError:
             pass
 
         old_keys = keys
-        keys = sorted(list(results.keys()))
+        keys = sorted(results.keys())
         if old_keys:
             assert keys == old_keys
 

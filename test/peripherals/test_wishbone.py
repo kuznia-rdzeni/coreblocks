@@ -249,7 +249,7 @@ class TestPipelinedWishboneMaster(TestCaseWithSimulator):
 
         random.seed(42)
         wb_params = WishboneParameters()
-        pwbm = SimpleTestCircuit(PipelinedWishboneMaster((wb_params)))
+        pwbm = SimpleTestCircuit(PipelinedWishboneMaster(wb_params))
 
         async def request_process(sim: TestbenchContext):
             for _ in range(requests):

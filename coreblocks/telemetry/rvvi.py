@@ -14,9 +14,9 @@ from coreblocks.interface.layouts import RVVILayouts
 
 
 __all__ = [
-    "RVVIRetireInterface",
-    "RVVIHartCollector",
     "RVVIAggregator",
+    "RVVIHartCollector",
+    "RVVIRetireInterface",
 ]
 
 log = logging.HardwareLogger("telemetry.rvvi")

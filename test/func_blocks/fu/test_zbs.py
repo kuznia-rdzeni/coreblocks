@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from coreblocks.arch import Funct3, Funct7, OpType
 from coreblocks.func_blocks.fu.zbs import ZbsFn, ZbsComponent
 
@@ -8,12 +10,14 @@ class TestZbsUnit(FunctionalUnitTestCase[ZbsFn.Fn]):
     func_unit = ZbsComponent()
     zero_imm = False
 
-    ops = {
-        ZbsFn.Fn.BCLR: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BCLR, Funct7.BCLR),
-        ZbsFn.Fn.BEXT: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BEXT, Funct7.BEXT),
-        ZbsFn.Fn.BINV: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BINV, Funct7.BINV),
-        ZbsFn.Fn.BSET: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BSET, Funct7.BSET),
-    }
+    ops = MappingProxyType(
+        {
+            ZbsFn.Fn.BCLR: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BCLR, Funct7.BCLR),
+            ZbsFn.Fn.BEXT: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BEXT, Funct7.BEXT),
+            ZbsFn.Fn.BINV: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BINV, Funct7.BINV),
+            ZbsFn.Fn.BSET: ExecFn(OpType.SINGLE_BIT_MANIPULATION, Funct3.BSET, Funct7.BSET),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: ZbsFn.Fn, xlen: int) -> dict[str, int]:

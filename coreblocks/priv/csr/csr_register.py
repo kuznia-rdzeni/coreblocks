@@ -5,7 +5,6 @@ from amaranth_types import ValueLike, SrcLoc
 
 from abc import ABC, abstractmethod
 from collections.abc import Callable
-from typing import Optional
 
 from coreblocks.params.genparams import GenParams
 from coreblocks.interface.keys import CSRListKey
@@ -46,7 +45,7 @@ class CSRRegisterBase(ABC, Elaboratable):
         Represents current value of a CSR register. Useful for debugging and traces.
     """
 
-    def __init__(self, gen_params: GenParams, csr_number: Optional[int], width: int, src_loc: SrcLoc):
+    def __init__(self, gen_params: GenParams, csr_number: int | None, width: int, src_loc: SrcLoc):
         """
         Parameters
         ----------
@@ -118,17 +117,17 @@ class CSRRegister(CSRRegisterBase):
 
     def __init__(
         self,
-        csr_number: Optional[int],
+        csr_number: int | None,
         gen_params: GenParams,
         *,
-        width: Optional[int] = None,
+        width: int | None = None,
         ro_bits: int = 0,
         init: int | Enum = 0,
         fu_write_priority: bool = True,
-        fu_write_filtermap: Optional[Callable[[TModule, Value], tuple[ValueLike, ValueLike]]] = None,
-        fu_read_map: Optional[Callable[[TModule, Value], ValueLike]] = None,
-        fu_access_filter: Optional[Callable[[TModule, Value], ValueLike]] = None,
-        fu_write_combine: Optional[Callable[[TModule, Value, Value, Value], ValueLike]] = None,
+        fu_write_filtermap: Callable[[TModule, Value], tuple[ValueLike, ValueLike]] | None = None,
+        fu_read_map: Callable[[TModule, Value], ValueLike] | None = None,
+        fu_access_filter: Callable[[TModule, Value], ValueLike] | None = None,
+        fu_write_combine: Callable[[TModule, Value, Value, Value], ValueLike] | None = None,
         src_loc: int | SrcLoc = 0,
     ):
         """

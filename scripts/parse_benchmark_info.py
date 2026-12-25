@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-This script parses the output of the synthesis tool and extracts the
+Script parses the output of the synthesis tool and extracts the
 following information:
     - Max clock frequency
     - Number of logic cells used
@@ -21,7 +21,6 @@ def find_synthesis_information(line, information_to_search):
     Parses the given line for the given keyword and regex.
     Returns the found value if the keyword is found in the line.
     """
-
     for information in information_to_search:
         kws = [information["keyword"]] if isinstance(information["keyword"], str) else information["keyword"]
         for kw in [kw for kw in kws if kw in line]:
@@ -33,9 +32,7 @@ def find_synthesis_information(line, information_to_search):
 
 
 def pick_information_to_search(platform):
-    """
-    Returns a list of information to search for based on the platform.
-    """
+    """Returns a list of information to search for based on the platform."""
     import constants.benchmark_information as information
 
     if not hasattr(information, platform):
@@ -45,10 +42,7 @@ def pick_information_to_search(platform):
 
 
 def omit_regex_and_keyword(information_to_search):
-    """
-    Removes the regex and keyword from the information.
-    """
-
+    """Removes the regex and keyword from the information."""
     for information in information_to_search:
         del information["regex"]
         del information["keyword"]
@@ -87,7 +81,7 @@ if __name__ == "__main__":
 
     information_to_search = pick_information_to_search(args.platform)
 
-    with open(args.input, "r") as synth_info_file:
+    with open(args.input) as synth_info_file:
         for line in synth_info_file:
             find_synthesis_information(line, information_to_search)
 
