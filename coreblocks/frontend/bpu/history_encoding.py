@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from amaranth import Cat, Mux, Value
+from amaranth.lib.enum import EnumView
 from amaranth_types import ValueLike
 
 from coreblocks.arch import CfiType
@@ -13,7 +14,7 @@ __all__ = ["HistoryEvent", "HistoryEncoding", "TakenBranchHistory", "ControlFlow
 class HistoryEvent:
     """A predicted or resolved block exit. A stalled block has no exit to encode yet."""
 
-    cfi_type: ValueLike
+    cfi_type: EnumView[CfiType]
     taken: ValueLike
     target: ValueLike
 
@@ -33,7 +34,7 @@ class TakenBranchHistory(HistoryEncoding):
     width = 1
 
     def encode(self, event: HistoryEvent) -> Value:
-        return Value.cast(event.taken) & (Value.cast(event.cfi_type) == CfiType.BRANCH)
+        return Value.cast(event.taken).bool() & (event.cfi_type == CfiType.BRANCH)
 
 
 @dataclass(frozen=True)
@@ -43,7 +44,7 @@ class ControlFlowHistory(HistoryEncoding):
     width = 2
 
     def encode(self, event: HistoryEvent) -> Value:
-        kind = Value.cast(event.cfi_type)
+        kind = event.cfi_type
         indirect = kind == CfiType.JALR
         code = Cat((kind == CfiType.BRANCH) | indirect, (kind == CfiType.JAL) | indirect)
         return Mux(event.taken, code, 0)
