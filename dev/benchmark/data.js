@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798298139341,
+  "lastUpdate": 1798322037674,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -31893,6 +31893,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/406be6deb0593fd01a4fe85d47a39e69f675cb14"
         },
         "date": 1798298109198,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "aha-mont64",
+            "value": 1.1979949115580324,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "crc32",
+            "value": 1.3233000322268773,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "minver",
+            "value": 0.8470007593014427,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nettle-sha256",
+            "value": 1.4336145923811887,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "nsichneu",
+            "value": 0.3196745302347363,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "slre",
+            "value": 0.8174965976899187,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "statemate",
+            "value": 0.5965051179098569,
+            "unit": "Instructions Per Cycle"
+          },
+          {
+            "name": "ud",
+            "value": 0.860894580549369,
+            "unit": "Instructions Per Cycle"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "3992543abb08c0107177b3f33482e6a31bae704b",
+          "message": "ftq: unify IFU and backend redirection (#1186)\n\n* ftq: unify IFU and backend redirection\n\n* clean up the combiner",
+          "timestamp": "2026-12-26T19:13:35Z",
+          "tree_id": "5747c2fb7199f176f529b92633b7789df2b9f97f",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/3992543abb08c0107177b3f33482e6a31bae704b"
+        },
+        "date": 1798322021266,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
