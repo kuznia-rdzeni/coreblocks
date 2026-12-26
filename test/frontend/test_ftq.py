@@ -180,8 +180,7 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
             sim.add_testbench(proc)
 
     def test_ifu_writeback_restarts_fetch_from_new_pc(self):
-        # ifu_writeback calls FAU.ifu_redirect which sets the new PC directly,
-        # so the next alloc uses redirect_pc without needing a BPU response.
+        # The next allocation uses redirect_pc without needing a BPU response.
         redirect_pc = 0x200
 
         async def proc(sim: TestbenchContext):
@@ -202,7 +201,6 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
             sim.add_testbench(proc)
 
     def test_backend_redirect_restarts_fetch_from_new_pc(self):
-        # backend_redirect calls FAU.backend_redirect which sets the new PC directly.
         redirect_pc = 0x400
 
         async def proc(sim: TestbenchContext):
@@ -409,7 +407,8 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
             sim.add_process(self.auto_bpu_process)
             sim.add_testbench(proc)
 
-    def test_bpu_correction_rewinds_consumed_predictions(self):
+    @pytest.mark.parametrize("source", ["bpu_correction", "ifu_redirect", "ifu_stall"])
+    def test_recovery_rewinds_consumed_predictions(self, source):
         targets = {0: 0x400, 1: 0x500, 2: 0x600}
 
         async def proc(sim: TestbenchContext):
@@ -432,14 +431,47 @@ class TestFetchTargetQueue(TestCaseWithSimulator):
                 read = await self.ftq.read_prediction.call(sim, ftq_ptr={"ptr": ptr, "parity": 0})
                 assert read["cfi_target"] == targets[ptr]
 
-            await self.ftq.bpu_correct_fetch_target.call(
-                sim,
-                pc=0x700,
-                ftq_ptr={"ptr": 0, "parity": 0},
-            )
+            block = {"ptr": 0, "parity": 0}
+            if source == "bpu_correction":
+                await self.ftq.bpu_correct_fetch_target.call(sim, pc=0x700, ftq_ptr=block)
+            else:
+                await self.ftq.ifu_writeback.call(
+                    sim, ftq_ptr=block, redirect=source == "ifu_redirect", stall=source == "ifu_stall", cfi_target=0x700
+                )
 
             read = await self.ftq.read_prediction.call(sim, ftq_ptr={"ptr": 1, "parity": 0})
             assert read["cfi_target"] == targets[1]
+
+        with self.run_simulation(self.dut) as sim:
+            sim.add_testbench(proc)
+
+    @pytest.mark.parametrize("stall", [False, True], ids=["redirect", "stall"])
+    def test_ifu_and_backend_redirect_in_the_same_cycle(self, stall):
+        async def proc(sim: TestbenchContext):
+            for _ in range(5):
+                await sim.tick()
+            s1, s2, ifu, backend = await (
+                CallTrigger(sim)
+                .call(self.ftq.bpu_fetch_target, pc=0x200, ftq_ptr={"ptr": 4, "parity": 0})
+                .call(self.ftq.bpu_correct_fetch_target, pc=0x300, ftq_ptr={"ptr": 3, "parity": 0})
+                .call(
+                    self.ftq.ifu_writeback,
+                    ftq_ptr={"ptr": 2, "parity": 0},
+                    redirect=not stall,
+                    stall=stall,
+                    cfi_idx=0,
+                    cfi_type=CfiType.BRANCH,
+                    cfi_target=0x400,
+                )
+                .call(self.ftq.backend_redirect, ftq_ptr={"ptr": 1, "parity": 0}, pc=0x600)
+            )
+            assert s1 is not None and s2 is not None and ifu is not None and backend is not None
+            assert self.bpu_flush_count == 1
+            await sim.tick()
+            fetched = self.ifu_requests[-1]
+            assert fetched["pc"] == 0x600
+            assert fetched["ftq_ptr"] == 2
+            assert fetched["parity"] == 0
 
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(proc)

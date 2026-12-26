@@ -1,21 +1,17 @@
 from amaranth import *
 from transactron import *
-from transactron.utils import logging, make_layout
+from transactron.utils import logging, mux
 
 from coreblocks.params import GenParams
-from coreblocks.arch import *
-from coreblocks.interface.layouts import (
-    CommonLayoutFields,
-    FetchLayouts,
-)
+from coreblocks.interface.layouts import BranchPredictionLayouts
 
 log = logging.HardwareLogger("frontend.fau")
 
 
 class FetchAddressUnit(Elaboratable):
     """
-    Owns the speculative fetch program counter and arbitrates all frontend redirects.
-    It selects the next fetch PC based on reset, backend redirects, IFU redirects, and branch prediction results.
+    Holds the next fetch PC. A redirect from the FTQ takes priority over a BPU
+    correction, which in turn takes priority over the BPU's initial prediction.
     """
 
     write: Provided[Method]
@@ -26,65 +22,46 @@ class FetchAddressUnit(Elaboratable):
     """
     read: Provided[Method]
     """Consume the current fetch PC. Blocks until a valid PC is available."""
-    ifu_redirect: Provided[Method]
-    """
-    Redirect the fetch PC after a misprediction detected by the IFU, or - when `pc_valid` is
-    low - invalidate it, because the IFU doesn't know where to fetch next.
-    """
-    backend_redirect: Provided[Method]
-    """Redirect the fetch PC after a misprediction resolved by the backend."""
+    redirect: Provided[Method]
+    """Replace the next address with the FTQ's winning redirect or invalidate it on a stall."""
 
     def __init__(self, gen_params: GenParams):
         self.gen_params = gen_params
 
-        layouts = self.gen_params.get(FetchLayouts)
-        fields = self.gen_params.get(CommonLayoutFields)
+        layouts = self.gen_params.get(BranchPredictionLayouts)
 
-        self.write = Method(i=make_layout(fields.pc))
-        self.bpu_redirect = Method(i=make_layout(fields.pc))
-        self.read = Method(o=layouts.fetch_request)
-        self.ifu_redirect = Method(i=layouts.ifu_redirect)
-        self.backend_redirect = Method(i=layouts.redirect)
+        self.write = Method(i=layouts.fetch_address)
+        self.bpu_redirect = Method(i=layouts.fetch_address)
+        self.read = Method(o=layouts.fetch_address)
+        self.redirect = Method(i=layouts.fetch_address_redirect)
 
     def elaborate(self, platform):
         m = TModule()
 
-        next_fetch_addr = Signal(self.gen_params.isa.xlen, init=self.gen_params.start_pc)
-        next_fetch_addr_v = Signal(init=1)
-
-        next_fetch_addr_fwd = Signal.like(self.read.data_out)
+        address = Signal(self.read.data_out.shape(), init={"pc": self.gen_params.start_pc})
+        valid = Signal(init=1)
 
         self.write.schedule_before(self.read)  # to avoid combinational loops
 
-        # Always ready, so it never stalls the BPU. The slot is still always empty here: a
-        # redirect refilling it flushes the prediction, and a correction blocks allocation.
+        # Each prediction request consumes the current PC, leaving room for the result.
         @def_method(m, self.write)
-        def _(pc):
-            log.assertion(m, ~next_fetch_addr_v, "BPU target would overwrite an unconsumed fetch PC")
-            m.d.sync += next_fetch_addr.eq(pc)
+        def _(arg):
+            log.assertion(m, ~valid, "BPU target would overwrite an unconsumed fetch PC")
+            m.d.sync += address.eq(arg)
 
-        m.d.av_comb += next_fetch_addr_fwd.eq(Mux(self.write.run, self.write.data_in.pc, next_fetch_addr))
-
-        @def_method(m, self.read, ready=next_fetch_addr_v | self.write.run)
+        @def_method(m, self.read, ready=valid | self.write.run)
         def _():
-            return next_fetch_addr_fwd
+            return mux(self.write.run, self.write.data_in, address)
 
-        m.d.sync += next_fetch_addr_v.eq((next_fetch_addr_v | self.write.run) & ~self.read.run)
+        m.d.sync += valid.eq((valid | self.write.run) & ~self.read.run)
 
         @def_method(m, self.bpu_redirect)
-        def _(pc):
+        def _(arg):
             log.assertion(m, ~self.read.run, "BPU redirect must not coincide with a fetch PC read")
-            m.d.sync += next_fetch_addr.eq(pc)
-            m.d.sync += next_fetch_addr_v.eq(1)
+            m.d.sync += [address.eq(arg), valid.eq(1)]
 
-        @def_method(m, self.ifu_redirect)
+        @def_method(m, self.redirect)
         def _(pc, pc_valid):
-            m.d.sync += next_fetch_addr.eq(pc)
-            m.d.sync += next_fetch_addr_v.eq(pc_valid)
-
-        @def_method(m, self.backend_redirect)
-        def _(pc):
-            m.d.sync += next_fetch_addr.eq(pc)
-            m.d.sync += next_fetch_addr_v.eq(1)
+            m.d.sync += [address.pc.eq(pc), valid.eq(pc_valid)]
 
         return m
