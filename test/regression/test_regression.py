@@ -93,7 +93,7 @@ def sim_backend(request: pytest.FixtureRequest):
 
 @pytest.fixture
 def traces_enabled(request: pytest.FixtureRequest):
-    return request.config.getoption("coreblocks_traces")
+    return request.config.getoption("transactron_traces")
 
 
 def test_entrypoint(test_name: str, sim_backend: Literal["pysim", "cocotb", "cxxsim"], traces_enabled: bool):

@@ -21,6 +21,7 @@ from transactron.utils import (
     OneHotMux,
     mask_before_first_set_bit,
     popcount,
+    rotate_right,
 )
 from transactron.lib.metrics import *
 
@@ -197,7 +198,7 @@ class Retirement(Elaboratable):
         m.d.comb += dealloc_tags_count.eq(popcount(tag_incr_mask & retiring_mask))
 
         active_tags_in_range = Signal(self.gen_params.retirement_superscalarity + 1)
-        m.d.comb += active_tags_in_range.eq(Value.cast(active_tags).replicate(2) >> last_retired_tag)
+        m.d.comb += active_tags_in_range.eq(rotate_right(Value.cast(active_tags), last_retired_tag))
 
         tag_incr_at_bit = [Signal(range(i + 2)) for i in range(self.gen_params.retirement_superscalarity)]
         for i in range(self.gen_params.retirement_superscalarity):

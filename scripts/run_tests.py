@@ -42,9 +42,9 @@ def main():
     pytest_arguments = ["--max-worker-restart=1"]
 
     if args.trace:
-        pytest_arguments.append("--coreblocks-traces")
+        pytest_arguments.append("--transactron-traces")
     if args.profile:
-        pytest_arguments.append("--coreblocks-profile")
+        pytest_arguments.append("--transactron-profile")
     if args.test_name:
         pytest_arguments += [f"--coreblocks-test-name={args.test_name}"]
     if args.count:
@@ -70,7 +70,7 @@ def main():
     if args.log_level:
         pytest_arguments += [f"--log-level={args.log_level}"]
     if args.log_filter:
-        pytest_arguments += [f"--coreblocks-log-filter={args.log_filter}"]
+        pytest_arguments += [f"--transactron-log-filter={args.log_filter}"]
     if args.ci:
         pytest_arguments += ["--hypothesis-profile=ci"]
 
