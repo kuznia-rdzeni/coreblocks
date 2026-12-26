@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798298126231,
+  "lastUpdate": 1798298128891,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -98912,6 +98912,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "LUTs used as carry: (ECP5)",
             "value": 526,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as ram: (ECP5)",
+            "value": 1264,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as DFF: (ECP5)",
+            "value": 3589,
+            "unit": "LUT"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "tilk@tilk.eu",
+            "name": "Marek Materzok",
+            "username": "tilk"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "406be6deb0593fd01a4fe85d47a39e69f675cb14",
+          "message": "Transactron 0.16 (#1183)\n\n* Test new transactron\n\n* Update transactron dependency to a new commit\n\n* Test new scheduler too\n\n* Update transactron dependency version in pyproject.toml\n\n* Use Transactron pytest plugin\n\n* Use new utils\n\n* Assign cyclic_mask_count result to reduce duplication\n\n* Forgot about to_signal",
+          "timestamp": "2026-12-26T12:53:29Z",
+          "tree_id": "3ffe6c1039239b0bd8ca1b3337498360331248ad",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/406be6deb0593fd01a4fe85d47a39e69f675cb14"
+        },
+        "date": 1798298128184,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 71.1,
+            "unit": "MHz"
+          },
+          {
+            "name": "Device utilisation: (ECP5)",
+            "value": 9034,
+            "unit": "LUT4"
+          },
+          {
+            "name": "LUTs used as carry: (ECP5)",
+            "value": 450,
             "unit": "LUT"
           },
           {
