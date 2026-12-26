@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798322037674,
+  "lastUpdate": 1798322040468,
   "repoUrl": "https://github.com/kuznia-rdzeni/coreblocks",
   "entries": {
     "Performance (IPC)": [
@@ -99172,6 +99172,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "LUTs used as carry: (ECP5)",
             "value": 450,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as ram: (ECP5)",
+            "value": 1264,
+            "unit": "LUT"
+          },
+          {
+            "name": "LUTs used as DFF: (ECP5)",
+            "value": 3589,
+            "unit": "LUT"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "xthaid@gmail.com",
+            "name": "Jakub Urbańczyk",
+            "username": "xThaid"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "3992543abb08c0107177b3f33482e6a31bae704b",
+          "message": "ftq: unify IFU and backend redirection (#1186)\n\n* ftq: unify IFU and backend redirection\n\n* clean up the combiner",
+          "timestamp": "2026-12-26T19:13:35Z",
+          "tree_id": "5747c2fb7199f176f529b92633b7789df2b9f97f",
+          "url": "https://github.com/kuznia-rdzeni/coreblocks/commit/3992543abb08c0107177b3f33482e6a31bae704b"
+        },
+        "date": 1798322039649,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Max clock frequency (Fmax)",
+            "value": 70.9,
+            "unit": "MHz"
+          },
+          {
+            "name": "Device utilisation: (ECP5)",
+            "value": 9183,
+            "unit": "LUT4"
+          },
+          {
+            "name": "LUTs used as carry: (ECP5)",
+            "value": 478,
             "unit": "LUT"
           },
           {
