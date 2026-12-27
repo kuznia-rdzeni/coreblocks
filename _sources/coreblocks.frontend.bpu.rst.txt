@@ -28,6 +28,22 @@ coreblocks.frontend.bpu.component module
    :show-inheritance:
    :undoc-members:
 
+coreblocks.frontend.bpu.history module
+--------------------------------------
+
+.. automodule:: coreblocks.frontend.bpu.history
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+coreblocks.frontend.bpu.history\_encoding module
+------------------------------------------------
+
+.. automodule:: coreblocks.frontend.bpu.history_encoding
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 coreblocks.frontend.bpu.main\_btb module
 ----------------------------------------
 

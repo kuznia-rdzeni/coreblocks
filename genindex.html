@@ -162,6 +162,20 @@
 </li>
         <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.component.FastPredictor.__init__">(coreblocks.frontend.bpu.component.FastPredictor method)</a>
 </li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory.__init__">(coreblocks.frontend.bpu.history.BranchHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.CachedHistory.__init__">(coreblocks.frontend.bpu.history.CachedHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig.__init__">(coreblocks.frontend.bpu.history.FoldedHistoryConfig method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.RawHistory.__init__">(coreblocks.frontend.bpu.history.RawHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.ControlFlowHistory.__init__">(coreblocks.frontend.bpu.history_encoding.ControlFlowHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEvent.__init__">(coreblocks.frontend.bpu.history_encoding.HistoryEvent method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.TakenBranchHistory.__init__">(coreblocks.frontend.bpu.history_encoding.TakenBranchHistory method)</a>
+</li>
         <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.main_btb.MainBTB.__init__">(coreblocks.frontend.bpu.main_btb.MainBTB method)</a>
 </li>
         <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.micro_btb.MicroBTB.__init__">(coreblocks.frontend.bpu.micro_btb.MicroBTB method)</a>
@@ -379,6 +393,8 @@
         <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.DirectionPredictorConfig.__init__">(coreblocks.params.bpu_params.DirectionPredictorConfig method)</a>
 </li>
         <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.FastPredictorConfig.__init__">(coreblocks.params.bpu_params.FastPredictorConfig method)</a>
+</li>
+        <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.__init__">(coreblocks.params.bpu_params.HistoryConfig method)</a>
 </li>
         <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.MainBTBConfig.__init__">(coreblocks.params.bpu_params.MainBTBConfig method)</a>
 </li>
@@ -661,16 +677,26 @@
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.MenvcfgFieldOffsets.ADUE">ADUE (coreblocks.arch.csr_address.MenvcfgFieldOffsets attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory.advance">advance() (coreblocks.frontend.bpu.history.BranchHistory method)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.CachedHistory.advance">(coreblocks.frontend.bpu.history.CachedHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig.advance">(coreblocks.frontend.bpu.history.FoldedHistoryConfig method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.RawHistory.advance">(coreblocks.frontend.bpu.history.RawHistory method)</a>
+</li>
+      </ul></li>
       <li><a href="coreblocks.priv.csr.html#coreblocks.priv.csr.aliased.AliasedCSR">AliasedCSR (class in coreblocks.priv.csr.aliased)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.html#coreblocks.func_blocks.fu.alu.ALUComponent">ALUComponent (class in coreblocks.func_blocks.fu.alu)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.func_blocks.fu.html#coreblocks.func_blocks.fu.alu.AluFuncUnit">AluFuncUnit (class in coreblocks.func_blocks.fu.alu)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.Opcode.AMO">AMO (coreblocks.arch.isa_consts.Opcode attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.Funct7.AMOADD">AMOADD (coreblocks.arch.isa_consts.Funct7 attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.Funct7.AMOAND">AMOAND (coreblocks.arch.isa_consts.Funct7 attribute)</a>
@@ -743,12 +769,8 @@
         <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.InstrType.B">(coreblocks.arch.isa_consts.InstrType attribute)</a>
 </li>
       </ul></li>
-      <li><a href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.backend_redirect">backend_redirect (coreblocks.frontend.fetch_addr_unit.FetchAddressUnit attribute)</a>
-
-      <ul>
-        <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.backend_redirect">(coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
+      <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.backend_redirect">backend_redirect (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
-      </ul></li>
       <li><a href="coreblocks.priv.vmem.html#coreblocks.priv.vmem.tlb.FullyAssociativeTLB.backing_resolver">backing_resolver (coreblocks.priv.vmem.tlb.FullyAssociativeTLB attribute)</a>
 
       <ul>
@@ -809,10 +831,10 @@
 </li>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.bpu_fetch_target">bpu_fetch_target (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.bpu_flush">bpu_flush (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.bpu_prediction_details">bpu_prediction_details (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.bpu_redirect">bpu_redirect (coreblocks.frontend.fetch_addr_unit.FetchAddressUnit attribute)</a>
@@ -838,6 +860,8 @@
 </li>
       </ul></li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.HPMEvent.BRANCH_MISPREDICTION">BRANCH_MISPREDICTION (coreblocks.arch.isa_consts.HPMEvent attribute)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory">BranchHistory (class in coreblocks.frontend.bpu.history)</a>
 </li>
       <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig">BranchPredictionConfig (class in coreblocks.params.bpu_params)</a>
 </li>
@@ -889,6 +913,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa.Extension.C">C (coreblocks.arch.isa.Extension attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.CachedHistory">CachedHistory (class in coreblocks.frontend.bpu.history)</a>
+</li>
       <li><a href="coreblocks.cache.html#coreblocks.cache.iface.CacheInterface">CacheInterface (class in coreblocks.cache.iface)</a>
 </li>
       <li><a href="coreblocks.cache.html#coreblocks.cache.iface.CacheRefillerInterface">CacheRefillerInterface (class in coreblocks.cache.iface)</a>
@@ -917,6 +943,8 @@
 </li>
       <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.cfi_predictor">cfi_predictor (coreblocks.params.bpu_params.BranchPredictionConfig attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEvent.cfi_type">cfi_type (coreblocks.frontend.bpu.history_encoding.HistoryEvent attribute)</a>
+</li>
       <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.component.CfiPredictor">CfiPredictor (class in coreblocks.frontend.bpu.component)</a>
 </li>
       <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.CfiPredictorConfig">CfiPredictorConfig (class in coreblocks.params.bpu_params)</a>
@@ -931,6 +959,8 @@
         <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.check_stale">(coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
       </ul></li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory.checkpoint">checkpoint() (coreblocks.frontend.bpu.history.BranchHistory method)</a>
+</li>
       <li><a href="coreblocks.core_structs.html#coreblocks.core_structs.crat.CheckpointRAT">CheckpointRAT (class in coreblocks.core_structs.crat)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_class.FPUClassMethodLayout.class_in_layout">class_in_layout (coreblocks.func_blocks.fu.fpu.fpu_class.FPUClassMethodLayout attribute)</a>
@@ -988,6 +1018,8 @@
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.frontend.CoreFrontend.consume_instr">consume_instr (coreblocks.frontend.frontend.CoreFrontend attribute)</a>
 </li>
       <li><a href="coreblocks.frontend.fetch.html#coreblocks.frontend.fetch.fetch.FetchUnit.cont">cont (coreblocks.frontend.fetch.fetch.FetchUnit attribute)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.ControlFlowHistory">ControlFlowHistory (class in coreblocks.frontend.bpu.history_encoding)</a>
 </li>
       <li><a href="coreblocks.html#coreblocks.core.Core">Core (class in coreblocks.core)</a>
 </li>
@@ -1171,6 +1203,20 @@
 
       <ul>
         <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.component">module</a>
+</li>
+      </ul></li>
+      <li>
+    coreblocks.frontend.bpu.history
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history">module</a>
+</li>
+      </ul></li>
+      <li>
+    coreblocks.frontend.bpu.history_encoding
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history_encoding">module</a>
 </li>
       </ul></li>
       <li>
@@ -1439,6 +1485,8 @@
         <li><a href="coreblocks.func_blocks.fu.fpu.html#module-coreblocks.func_blocks.fu.fpu.fpu_qsf">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     coreblocks.func_blocks.fu.fpu.fpu_rounding_module
 
@@ -1453,8 +1501,6 @@
         <li><a href="coreblocks.func_blocks.fu.fpu.html#module-coreblocks.func_blocks.fu.fpu.fpu_sign_injection">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     coreblocks.func_blocks.fu.fpu.int_to_float
 
@@ -2167,9 +2213,19 @@
         <li><a href="coreblocks.arch.html#coreblocks.arch.optypes.OpType.ECALL">(coreblocks.arch.optypes.OpType attribute)</a>
 </li>
       </ul></li>
-      <li><a href="coreblocks.params.html#coreblocks.params.instr.RISCVInstr.encode">encode() (coreblocks.params.instr.RISCVInstr method)</a>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.ControlFlowHistory.encode">encode() (coreblocks.frontend.bpu.history_encoding.ControlFlowHistory method)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEncoding.encode">(coreblocks.frontend.bpu.history_encoding.HistoryEncoding method)</a>
 </li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.TakenBranchHistory.encode">(coreblocks.frontend.bpu.history_encoding.TakenBranchHistory method)</a>
+</li>
+        <li><a href="coreblocks.params.html#coreblocks.params.instr.RISCVInstr.encode">(coreblocks.params.instr.RISCVInstr method)</a>
+</li>
+      </ul></li>
       <li><a href="coreblocks.frontend.decoder.html#coreblocks.frontend.decoder.instr_description.Encoding">Encoding (class in coreblocks.frontend.decoder.instr_description)</a>
+</li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.encoding">encoding (coreblocks.params.bpu_params.HistoryConfig attribute)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.lsu.html#coreblocks.func_blocks.fu.lsu.pma.PMARegion.end">end (coreblocks.func_blocks.fu.lsu.pma.PMARegion attribute)</a>
 </li>
@@ -2327,6 +2383,28 @@
 </li>
       <li><a href="coreblocks.func_blocks.fu.common.html#coreblocks.func_blocks.fu.common.func_base.FuncUnitBase.fn">fn (coreblocks.func_blocks.fu.common.func_base.FuncUnitBase attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig.fold">fold() (coreblocks.frontend.bpu.history.FoldedHistoryConfig method)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig.fold_width">fold_width (coreblocks.frontend.bpu.history.FoldedHistoryConfig attribute)</a>
+</li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BPUPredictorConfig.folded_histories">folded_histories() (coreblocks.params.bpu_params.BPUPredictorConfig method)</a>
+
+      <ul>
+        <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.folded_histories">(coreblocks.params.bpu_params.BranchPredictionConfig method)</a>
+</li>
+      </ul></li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.folded_history_fields">folded_history_fields() (in module coreblocks.frontend.bpu.history)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig">FoldedHistoryConfig (class in coreblocks.frontend.bpu.history)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory.folds">folds() (coreblocks.frontend.bpu.history.BranchHistory method)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.CachedHistory.folds">(coreblocks.frontend.bpu.history.CachedHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.RawHistory.folds">(coreblocks.frontend.bpu.history.RawHistory method)</a>
+</li>
+      </ul></li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.Registers.FP">FP (coreblocks.arch.isa_consts.Registers attribute)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_add_sub.FPUAddSubMethodLayout">FPUAddSubMethodLayout (class in coreblocks.func_blocks.fu.fpu.fpu_add_sub)</a>
@@ -2339,6 +2417,8 @@
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_class.FPUClassModule">FPUClassModule (class in coreblocks.func_blocks.fu.fpu.fpu_class)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_common.FPUCommonValues">FPUCommonValues (class in coreblocks.func_blocks.fu.fpu.fpu_common)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_comp.FPUCompMethodLayout">FPUCompMethodLayout (class in coreblocks.func_blocks.fu.fpu.fpu_comp)</a>
@@ -2347,8 +2427,6 @@
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_error_module.FPUErrorMethodLayout">FPUErrorMethodLayout (class in coreblocks.func_blocks.fu.fpu.fpu_error_module)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_error_module.FPUErrorModule">FPUErrorModule (class in coreblocks.func_blocks.fu.fpu.fpu_error_module)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_mul.FPUMulMethodLayout">FPUMulMethodLayout (class in coreblocks.func_blocks.fu.fpu.fpu_mul)</a>
@@ -2651,6 +2729,16 @@
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HIP">HIP (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.history">history (coreblocks.params.bpu_params.BranchPredictionConfig attribute)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.FoldedHistoryConfig.history_length">history_length (coreblocks.frontend.bpu.history.FoldedHistoryConfig attribute)</a>
+</li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig">HistoryConfig (class in coreblocks.params.bpu_params)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEncoding">HistoryEncoding (class in coreblocks.frontend.bpu.history_encoding)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEvent">HistoryEvent (class in coreblocks.frontend.bpu.history_encoding)</a>
+</li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CounterEnableFieldOffsets.HPM10">HPM10 (coreblocks.arch.csr_address.CounterEnableFieldOffsets attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CounterEnableFieldOffsets.HPM11">HPM11 (coreblocks.arch.csr_address.CounterEnableFieldOffsets attribute)</a>
@@ -2735,12 +2823,12 @@
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HPMCOUNTER15H">HPMCOUNTER15H (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HPMCOUNTER16">HPMCOUNTER16 (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HPMCOUNTER16H">HPMCOUNTER16H (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HPMCOUNTER17">HPMCOUNTER17 (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.HPMCOUNTER17H">HPMCOUNTER17H (coreblocks.arch.csr_address.CSRAddress attribute)</a>
@@ -2881,8 +2969,6 @@
 </li>
       <li><a href="coreblocks.params.html#coreblocks.params.icache_params.ICacheParameters">ICacheParameters (class in coreblocks.params.icache_params)</a>
 </li>
-      <li><a href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.ifu_redirect">ifu_redirect (coreblocks.frontend.fetch_addr_unit.FetchAddressUnit attribute)</a>
-</li>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.ifu_request">ifu_request (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
 </li>
       <li><a href="coreblocks.frontend.html#coreblocks.frontend.ftq.FetchTargetQueue.ifu_writeback">ifu_writeback (coreblocks.frontend.ftq.FetchTargetQueue attribute)</a>
@@ -2933,10 +3019,10 @@
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.INSTRETH">INSTRETH (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.telemetry.html#coreblocks.telemetry.events.InstrFetched">InstrFetched (class in coreblocks.telemetry.events)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.InstrType">InstrType (class in coreblocks.arch.isa_consts)</a>
 </li>
       <li><a href="coreblocks.priv.vmem.html#coreblocks.priv.vmem.translation.AddressTranslatorMode.INSTRUCTION">INSTRUCTION (coreblocks.priv.vmem.translation.AddressTranslatorMode attribute)</a>
@@ -3126,6 +3212,8 @@
       <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.main_btb.MainBTB">MainBTB (class in coreblocks.frontend.bpu.main_btb)</a>
 </li>
       <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.MainBTBConfig">MainBTBConfig (class in coreblocks.params.bpu_params)</a>
+</li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.make_history">make_history() (coreblocks.params.bpu_params.BranchPredictionConfig method)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.MARCHID">MARCHID (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
@@ -3520,6 +3608,10 @@
         <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.bpu">coreblocks.frontend.bpu.bpu</a>
 </li>
         <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.component">coreblocks.frontend.bpu.component</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history">coreblocks.frontend.bpu.history</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history_encoding">coreblocks.frontend.bpu.history_encoding</a>
 </li>
         <li><a href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.main_btb">coreblocks.frontend.bpu.main_btb</a>
 </li>
@@ -4310,6 +4402,8 @@
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.fpu_add_sub.FPUAddSubMethodLayout.raw_float_layout">raw_float_layout (coreblocks.func_blocks.fu.fpu.fpu_add_sub.FPUAddSubMethodLayout attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.RawHistory">RawHistory (class in coreblocks.frontend.bpu.history)</a>
+</li>
       <li><a href="coreblocks.params.html#coreblocks.params.instr.ITypeInstr.rd">rd (coreblocks.params.instr.ITypeInstr attribute)</a>
 
       <ul>
@@ -4352,8 +4446,12 @@
 </li>
       <li><a href="coreblocks.func_blocks.fu.unsigned_multiplication.html#coreblocks.func_blocks.fu.unsigned_multiplication.fast_recursive.RecursiveUnsignedMul">RecursiveUnsignedMul (class in coreblocks.func_blocks.fu.unsigned_multiplication.fast_recursive)</a>
 </li>
-      <li><a href="coreblocks.frontend.html#coreblocks.frontend.frontend.CoreFrontend.redirect">redirect (coreblocks.frontend.frontend.CoreFrontend attribute)</a>
+      <li><a href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.redirect">redirect (coreblocks.frontend.fetch_addr_unit.FetchAddressUnit attribute)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.html#coreblocks.frontend.frontend.CoreFrontend.redirect">(coreblocks.frontend.frontend.CoreFrontend attribute)</a>
 </li>
+      </ul></li>
       <li><a href="coreblocks.cache.html#coreblocks.cache.icache.ICache.refiller">refiller (coreblocks.cache.icache.ICache attribute)</a>
 </li>
       <li><a href="coreblocks.telemetry.html#coreblocks.telemetry.events.OperandWakeup.reg_id">reg_id (coreblocks.telemetry.events.OperandWakeup attribute)</a>
@@ -4422,12 +4520,22 @@
         <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.component.DirectionPredictor.response_s2">(coreblocks.frontend.bpu.component.DirectionPredictor attribute)</a>
 </li>
       </ul></li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.BranchHistory.restore">restore() (coreblocks.frontend.bpu.history.BranchHistory method)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.CachedHistory.restore">(coreblocks.frontend.bpu.history.CachedHistory method)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history.RawHistory.restore">(coreblocks.frontend.bpu.history.RawHistory method)</a>
+</li>
+      </ul></li>
       <li><a href="coreblocks.priv.html#coreblocks.priv.pmp.DynamicAreaPMPChecker.result">result (coreblocks.priv.pmp.DynamicAreaPMPChecker attribute)</a>
 
       <ul>
         <li><a href="coreblocks.priv.html#coreblocks.priv.pmp.PMPChecker.result">(coreblocks.priv.pmp.PMPChecker attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.func_blocks.fu.html#coreblocks.func_blocks.fu.div_unit.DivComponent.result_fifo">result_fifo (coreblocks.func_blocks.fu.div_unit.DivComponent attribute)</a>
 
       <ul>
@@ -4438,8 +4546,6 @@
         <li><a href="coreblocks.params.html#coreblocks.params.fu_params.FunctionalComponentParams.result_fifo">(coreblocks.params.fu_params.FunctionalComponentParams attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.peripherals.html#coreblocks.peripherals.axi_lite.AXILiteMaster.result_handler">result_handler() (coreblocks.peripherals.axi_lite.AXILiteMaster method)</a>
 </li>
       <li><a href="coreblocks.backend.html#coreblocks.backend.announcement.ResultAnnouncement">ResultAnnouncement (class in coreblocks.backend.announcement)</a>
@@ -4818,6 +4924,8 @@
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.STIMECMPH">STIMECMPH (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
+      <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.storage">storage (coreblocks.params.bpu_params.HistoryConfig attribute)</a>
+</li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.isa_consts.Opcode.STORE">STORE (coreblocks.arch.isa_consts.Opcode attribute)</a>
 
       <ul>
@@ -4884,16 +4992,22 @@
 </li>
       <li><a href="coreblocks.scheduler.html#coreblocks.scheduler.wakeup_select.WakeupSelect.take_row">take_row (coreblocks.scheduler.wakeup_select.WakeupSelect attribute)</a>
 </li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEvent.taken">taken (coreblocks.frontend.bpu.history_encoding.HistoryEvent attribute)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.TakenBranchHistory">TakenBranchHistory (class in coreblocks.frontend.bpu.history_encoding)</a>
+</li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEvent.target">target (coreblocks.frontend.bpu.history_encoding.HistoryEvent attribute)</a>
+</li>
       <li><a href="coreblocks.params.html#coreblocks.params.bpu_params.MainBTBConfig.target_width">target_width (coreblocks.params.bpu_params.MainBTBConfig attribute)</a>
 </li>
       <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.main_btb.TargetCarry">TargetCarry (class in coreblocks.frontend.bpu.main_btb)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.TDATA1">TDATA1 (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.TDATA2">TDATA2 (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.TDATA3">TDATA3 (coreblocks.arch.csr_address.CSRAddress attribute)</a>
 </li>
       <li><a href="coreblocks.arch.html#coreblocks.arch.csr_address.CSRAddress.TIME">TIME (coreblocks.arch.csr_address.CSRAddress attribute)</a>
@@ -5062,12 +5176,20 @@
         <li><a href="coreblocks.func_blocks.fu.html#coreblocks.func_blocks.fu.priv.PrivilegedFn.Fn.WFI">(coreblocks.func_blocks.fu.priv.PrivilegedFn.Fn attribute)</a>
 </li>
       </ul></li>
+      <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.ControlFlowHistory.width">width (coreblocks.frontend.bpu.history_encoding.ControlFlowHistory attribute)</a>
+
+      <ul>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.HistoryEncoding.width">(coreblocks.frontend.bpu.history_encoding.HistoryEncoding attribute)</a>
+</li>
+        <li><a href="coreblocks.frontend.bpu.html#coreblocks.frontend.bpu.history_encoding.TakenBranchHistory.width">(coreblocks.frontend.bpu.history_encoding.TakenBranchHistory attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.otfc.DigitWidth.WIDTH_ONE">WIDTH_ONE (coreblocks.func_blocks.fu.fpu.otfc.DigitWidth attribute)</a>
 </li>
       <li><a href="coreblocks.func_blocks.fu.fpu.html#coreblocks.func_blocks.fu.fpu.otfc.DigitWidth.WIDTH_TWO">WIDTH_TWO (coreblocks.func_blocks.fu.fpu.otfc.DigitWidth attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="coreblocks.peripherals.html#coreblocks.peripherals.wishbone.WishboneArbiter">WishboneArbiter (class in coreblocks.peripherals.wishbone)</a>
 </li>
       <li><a href="coreblocks.peripherals.html#coreblocks.peripherals.wishbone.WishboneInterface">WishboneInterface (class in coreblocks.peripherals.wishbone)</a>
@@ -5331,7 +5453,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright Kuźnia Rdzeni, 2026.
-      <span class="lastupdated">Last updated on 14:39 2026-12-26.
+      <span class="lastupdated">Last updated on 11:08 2026-12-27.
       </span></p>
   </div>
 

@@ -1132,6 +1132,8 @@
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.bimodal">coreblocks.frontend.bpu.bimodal module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.bpu">coreblocks.frontend.bpu.bpu module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.component">coreblocks.frontend.bpu.component module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history">coreblocks.frontend.bpu.history module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.history_encoding">coreblocks.frontend.bpu.history_encoding module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.main_btb">coreblocks.frontend.bpu.main_btb module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.micro_btb">coreblocks.frontend.bpu.micro_btb module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.bpu.html#module-coreblocks.frontend.bpu.ras">coreblocks.frontend.bpu.ras module</a></li>
@@ -1159,10 +1161,9 @@
 <li class="toctree-l2"><a class="reference internal" href="coreblocks.frontend.html#module-coreblocks.frontend.fetch_addr_unit">coreblocks.frontend.fetch_addr_unit module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.__init__"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.__init__()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.backend_redirect"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.backend_redirect</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.bpu_redirect"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.bpu_redirect</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.ifu_redirect"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.ifu_redirect</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.read"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.read</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.redirect"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.redirect</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.frontend.html#coreblocks.frontend.fetch_addr_unit.FetchAddressUnit.write"><code class="docutils literal notranslate"><span class="pre">FetchAddressUnit.write</span></code></a></li>
 </ul>
 </li>
@@ -1283,6 +1284,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BPUPredictorConfig"><code class="docutils literal notranslate"><span class="pre">BPUPredictorConfig</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BPUPredictorConfig.__init__"><code class="docutils literal notranslate"><span class="pre">BPUPredictorConfig.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BPUPredictorConfig.folded_histories"><code class="docutils literal notranslate"><span class="pre">BPUPredictorConfig.folded_histories()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BPUPredictorConfig.get_module"><code class="docutils literal notranslate"><span class="pre">BPUPredictorConfig.get_module()</span></code></a></li>
 </ul>
 </li>
@@ -1303,6 +1305,9 @@
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.components"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.components()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.direction_predictor"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.direction_predictor</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.fast_predictor"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.fast_predictor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.folded_histories"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.folded_histories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.history"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.history</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.make_history"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.make_history()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.ras"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.ras</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.BranchPredictionConfig.validate"><code class="docutils literal notranslate"><span class="pre">BranchPredictionConfig.validate()</span></code></a></li>
 </ul>
@@ -1321,6 +1326,12 @@
 <li class="toctree-l3"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.FastPredictorConfig"><code class="docutils literal notranslate"><span class="pre">FastPredictorConfig</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.FastPredictorConfig.__init__"><code class="docutils literal notranslate"><span class="pre">FastPredictorConfig.__init__()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.FastPredictorConfig.get_module"><code class="docutils literal notranslate"><span class="pre">FastPredictorConfig.get_module()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig"><code class="docutils literal notranslate"><span class="pre">HistoryConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.__init__"><code class="docutils literal notranslate"><span class="pre">HistoryConfig.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.encoding"><code class="docutils literal notranslate"><span class="pre">HistoryConfig.encoding</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.HistoryConfig.storage"><code class="docutils literal notranslate"><span class="pre">HistoryConfig.storage</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="coreblocks.params.html#coreblocks.params.bpu_params.MainBTBConfig"><code class="docutils literal notranslate"><span class="pre">MainBTBConfig</span></code></a><ul>
@@ -1908,7 +1919,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright Kuźnia Rdzeni, 2026.
-      <span class="lastupdated">Last updated on 14:39 2026-12-26.
+      <span class="lastupdated">Last updated on 11:08 2026-12-27.
       </span></p>
   </div>
 
