@@ -92,6 +92,9 @@ class SoftFloatReference:
         sf_b = fmt.pack(b)
         return self._execute_and_collect(rm, fmt, lambda: sf_op(sf_a, sf_b))
 
+    def div(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
+        return self.op("div", fmt, a, b, rm)
+
     def mul(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
         return self.op("mul", fmt, a, b, rm)
 

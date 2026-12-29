@@ -116,7 +116,6 @@ class DrDivModule(Elaboratable):
 
         residual_negative = Signal()
         residual_is_zero = Signal()
-        residual_is_minus_d = Signal()
         otfc_response = Signal(from_method_layout(otfc.method_layouts.otfc_result_out_layout))
         qsf_response = Signal(from_method_layout(qsf.method_layouts.qsf_out_layout))
 
@@ -125,10 +124,10 @@ class DrDivModule(Elaboratable):
 
                 @def_method(m, self.div_init)
                 def _(x, d):
+                    otfc.otfc_reset(m)
                     m.d.sync += divisor.eq(d)
                     m.d.sync += residual.eq(x)
                     m.d.sync += residual_negative.eq(0)
-                    m.d.sync += residual_is_minus_d.eq(0)
                     # We assume that divisor is not zero
                     m.d.sync += residual_is_zero.eq(0)
                     # Divisor does not change through the entirety of the division
@@ -177,7 +176,11 @@ class DrDivModule(Elaboratable):
                             m.d.comb += new_residual.eq(residual - one_p)
                     with m.Case(0):
                         m.d.comb += new_residual.eq(residual)
-                m.d.sync += residual.eq(new_residual << 2)  # R[j + 1] = 4*R[j]
+                next_residual = Signal(signed(integer_bits + self.div_params.fractional_bits))
+                m.d.comb += next_residual.eq(new_residual << 2)
+                m.d.sync += residual_negative.eq(next_residual < 0)
+                m.d.sync += residual_is_zero.eq(next_residual == 0)
+                m.d.sync += residual.eq(next_residual)  # R[j + 1] = 4*R[j]
                 next_counter = counter + 1
                 with m.If(next_counter == counter_max):
                     m.next = "Result"
@@ -192,7 +195,7 @@ class DrDivModule(Elaboratable):
                     # The initialization condition requires that we shift result left by 2.
                     # We can also do this by setting correct signal shape
                     with m.If(residual_negative):
-                        m.d.av_comb += zero_rem.eq(residual_is_minus_d)
+                        m.d.av_comb += zero_rem.eq(residual_is_zero)
                         m.d.av_comb += adjusted_result.eq((otfc_response["result"] - 1))
                     with m.Else():
                         m.d.av_comb += zero_rem.eq(residual_is_zero)
