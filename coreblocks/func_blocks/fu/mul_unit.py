@@ -1,6 +1,6 @@
 from enum import IntFlag, IntEnum, auto
 from collections.abc import Sequence
-from dataclasses import KW_ONLY, dataclass
+from dataclasses import KW_ONLY, dataclass, field
 
 from amaranth import *
 
@@ -18,19 +18,17 @@ from transactron.lib import *
 from transactron.utils import MethodStruct, OneHotSwitch
 
 
-__all__ = ["MulUnit", "MulFn", "MulComponent", "MulType"]
+__all__ = ["MulComponent", "MulFn", "MulType", "MulUnit"]
 
 
 class MulFn(DecoderManager):
-    """
-    Hot wire enum of 5 different multiplication operations.
-    """
+    """Hot wire enum of 5 different multiplication operations."""
 
     class Fn(IntFlag):
         MUL = auto()  # Lower part multiplication
-        MULH = auto()  # Upper part multiplication signed×signed
-        MULHU = auto()  # Upper part multiplication unsigned×unsigned
-        MULHSU = auto()  # Upper part multiplication signed×unsigned
+        MULH = auto()  # Upper part multiplication signed*signed
+        MULHU = auto()  # Upper part multiplication unsigned*unsigned
+        MULHSU = auto()  # Upper part multiplication signed*unsigned
         # Prepared for RV64
         #
         # MULW = auto()  # Multiplication of lower half of bits
@@ -62,9 +60,7 @@ def get_input(arg: MethodStruct) -> tuple[Value, Value]:
 
 
 class MulType(IntEnum):
-    """
-    Enum of different multiplication units types
-    """
+    """Enum of different multiplication units types"""
 
     #: The cheapest multiplication unit in terms of resources, it uses Russian Peasants Algorithm.
     SHIFT_MUL = 0
@@ -77,9 +73,7 @@ class MulType(IntEnum):
 
 
 class MulUnit(FuncUnitBase[MulFn]):
-    """
-    Handles multiplication instructions. Delegates to one of selectable unsigned multiplication instructions.
-    """
+    """Handles multiplication instructions. Delegates to one of selectable unsigned multiplication instructions."""
 
     def __init__(
         self,
@@ -204,7 +198,10 @@ class MulComponent(FunctionalComponentParams):
     result_fifo: bool = False  # last step is registered
     dsp_width: int = 18
     dsp_number: int = 7
-    decoder_manager: MulFn = MulFn()
+    decoder_manager: MulFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return MulFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return MulUnit(gen_params, self.mul_unit_type, self.dsp_width, self.dsp_number, self.decoder_manager)

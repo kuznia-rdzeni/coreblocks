@@ -42,7 +42,7 @@ def make_ecp5_platform(resource_builder: ResourceBuilder):
             Resource("clk", 0, Pins(clk_pin, dir="i"), Clock(12e6), Attrs(IO_TYPE="LVCMOS33")),
         ] + resource_builder(pins)
 
-        connectors = []
+        connectors = ()
 
         def toolchain_program(self, products, name, **kwargs):
             pass

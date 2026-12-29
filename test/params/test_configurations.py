@@ -16,7 +16,7 @@ class TestConfigurationsISAString(TestCase):
         full_str: str
         gp_str: str
 
-    TEST_CASES = [
+    TEST_CASES = (
         ISAStrTest(
             configurations.basic,
             "rv32imzicsr_zifencei_xintmachinemode_xintsupervisor",
@@ -37,7 +37,7 @@ class TestConfigurationsISAString(TestCase):
         ),
         ISAStrTest(configurations.tiny, "rv32e", "rv32e", "rv32e"),
         ISAStrTest(configurations.test, "rv32", "rv32", "rv32i"),
-    ]
+    )
 
     def test_isa_str_gp(self):
         for test in self.TEST_CASES:

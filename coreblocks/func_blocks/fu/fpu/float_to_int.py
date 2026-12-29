@@ -84,7 +84,7 @@ class FloatToIntModule(Elaboratable):
             # to lead to overflow. Maximal value is int_width - 1
             alignment_shift = 2
             max_shift = self.int_width - 1
-            shift = Signal(range(0, max_shift + alignment_shift + 1))
+            shift = Signal(range(max_shift + alignment_shift + 1))
             min_unbiased_exp = 1 - bias
             max_unbiased_exp = bias
             unbiased_exp = Signal(range(min_unbiased_exp, max_unbiased_exp + 1))

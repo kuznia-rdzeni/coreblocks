@@ -1,5 +1,4 @@
 import random
-from typing import Optional
 import pytest
 from collections import deque
 from transactron.testing import TestCaseWithSimulator, SimpleTestCircuit, TestbenchContext
@@ -81,7 +80,7 @@ class TestRegisterFile(TestCaseWithSimulator):
         )
         self.num_writes = 1000
 
-        self.reg_values: list[Optional[int]] = [None for _ in range(self.gen_params.phys_regs)]
+        self.reg_values: list[int | None] = [None for _ in range(self.gen_params.phys_regs)]
         self.reg_values[0] = 0
 
         self.read_queues: list[deque[int]] = [deque() for _ in range(read_ports)]

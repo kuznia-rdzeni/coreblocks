@@ -1,4 +1,3 @@
-from typing import Optional
 import pytest
 from transactron.testing import (
     TestCaseWithSimulator,
@@ -20,8 +19,8 @@ def mk_test(
     rl_dst: int = 0,
     rl_s1: int = 0,
     rl_s2: int = 0,
-    imm: Optional[int] = None,
-    csr: Optional[int] = None,
+    imm: int | None = None,
+    csr: int | None = None,
 ):
     return {
         "exec_fn": {"op_type": op_type, "funct3": funct3, "funct7": funct7},

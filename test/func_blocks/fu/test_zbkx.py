@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from coreblocks.arch import Funct3, Funct7, OpType
 from coreblocks.func_blocks.fu.zbkx import ZbkxFn, ZbkxComponent
 
@@ -8,10 +10,12 @@ class TestZbkxUnit(FunctionalUnitTestCase[ZbkxFn.Fn]):
     func_unit = ZbkxComponent()
     zero_imm = False
 
-    ops = {
-        ZbkxFn.Fn.XPERM4: ExecFn(OpType.CROSSBAR_PERMUTATION, Funct3.XPERM4, Funct7.XPERM),
-        ZbkxFn.Fn.XPERM8: ExecFn(OpType.CROSSBAR_PERMUTATION, Funct3.XPERM8, Funct7.XPERM),
-    }
+    ops = MappingProxyType(
+        {
+            ZbkxFn.Fn.XPERM4: ExecFn(OpType.CROSSBAR_PERMUTATION, Funct3.XPERM4, Funct7.XPERM),
+            ZbkxFn.Fn.XPERM8: ExecFn(OpType.CROSSBAR_PERMUTATION, Funct3.XPERM8, Funct7.XPERM),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: ZbkxFn.Fn, xlen: int) -> dict[str, int]:

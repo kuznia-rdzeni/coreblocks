@@ -15,7 +15,7 @@ import sys
 from collections import defaultdict, deque
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Optional, TextIO
+from typing import TextIO
 import capstone
 
 from transactron.evlog import DecodedEvent, EventConsumer, EventLogReader, handles
@@ -29,10 +29,11 @@ __all__ = ["KonataParser"]
 @dataclass
 class _Block:
     """A fetch block owned by a live FTQ entry, buffered until its concrete
-    instructions are known."""
+    instructions are known.
+    """
 
     pc: int
-    fetch_cycle: Optional[int] = None
+    fetch_cycle: int | None = None
     instr_ids: dict[int, int] = field(default_factory=dict)
     """Kanata instruction ids of the block's instructions still in the
     frontend, keyed by the FTQ offset."""
@@ -141,7 +142,8 @@ class KonataParser(EventConsumer):
 
     def _forget_dst(self, insn_id: int) -> None:
         """Drops the destination register mapping of a terminated instruction,
-        unless the register was already reallocated to a younger one."""
+        unless the register was already reallocated to a younger one.
+        """
         rp_dst = self.rp_dst.pop(insn_id, None)
         if rp_dst is not None and self.by_rp_dst.get(rp_dst) == insn_id:
             del self.by_rp_dst[rp_dst]
@@ -300,7 +302,7 @@ class KonataParser(EventConsumer):
             self.out.write(line + "\n")
 
 
-def main(argv: Optional[list[str]] = None):
+def main(argv: list[str] | None = None):
     # Die silently when the output is piped to e.g. `head`.
     if hasattr(signal, "SIGPIPE"):
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)

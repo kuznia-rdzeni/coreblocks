@@ -38,7 +38,6 @@ edge_cases = [
 
 
 class TestFTI(TestCaseWithSimulator):
-
     def test_manual(self):
         params = IEEE754_F32
         fti = SimpleTestCircuit(FloatToIntModule(fpu_params=params, int_width=64))

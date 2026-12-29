@@ -1,5 +1,5 @@
 from dataclasses import dataclass, KW_ONLY, field
-from typing import Sequence
+from collections.abc import Sequence
 from amaranth import *
 from amaranth_types import HasElaborate
 
@@ -17,7 +17,7 @@ from coreblocks.func_blocks.interface.func_protocols import FuncUnit
 
 from transactron.utils import popcount, count_leading_zeros
 
-__all__ = ["AluFuncUnit", "ALUComponent"]
+__all__ = ["ALUComponent", "AluFuncUnit"]
 
 
 class AluFn(DecoderManager):

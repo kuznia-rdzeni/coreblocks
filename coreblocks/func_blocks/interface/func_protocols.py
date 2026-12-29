@@ -3,7 +3,7 @@ from transactron import Method, Methods, Provided, Required
 from amaranth_types import HasElaborate
 
 
-__all__ = ["FuncUnit", "FuncBlock"]
+__all__ = ["FuncBlock", "FuncUnit"]
 
 
 class FuncUnit(HasElaborate, Protocol):

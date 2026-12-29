@@ -209,13 +209,13 @@ class TestCSRUnit(TestCSRUnitBase):
         with self.run_simulation(self.dut) as sim:
             sim.add_testbench(self.process_test)
 
-    exception_csr_numbers = [
+    exception_csr_numbers = (
         0xCC0,  # read_only
         0xFFF,  # nonexistent
         0x7FE,  # missing priv
-    ]
+    )
 
-    counteren_exception_cases = [
+    counteren_exception_cases = (
         {
             "priv": PrivilegeLevel.SUPERVISOR,
             "csr": CSRAddress.CYCLE,
@@ -244,7 +244,7 @@ class TestCSRUnit(TestCSRUnitBase):
             "scounteren": 0b000,
             "expect_exception": False,
         },
-    ]
+    )
 
     async def process_exception_test(self, sim: TestbenchContext):
         self.dut.fetch_resume.enable(sim)

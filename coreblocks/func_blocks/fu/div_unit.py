@@ -1,4 +1,4 @@
-from dataclasses import KW_ONLY, dataclass
+from dataclasses import KW_ONLY, dataclass, field
 from enum import IntFlag, auto
 from collections.abc import Sequence
 
@@ -126,7 +126,10 @@ class DivComponent(FunctionalComponentParams):
     _: KW_ONLY
     result_fifo: bool = False  # last step is registered
     ipc: int = 3  # iterations per cycle
-    decoder_manager: DivFn = DivFn()
+    decoder_manager: DivFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return DivFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return DivUnit(gen_params, self.ipc, self.decoder_manager)

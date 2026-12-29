@@ -1,6 +1,6 @@
-from dataclasses import dataclass, KW_ONLY
+from dataclasses import dataclass, KW_ONLY, field
 from enum import IntFlag, auto, unique
-from typing import Sequence
+from collections.abc import Sequence
 
 from amaranth import *
 
@@ -148,9 +148,7 @@ class ClMultiplier(Elaboratable):
 
 
 class ZbcUnit(FuncUnitBase[ZbcFn]):
-    """
-    Executes Zbc instructions (carry-less multiplication).
-    """
+    """Executes Zbc instructions (carry-less multiplication)."""
 
     def __init__(self, gen_params: GenParams, recursion_depth: int, fn: ZbcFn):
         super().__init__(gen_params, fn)
@@ -227,7 +225,10 @@ class ZbcUnit(FuncUnitBase[ZbcFn]):
 class ZbcComponent(FunctionalComponentParams):
     _: KW_ONLY
     recursion_depth: int = 3
-    decoder_manager: ZbcFn = ZbcFn()
+    decoder_manager: ZbcFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return ZbcFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return ZbcUnit(gen_params, self.recursion_depth, self.decoder_manager)

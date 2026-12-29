@@ -1,9 +1,9 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from amaranth import *
 
 from enum import IntFlag, auto
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from transactron import *
 from transactron.core import def_method
@@ -302,7 +302,10 @@ class JumpBranchFuncUnit(FuncUnitBase[JumpBranchFn]):
 
 @dataclass(frozen=True)
 class JumpComponent(FunctionalComponentParams):
-    decoder_manager: JumpBranchFn = JumpBranchFn()
+    decoder_manager: JumpBranchFn = field(init=False)
+
+    def get_decoder_manager(self):
+        return JumpBranchFn()
 
     def get_module(self, gen_params: GenParams) -> FuncUnit:
         return JumpBranchFuncUnit(gen_params, self.decoder_manager)

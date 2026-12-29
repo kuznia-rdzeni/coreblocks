@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from parameterized import parameterized_class
 
 from coreblocks.func_blocks.fu.zbc import ZbcFn, ZbcComponent
@@ -51,11 +53,13 @@ def clmulr(i1: int, i2: int, xlen: int) -> int:
     ],
 )
 class TestZbcUnit(FunctionalUnitTestCase[ZbcFn.Fn]):
-    ops = {
-        ZbcFn.Fn.CLMUL: ExecFn(OpType.CLMUL, Funct3.CLMUL, Funct7.CLMUL),
-        ZbcFn.Fn.CLMULH: ExecFn(OpType.CLMUL, Funct3.CLMULH, Funct7.CLMUL),
-        ZbcFn.Fn.CLMULR: ExecFn(OpType.CLMUL, Funct3.CLMULR, Funct7.CLMUL),
-    }
+    ops = MappingProxyType(
+        {
+            ZbcFn.Fn.CLMUL: ExecFn(OpType.CLMUL, Funct3.CLMUL, Funct7.CLMUL),
+            ZbcFn.Fn.CLMULH: ExecFn(OpType.CLMUL, Funct3.CLMULH, Funct7.CLMUL),
+            ZbcFn.Fn.CLMULR: ExecFn(OpType.CLMUL, Funct3.CLMULR, Funct7.CLMUL),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: ZbcFn.Fn, xlen: int) -> dict[str, int]:

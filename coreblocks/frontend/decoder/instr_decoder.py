@@ -150,7 +150,7 @@ class InstrDecoder(Elaboratable):
             Signal into which fragment (with length of sig's length) of input will be extracted.
 
         Returns
-        ----------
+        -------
         Assign
             Assignment of signal.
         """
@@ -166,7 +166,7 @@ class InstrDecoder(Elaboratable):
             extensions |= Extension.I
 
         supported_encodings: set[Encoding] = set()
-        encoding_to_optype: dict[Encoding, OpType] = dict()
+        encoding_to_optype: dict[Encoding, OpType] = {}
         for ext, optypes in optypes_by_extensions.items():
             if extensions & ext:
                 for optype in optypes:

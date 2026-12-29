@@ -1,3 +1,5 @@
+from types import MappingProxyType
+
 from coreblocks.arch import Funct3, Funct7, OpType
 from coreblocks.func_blocks.fu.shift_unit import ShiftUnitFn, ShiftUnitComponent
 
@@ -8,13 +10,15 @@ class TestShiftUnit(FunctionalUnitTestCase[ShiftUnitFn.Fn]):
     func_unit = ShiftUnitComponent(zbb_enable=True)
     zero_imm = False
 
-    ops = {
-        ShiftUnitFn.Fn.SLL: ExecFn(OpType.SHIFT, Funct3.SLL),
-        ShiftUnitFn.Fn.SRL: ExecFn(OpType.SHIFT, Funct3.SR, Funct7.SL),
-        ShiftUnitFn.Fn.SRA: ExecFn(OpType.SHIFT, Funct3.SR, Funct7.SA),
-        ShiftUnitFn.Fn.ROL: ExecFn(OpType.BIT_ROTATION, Funct3.ROL, Funct7.ROL),
-        ShiftUnitFn.Fn.ROR: ExecFn(OpType.BIT_ROTATION, Funct3.ROR, Funct7.ROR),
-    }
+    ops = MappingProxyType(
+        {
+            ShiftUnitFn.Fn.SLL: ExecFn(OpType.SHIFT, Funct3.SLL),
+            ShiftUnitFn.Fn.SRL: ExecFn(OpType.SHIFT, Funct3.SR, Funct7.SL),
+            ShiftUnitFn.Fn.SRA: ExecFn(OpType.SHIFT, Funct3.SR, Funct7.SA),
+            ShiftUnitFn.Fn.ROL: ExecFn(OpType.BIT_ROTATION, Funct3.ROL, Funct7.ROL),
+            ShiftUnitFn.Fn.ROR: ExecFn(OpType.BIT_ROTATION, Funct3.ROR, Funct7.ROR),
+        }
+    )
 
     @staticmethod
     def compute_result(i1: int, i2: int, i_imm: int, pc: int, fn: ShiftUnitFn.Fn, xlen: int) -> dict[str, int]:

@@ -3,11 +3,11 @@ from amaranth.lib.enum import IntEnum, unique
 
 __all__ = [
     "CSRAddress",
-    "MstatusFieldOffsets",
-    "MenvcfgFieldOffsets",
     "CounterEnableFieldOffsets",
-    "sstatus_field_subset",
+    "MenvcfgFieldOffsets",
+    "MstatusFieldOffsets",
     "senvcfg_field_subset",
+    "sstatus_field_subset",
 ]
 
 

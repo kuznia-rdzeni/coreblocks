@@ -7,7 +7,7 @@ from amaranth_types import ValueLike
 
 from coreblocks.arch import CfiType
 
-__all__ = ["HistoryEvent", "HistoryEncoding", "TakenBranchHistory", "ControlFlowHistory"]
+__all__ = ["ControlFlowHistory", "HistoryEncoding", "HistoryEvent", "TakenBranchHistory"]
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class HistoryEncoding(ABC):
 
     @abstractmethod
     def encode(self, event: HistoryEvent) -> Value:
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 @dataclass(frozen=True)

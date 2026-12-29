@@ -133,8 +133,10 @@ class TestFrontend(TestCaseWithSimulator):
                 self.stall_resume_pc = (random.randrange(0x400) // 4) * 4
                 self.flushing = True
                 await self.random_wait(sim, 4)
-                await CallTrigger(sim).call(self.eir.clear).call(
-                    self.frontend.redirect, pc=self.stall_resume_pc, ftq_ptr=self.pending_exception["ftq_ptr"]
+                await (
+                    CallTrigger(sim)
+                    .call(self.eir.clear)
+                    .call(self.frontend.redirect, pc=self.stall_resume_pc, ftq_ptr=self.pending_exception["ftq_ptr"])
                 )
                 self.pending_exception = None
                 self.flushing = False

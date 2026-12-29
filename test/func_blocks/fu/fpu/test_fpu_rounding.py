@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from coreblocks.func_blocks.fu.fpu.fpu_rounding_module import *
 from coreblocks.func_blocks.fu.fpu.fpu_common import (
     IEEE754_F32,
@@ -40,7 +42,7 @@ class TestFPURounding(TestCaseWithSimulator):
     params = IEEE754_F32
     help_values = HelpValues(params)
 
-    tie_to_even_inc_array = [
+    tie_to_even_inc_array = (
         0,
         1,
         0,
@@ -49,11 +51,11 @@ class TestFPURounding(TestCaseWithSimulator):
         1,
         0,
         1,
-    ]
-    tie_to_away_inc_array = [0, 1, 0, 1, 0, 1, 0, 1]
-    round_up_inc_array = [0, 1, 1, 1, 0, 0, 0, 0]
-    round_down_inc_array = [0, 0, 0, 0, 0, 1, 1, 1]
-    round_zero_inc_array = [0, 0, 0, 0, 0, 0, 0, 0]
+    )
+    tie_to_away_inc_array = (0, 1, 0, 1, 0, 1, 0, 1)
+    round_up_inc_array = (0, 1, 1, 1, 0, 0, 0, 0)
+    round_down_inc_array = (0, 0, 0, 0, 0, 1, 1, 1)
+    round_zero_inc_array = (0, 0, 0, 0, 0, 0, 0, 0)
 
     @parameterized.expand(
         [
@@ -94,7 +96,7 @@ class TestFPURounding(TestCaseWithSimulator):
         params: FPUParams,
         help_values: HelpValues,
         rm: RoundingModes,
-        inc_arr: list,
+        inc_arr: Sequence[int],
     ):
         fpurt = TestFPURounding.FPURoundingModule(params)
 
@@ -266,7 +268,6 @@ class TestFPURounding(TestCaseWithSimulator):
             num_of_test_cases = len(test_cases) if rm == RoundingModes.ROUND_NEAREST_EVEN else len(test_cases) - 2
 
             for i in range(num_of_test_cases):
-
                 resp = await fpurt.rounding_request_adapter.call(sim, test_cases[i])
                 assert resp.exp == expected_results[i]["exp"]
                 assert resp.sig == expected_results[i]["sig"]

@@ -389,18 +389,18 @@ class TestPMPDirect(TestCaseWithSimulator):
             await sim.tick()
             result = (await pmpaddr0_read.call(sim))["data"]
             expected_off = test_val & ~tor_mask
-            assert (
-                result == expected_off
-            ), f"mode switch OFF, grain={grain}: expected 0x{expected_off:x}, got 0x{result:x}"
+            assert result == expected_off, (
+                f"mode switch OFF, grain={grain}: expected 0x{expected_off:x}, got 0x{result:x}"
+            )
 
             # Switch to NAPOT
             await pmpcfg0_write.call(sim, data=make_cfg(a=PMPAFlagEncoding.NAPOT))
             await sim.tick()
             result = (await pmpaddr0_read.call(sim))["data"]
             expected_napot = test_val | napot_mask
-            assert (
-                result == expected_napot
-            ), f"mode switch NAPOT, grain={grain}: expected 0x{expected_napot:x}, got 0x{result:x}"
+            assert result == expected_napot, (
+                f"mode switch NAPOT, grain={grain}: expected 0x{expected_napot:x}, got 0x{result:x}"
+            )
 
         async def test_per_entry_cfg_independence(sim: TestbenchContext):
             if grain < 2:

@@ -5,16 +5,16 @@ from elftools.elf.constants import P_FLAGS
 from elftools.elf.elffile import ELFFile, Segment
 
 __all__ = [
-    "ReplyStatus",
-    "SegmentFlags",
-    "ReadRequest",
-    "ReadReply",
-    "WriteRequest",
-    "WriteReply",
+    "CoreMemoryModel",
+    "MMIOSegment",
     "MemorySegment",
     "RandomAccessMemory",
-    "MMIOSegment",
-    "CoreMemoryModel",
+    "ReadReply",
+    "ReadRequest",
+    "ReplyStatus",
+    "SegmentFlags",
+    "WriteReply",
+    "WriteRequest",
     "load_segment",
     "load_segments_from_elf",
 ]

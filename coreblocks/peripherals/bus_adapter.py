@@ -10,11 +10,11 @@ from transactron.lib import PureRequestResponseInterface, RequestResponseInterfa
 from transactron.utils.transactron_helpers import make_layout
 
 __all__ = [
-    "BusParametersInterface",
+    "AXILiteMasterAdapter",
     "BusMasterInterface",
+    "BusParametersInterface",
     "PureBusMasterInterface",
     "WishboneMasterAdapter",
-    "AXILiteMasterAdapter",
 ]
 
 

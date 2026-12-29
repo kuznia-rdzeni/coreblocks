@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 import pytest
 import hypothesis
 from datetime import timedelta
@@ -43,7 +42,7 @@ def pytest_addoption(parser: pytest.Parser):
 
 
 def generate_unittestname(item: pytest.Item) -> str:
-    full_name = ".".join(map(lambda s: s[:-3] if s[-3:] == ".py" else s, map(lambda x: x.name, item.listchain())))
+    full_name = ".".join(s[:-3] if s[-3:] == ".py" else s for s in (x.name for x in item.listchain()))
     return full_name
 
 
@@ -63,7 +62,7 @@ def pytest_collection_finish(session: pytest.Session):
 
 
 @pytest.hookimpl(tryfirst=True)
-def pytest_runtestloop(session: pytest.Session) -> Optional[bool]:
+def pytest_runtestloop(session: pytest.Session) -> bool | None:
     if session.config.getoption("coreblocks_list"):
         return True
     return None

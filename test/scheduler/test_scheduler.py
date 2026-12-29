@@ -3,7 +3,7 @@ import random
 from amaranth import *
 
 from collections import namedtuple, deque
-from typing import Callable, Optional, Iterable
+from collections.abc import Callable, Iterable
 from parameterized import parameterized_class
 from coreblocks.func_blocks.interface.func_protocols import FuncBlock
 from coreblocks.interface.keys import CoreStateKey, RollbackKey
@@ -32,7 +32,7 @@ class MockedBlockComponent(BlockComponentParams):
     rs_entries: int
 
     def get_module(self, gen_params: GenParams) -> FuncBlock:
-        raise NotImplementedError()
+        raise NotImplementedError
 
     def get_optypes(self) -> set[OpType]:
         return self.op_types
@@ -193,9 +193,9 @@ class TestScheduler(TestCaseWithSimulator):
         self,
         *,
         io: TestbenchIO,
-        input_queues: Optional[Iterable[deque]] = None,
-        output_queues: Optional[Iterable[deque]] = None,
-        check: Optional[Callable[[TestbenchContext, MethodData, dict], None]] = None,
+        input_queues: Iterable[deque] | None = None,
+        output_queues: Iterable[deque] | None = None,
+        check: Callable[[TestbenchContext, MethodData, dict], None] | None = None,
         always_enable: bool = False,
     ):
         """Create queue gather-and-test process
