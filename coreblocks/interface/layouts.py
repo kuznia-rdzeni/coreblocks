@@ -678,15 +678,15 @@ class BranchPredictionLayouts:
         self.meta: LayoutListField = ("meta", gen_params.bpd_meta_width)
         """Per-block predictor metadata returned to the BPU for training."""
 
-        self.fetch_address = make_layout(fields.pc)
+        self.fetch_address = make_layout(fields.pc, self.context)
         """Next fetch address, as held by the fetch address unit."""
 
         self.fetch_address_redirect = extend_layout(self.fetch_address, ("pc_valid", 1))
         """pc_valid low - invalidate the fetch address and wait for a later redirect."""
 
-        self.request = make_layout(fields.pc, fields.ftq_ptr)
+        self.request = make_layout(fields.pc, fields.ftq_ptr, self.context)
 
-        self.fetch_target = make_layout(fields.pc, fields.ftq_ptr)
+        self.fetch_target = make_layout(fields.pc, fields.ftq_ptr, self.context)
         """Next fetch PC, tagged with the FTQ entry it was predicted for."""
 
         self.prediction_details = make_layout(
@@ -707,6 +707,9 @@ class BranchPredictionLayouts:
 
         `cfi_idx` is the CFI's index within the fetch block.
         """
+
+        self.recover = make_layout(self.checkpoint, fields.cfi_type, fields.cfi_target, ("taken", 1), ("stall", 1))
+        self.recovery_result = make_layout(self.context)
 
     def update_with_meta(self, meta_width: int):
         return make_layout(

@@ -10,8 +10,9 @@ log = logging.HardwareLogger("frontend.fau")
 
 class FetchAddressUnit(Elaboratable):
     """
-    Holds the next fetch PC. A redirect from the FTQ takes priority over a BPU
-    correction, which in turn takes priority over the BPU's initial prediction.
+    Holds the next fetch PC and the BPU's opaque context that goes with it. A redirect
+    from the FTQ takes priority over a BPU correction, which in turn takes priority over
+    the BPU's initial prediction.
     """
 
     write: Provided[Method]
@@ -61,7 +62,7 @@ class FetchAddressUnit(Elaboratable):
             m.d.sync += [address.eq(arg), valid.eq(1)]
 
         @def_method(m, self.redirect)
-        def _(pc, pc_valid):
-            m.d.sync += [address.pc.eq(pc), valid.eq(pc_valid)]
+        def _(pc, context, pc_valid):
+            m.d.sync += [address.pc.eq(pc), address.context.eq(context), valid.eq(pc_valid)]
 
         return m

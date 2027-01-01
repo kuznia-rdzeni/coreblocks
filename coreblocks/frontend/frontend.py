@@ -169,8 +169,8 @@ class CoreFrontend(Elaboratable):
         m.submodules.bpu = self.bpu
 
         self.ftq.bpu_request.provide(self.bpu.request)
-        self.ftq.bpu_flush.provide(self.bpu.flush)
         self.ftq.bpu_update.provide(self.bpu.update)
+        self.ftq.bpu_recover.provide(self.bpu.recover)
         self.ftq.stall_guard.provide(self.stall_ctrl.stall_guard)
         self.bpu.write_fetch_target.provide(self.ftq.bpu_fetch_target)
         self.bpu.correct_fetch_target.provide(self.ftq.bpu_correct_fetch_target)
